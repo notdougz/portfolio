@@ -1,0 +1,101 @@
+/* Pétalas (scripts/petals.js): camadas decorativas que não ocupam espaço,
+   não recebem clique e ficam abaixo do cabeçalho. */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.petal-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.petal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.2);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.petal svg,
+.petal-flower-petal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.petal-stage {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.petal-flower {
+  position: absolute;
+}
+.petal-flower-petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% * var(--w));
+  height: calc(100% * var(--w) * 1.2);
+  margin-left: calc(-50% * var(--w));
+  margin-top: calc(-100% * var(--w) * 1.2);
+}
+.petal-flower-shade {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% * var(--s));
+  height: calc(100% * var(--s));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #0d0003b3,
+    #0d000359 55%,
+    transparent
+  );
+}
+/* No tema claro, a sombra externa vira um halo cinza: some quase toda. */
+:root[data-theme="light"] .petal-flower-shade:first-child {
+  opacity: 0.25;
+}
+/* O botão central: pétalas ainda fechadas, enroladas em espiral. */
+.petal-flower-bud {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  height: 22%;
+  margin: -11% 0 0 -11%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 40%, #3a040e 0 18%, transparent 19%),
+    conic-gradient(
+      from 40deg,
+      #5c0a17,
+      #9b1528,
+      #4a0712,
+      #8f1426,
+      #2a0309,
+      #7c0d1f,
+      #5c0a17
+    );
+  box-shadow:
+    inset 0 0 0 1px #1a020680,
+    0 0 6px #12000566;
+}
+@media print {
+  .petal-layer,
+  .petal-stage {
+    display: none;
+  }
+}
