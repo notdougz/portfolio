@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>auditoria</title>
+<style>body{margin:0;background:#222;color:#fff;font:13px system-ui}.row{display:flex;flex-wrap:wrap;gap:10px;padding:10px}
+.f{display:flex;flex-direction:column;gap:4px}.f iframe{border:0;background:#000}.m iframe{width:390px;height:760px}
+.d{width:720px;height:450px;overflow:hidden}.d iframe{width:1440px;height:900px;transform:scale(.5);transform-origin:0 0}</style></head>
+<body><div class="row" id="r"></div><script>
+const p=new URLSearchParams(location.search),o=p.get("opcao"),modo=p.get("modo")||"m",tema=p.get("tema");
+const secs=(p.get("s")||"inicio,sobre,experiencia,ia,projetos,tecnologias,formacao,contato").split(",");
+const r=document.getElementById("r");
+secs.forEach(s=>{const d=document.createElement("div");d.className="f "+(modo==="d"?"":"m");
+const q=new URLSearchParams();if(o)q.set("opcao",o);if(tema)q.set("tema",tema);
+d.innerHTML=`<span>${s}</span>`+(modo==="d"?`<div class="d"><iframe src="/?${q}#${s}"></iframe></div>`:`<iframe src="/?${q}#${s}"></iframe>`);r.appendChild(d)});
+</script></body></html>
