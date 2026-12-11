@@ -269,6 +269,12 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
 const motionReady = import("./animations.js").catch(() => {
   /* All content remains usable if motion cannot load. */
 });
+// The flower ornament loads after the main motion, so its scroll track measures last.
+motionReady.then(() =>
+  import("./flower.js").catch(() => {
+    /* Decorative only: the page is complete without it. */
+  }),
+);
 // Pin spacing and font metrics must settle before restoring a section on PT/EN navigation.
 // The curtain never waits more than a moment, even if motion or fonts stall.
 setTimeout(openCurtain, 2500);

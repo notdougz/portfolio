@@ -1,0 +1,101 @@
+/* Decorative scroll-driven flower between education and contact.
+   Without motion (or before the script runs) it is a still illustration. */
+.flower-ornament {
+  --flower-accent: #c0566c;
+  --flower-stem: #34463a;
+  position: relative;
+  padding: 40px var(--gutter);
+}
+:root[data-theme="light"] .flower-ornament {
+  --flower-accent: #8a1f37;
+  --flower-stem: #2b3a30;
+}
+.flower-stage {
+  display: grid;
+  place-items: center;
+  gap: 18px;
+}
+.flower-art {
+  display: block;
+  width: min(78vw, 500px);
+  height: auto;
+  max-height: 72svh;
+  overflow: visible;
+}
+/* While scrolling: a tall track with the stage held on screen (native sticky). */
+.flower-ornament.is-scrolling {
+  height: 250vh;
+  padding-block: 0;
+}
+.flower-ornament.is-scrolling .flower-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  align-content: center;
+}
+.flower-frame {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.8;
+}
+.flower-stem {
+  fill: none;
+  stroke: var(--flower-stem);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.flower-thorns {
+  fill: var(--flower-stem);
+  stroke: var(--flower-stem);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.flower-petal-body {
+  stroke: rgba(12, 1, 5, 0.6);
+  stroke-width: 0.7;
+}
+.flower-detail {
+  fill: none;
+  stroke-linecap: round;
+}
+.flower-crease {
+  stroke: rgba(18, 2, 7, 0.5);
+  stroke-width: 0.8;
+}
+.flower-lip {
+  stroke: rgba(226, 132, 152, 0.34);
+  stroke-width: 1.2;
+}
+.flower-vein {
+  stroke: rgba(170, 196, 178, 0.22);
+  stroke-width: 0.7;
+}
+.flower-heart {
+  opacity: 0.5;
+}
+.flower-heart-line {
+  fill: none;
+  stroke: #2a181d;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+@media (max-width: 760px) {
+  .flower-ornament.is-scrolling {
+    height: 210vh;
+  }
+  .flower-art {
+    width: min(88vw, 380px);
+  }
+}
+/* The still version shows the final composition: the bud already loosened. */
+.flower-ornament:not(.is-scrolling) .flower-bud .flower-petal {
+  opacity: 0.5;
+  transform: rotate(16deg) scale(0.78);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+:root[data-theme="light"] .flower-glow {
+  fill-opacity: 0.35;
+}
