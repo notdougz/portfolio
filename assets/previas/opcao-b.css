@@ -230,46 +230,37 @@ html.opcao-b .b-menu-extra {
   }
 }
 @media (max-width: 760px) {
-  html.opcao-b .hero {
-    min-height: 900px !important;
-  }
+  /* No celular o pôster vira fluxo normal: nome enorme, depois o texto,
+     depois o avatar, sem nada sobreposto. */
   html.opcao-b .hero-intro h1 {
-    top: 250px;
-    font-size: 25vw;
-    line-height: 0.82;
+    position: static;
+    transform: none;
+    width: auto;
+    margin: 0 -4px;
+    text-align: left;
+    font-size: 23vw;
+    line-height: 0.84;
   }
   html.opcao-b .hero-intro h1 span {
     -webkit-text-stroke-width: 1.5px;
   }
+  html.opcao-b .hero-summary,
   html.opcao-b .hero-role {
-    left: 0;
-    right: 0;
-    bottom: 150px;
-    margin: 0;
+    position: static;
+    max-width: 32ch;
+    margin: 28px 0 0;
     text-align: left;
+  }
+  html.opcao-b .hero-summary {
+    font-size: 17px;
+  }
+  html.opcao-b .hero-role {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--stroke);
   }
   html.opcao-b .role-title {
     font-size: 26px !important;
-  }
-  html.opcao-b .hero-summary {
-    right: 0;
-    bottom: 50px;
-    max-width: none;
-    font-size: 16px;
-  }
-  html.opcao-b .avatar-track,
-  html.opcao-b .avatar-stage {
-    height: 900px !important;
-  }
-  html.opcao-b .hero-portrait {
-    top: auto !important;
-    bottom: 215px !important;
-    height: 500px !important;
-    transform: translateX(-50%) !important;
-  }
-  html.opcao-b .avatar-stage {
-    mask-image: none;
-    -webkit-mask-image: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
