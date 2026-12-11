@@ -269,6 +269,9 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
 const motionReady = import("./animations.js").catch(() => {
   /* All content remains usable if motion cannot load. */
 });
+// The floral illustration shares GSAP with the motion bundle and loads after it.
+if (document.querySelector("[data-flower]"))
+  motionReady.then(() => import("./flower.js")).catch(() => {});
 // Pin spacing and font metrics must settle before restoring a section on PT/EN navigation.
 // The curtain never waits more than a moment, even if motion or fonts stall.
 setTimeout(openCurtain, 2500);

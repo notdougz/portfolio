@@ -4066,3 +4066,54 @@ body {
     padding-bottom: 24px;
   }
 }
+/* Floral illustration: a quiet pause before the contact section.
+   The tall wrapper gives the scroll its length; the stage stays on screen. */
+.flower-interlude {
+  position: relative;
+  height: 280vh;
+  height: 280svh;
+}
+.flower-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flower-art {
+  width: auto;
+  height: min(86svh, 820px);
+  max-width: 92vw;
+}
+.flower-art .fl-pool {
+  opacity: 0.85;
+}
+:root[data-theme="light"] .flower-art .fl-pool {
+  opacity: 0.35;
+}
+:root[data-theme="light"] .flower-art .fl-halo {
+  opacity: 0.55;
+}
+@media (max-width: 760px) {
+  .flower-interlude {
+    height: 220vh;
+    height: 220svh;
+  }
+  .flower-art {
+    height: min(78svh, 640px);
+  }
+}
+:root[data-motion="reduced"] .flower-interlude {
+  height: auto;
+}
+:root[data-motion="reduced"] .flower-stage {
+  position: static;
+  height: auto;
+  padding: 64px 0;
+}
+:root[data-motion="reduced"] .flower-art {
+  height: min(70svh, 640px);
+}
