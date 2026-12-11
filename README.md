@@ -1,6 +1,6 @@
 # Portfólio · Douglas Oliveira
 
-Meu espaço para mostrar o que construo, por onde passei e o que me move dentro e fora da tecnologia. Sou desenvolvedor full-stack com foco em back-end e IA aplicada a produtos. A versão atual do site está em **[techdoug.me](https://www.techdoug.me/)**, também disponível [em inglês](https://www.techdoug.me/en.html).
+Meu espaço para mostrar o que construo, por onde passei e o que me move dentro e fora da tecnologia. Sou desenvolvedor full-stack com foco em back-end e IA aplicada a produtos. A versão atual do site está em **[techdoug.com](https://techdoug.com/)**, também disponível [em inglês](https://techdoug.com/en.html).
 
 O portfólio reúne minha trajetória na Humana AI, Appen Seguros e em projetos independentes; apresenta trabalhos como o sistema de agendamentos para barbearia e a First API; e conta um pouco da minha relação com o Ultimate Frisbee. O avatar ilustrado, a timeline e a navegação por projetos foram desenhados para dar personalidade à página sem atrapalhar a leitura.
 
