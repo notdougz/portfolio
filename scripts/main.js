@@ -269,10 +269,15 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
 const motionReady = import("./animations.js").catch(() => {
   /* All content remains usable if motion cannot load. */
 });
+// Decorative flower interlude; its scroll length must be set before a
+// section is restored on load.
+const flowerReady = import("./flower.js").catch(() => {
+  /* Purely decorative; the page never depends on it. */
+});
 // Pin spacing and font metrics must settle before restoring a section on PT/EN navigation.
 // The curtain never waits more than a moment, even if motion or fonts stall.
 setTimeout(openCurtain, 2500);
-Promise.all([motionReady, document.fonts?.ready]).then(() => {
+Promise.all([motionReady, flowerReady, document.fonts?.ready]).then(() => {
   anchorIntent.abort();
   restoreSection();
   requestAnimationFrame(openCurtain);

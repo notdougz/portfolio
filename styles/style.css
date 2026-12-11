@@ -4066,3 +4066,119 @@ body {
     padding-bottom: 24px;
   }
 }
+
+/* Flower interlude: a decorative illustration between education and contact.
+   Static and compact by default (no JS, reduced motion); with full motion the
+   script adds `is-scrubbed` and the stage sticks while the scroll draws it. */
+.flower-interlude {
+  --fl-glow: rgba(74, 8, 22, 0.42);
+  --fl-ink: #070205;
+  --fl-wine-deep: #22040b;
+  --fl-wine: #4a0918;
+  --fl-wine-light: #74172c;
+  --fl-rim: #9c3c52;
+  --fl-sheen: rgba(255, 214, 222, 0.07);
+  --fl-silver-light: #b9b6b1;
+  --fl-silver: #7b7873;
+  --fl-silver-dark: #34322f;
+  --fl-leaf: #121a15;
+  --fl-leaf-light: #2f3b33;
+  position: relative;
+}
+:root[data-theme="light"] .flower-interlude {
+  --fl-glow: rgba(94, 11, 31, 0.1);
+  --fl-ink: #1a0c10;
+  --fl-sheen: rgba(255, 236, 240, 0.12);
+  --fl-silver-light: #a19d97;
+  --fl-silver: #6c6964;
+  --fl-silver-dark: #3d3b38;
+}
+.flower-stage {
+  display: grid;
+  place-items: center;
+  padding: 40px var(--gutter);
+  overflow: hidden;
+}
+.flower-interlude.is-scrubbed {
+  height: 290vh;
+}
+.flower-interlude.is-scrubbed .flower-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-block: 0;
+}
+.flower-art {
+  width: min(84vw, 70svh, 520px);
+  height: auto;
+  overflow: visible;
+}
+.flower-art .fl-under {
+  opacity: 0.62;
+}
+.flower-art .fl-halo {
+  opacity: 0.28;
+}
+.flower-art .fl-contour,
+.flower-art .fl-arc {
+  fill: none;
+  stroke: var(--fl-silver-light);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+.flower-art .fl-seeds {
+  fill: var(--fl-silver-dark);
+  stroke: var(--fl-ink);
+  stroke-width: 2.5;
+  opacity: 0.45;
+}
+.flower-art .fl-stem {
+  fill: none;
+  stroke: var(--fl-leaf-light);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.flower-art .fl-thorns {
+  fill: var(--fl-leaf-light);
+}
+.flower-art .fl-vein {
+  fill: none;
+  stroke: var(--fl-silver-dark);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.flower-art .fl-leaf-rim {
+  fill: none;
+  stroke: var(--fl-silver-light);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.flower-art .fl-petal-shadow {
+  fill: var(--fl-ink);
+  opacity: 0.5;
+}
+.flower-art .fl-rim {
+  fill: none;
+  stroke: var(--fl-rim);
+  stroke-width: 0.9;
+  opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+.flower-art .fl-core {
+  fill: none;
+  stroke: var(--fl-wine-light);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+@media (max-width: 700px) {
+  .flower-interlude.is-scrubbed {
+    height: 230vh;
+  }
+  .flower-art {
+    width: min(92vw, 64svh);
+  }
+}
