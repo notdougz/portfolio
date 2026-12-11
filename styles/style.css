@@ -4066,3 +4066,135 @@ body {
     padding-bottom: 24px;
   }
 }
+
+/* Flowering stem: a decorative illustration that grows along the right margin. */
+.flower-stem {
+  --flower-stalk: #3c5e45;
+  --flower-leaf-deep: #0d1c13;
+  --flower-leaf-light: #1d3626;
+  --flower-leaf-line: #4c7656;
+  --flower-thorn: #5c2a30;
+  --flower-deep: #3a0711;
+  --flower-mid: #6e1022;
+  --flower-light: #9c2337;
+  --flower-line: #c2485d;
+  --flower-hatch: rgba(18, 2, 6, 0.6);
+  position: fixed;
+  right: max(0px, calc(var(--gutter) * 0.5 - 70px));
+  bottom: 0;
+  z-index: 4;
+  height: calc(100vh - 96px);
+  max-height: calc(var(--gutter) * 7.4);
+  aspect-ratio: 160 / 1000;
+  width: auto;
+  pointer-events: none;
+  overflow: visible;
+}
+:root[data-theme="light"] .flower-stem {
+  --flower-stalk: #2e4a35;
+  --flower-leaf-deep: #b9cbbb;
+  --flower-leaf-light: #dbe6da;
+  --flower-leaf-line: #2e4a35;
+  --flower-thorn: #6b2a31;
+  --flower-deep: #5a0a19;
+  --flower-mid: #85142a;
+  --flower-light: #b2304a;
+  --flower-line: #4a0613;
+  --flower-hatch: rgba(40, 0, 10, 0.45);
+}
+.flower-stalk,
+.flower-branch,
+.flower-petiole {
+  fill: none;
+  stroke: var(--flower-stalk);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.flower-branch {
+  stroke-width: 1.1;
+}
+.flower-petiole {
+  stroke-width: 0.8;
+}
+.leaf-blade {
+  fill: url(#flower-leaf-shade);
+  stroke: var(--flower-leaf-line);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.leaf-vein {
+  fill: none;
+  stroke: var(--flower-leaf-line);
+  stroke-width: 0.4;
+  opacity: 0.8;
+}
+.stop-leaf-deep {
+  stop-color: var(--flower-leaf-deep);
+}
+.stop-leaf-light {
+  stop-color: var(--flower-leaf-light);
+}
+.flower-thorn path {
+  fill: var(--flower-thorn);
+}
+.flower-stem .petal {
+  fill: url(#flower-petal-shade);
+  stroke: var(--flower-line);
+  stroke-width: 0.55;
+  stroke-linejoin: round;
+}
+.flower-stem .petal-lip {
+  fill: var(--flower-light);
+  stroke: var(--flower-line);
+  stroke-width: 0.45;
+}
+.flower-stem .petal-hatch,
+.flower-stem .petal-curl {
+  fill: none;
+  stroke: var(--flower-hatch);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+}
+.flower-stem .petal-curl {
+  stroke: var(--flower-line);
+  opacity: 0.75;
+}
+.flower-stem .sepal,
+.flower-hip {
+  fill: var(--flower-leaf-light);
+  stroke: var(--flower-leaf-line);
+  stroke-width: 0.5;
+}
+.stop-deep {
+  stop-color: var(--flower-deep);
+}
+.stop-mid {
+  stop-color: var(--flower-mid);
+}
+.stop-light {
+  stop-color: var(--flower-light);
+}
+.flower-stem.is-still {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.flower-stem.is-still.is-shown {
+  opacity: 1;
+}
+@media (max-width: 999px) {
+  /* A slimmer sprig at the very edge, clear of the text column. */
+  .flower-stem {
+    right: -16px;
+    height: 46vh;
+    max-height: none;
+    opacity: 0.8;
+  }
+  .flower-stalk {
+    stroke-width: 2.2;
+  }
+}
+@media print {
+  .flower-stem {
+    display: none;
+  }
+}
