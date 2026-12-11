@@ -1,0 +1,103 @@
+/* Pétalas decorativas (scripts/petals.js). Só decoração: */
+/* nada aqui muda o layout, e nada recebe clique ou foco. */
+.petal-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  /* Abaixo do cabeçalho (50) e da barra de progresso (60). */
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  perspective: 900px;
+}
+
+.petal {
+  position: absolute;
+  width: var(--petal-size, 56px);
+  aspect-ratio: 100 / 120;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 10px rgba(20, 0, 4, 0.28));
+}
+
+.petal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.petal-crossing {
+  filter: none;
+}
+
+/* A flor final mora no canto livre da seção de contato. */
+.has-petal-flower {
+  position: relative;
+}
+
+.petal-flower {
+  --flower-size: clamp(110px, 10vw, 150px);
+  --flower-petal: calc(var(--flower-size) * 0.42);
+  position: absolute;
+  top: clamp(70px, 9vw, 120px);
+  right: calc(var(--gutter) * 0.9);
+  width: var(--flower-size);
+  height: var(--flower-size);
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(20, 0, 4, 0.35));
+}
+
+.petal-flower .flower-petal {
+  left: calc(50% - var(--flower-petal) / 2);
+  top: calc(50% - var(--flower-petal) * 1.2);
+  transform-origin: 50% 100%;
+  filter: none;
+  will-change: auto;
+}
+
+.flower-heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--flower-petal) * 0.38);
+  height: calc(var(--flower-petal) * 0.38);
+  margin: calc(var(--flower-petal) * -0.19) 0 0
+    calc(var(--flower-petal) * -0.19);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #8e1426, #3c060f 70%);
+  box-shadow: 0 0 0 2px rgba(60, 6, 15, 0.5);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.flower-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 759px) {
+  .petal-flower {
+    --flower-size: 84px;
+    top: 34px;
+    right: 18px;
+  }
+}
+
+@media print {
+  .petal-layer,
+  .petal-flower {
+    display: none;
+  }
+}
