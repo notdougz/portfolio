@@ -211,6 +211,15 @@ h2 {
 .logo span {
   color: var(--blue);
 }
+.logo-mark {
+  display: block;
+  height: 26px;
+  width: auto;
+  color: var(--text);
+}
+.logo-dot {
+  fill: var(--blue);
+}
 .navigation {
   display: flex;
   gap: 26px;
@@ -1501,6 +1510,9 @@ dialog::backdrop {
   }
   .logo {
     font-size: 27px;
+  }
+  .logo-mark {
+    height: 20px;
   }
   .resume-link {
     padding: 0 12px;
@@ -3767,6 +3779,16 @@ html.curtain-out .curtain-blue {
 }
 .curtain-logo .dot {
   color: var(--blue);
+}
+.curtain-logo {
+  gap: 0;
+  align-items: flex-end;
+}
+.curtain-mark {
+  display: block;
+  height: clamp(44px, 9vw, 120px);
+  width: auto;
+  color: var(--text);
 }
 .curtain-note {
   margin: 0;
