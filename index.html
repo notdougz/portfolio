@@ -64,6 +64,18 @@
     />
     <link rel="stylesheet" href="styles/style.css" />
     <script type="module" src="scripts/main.js"></script>
+    <script>
+      // Prévias de reformulação: ?opcao=a|b|c carrega a opção (só para comparar).
+      (function () {
+        var o = new URLSearchParams(location.search).get("opcao");
+        if (!/^[abc]$/.test(o || "")) return;
+        document.documentElement.classList.add("opcao-" + o);
+        document.write(
+          '<link rel="stylesheet" href="/assets/previas/opcao-' + o + '.css">' +
+          '<script defer src="/assets/previas/opcao-' + o + '.js"><\/script>'
+        );
+      })();
+    </script>
     <link rel="alternate" hreflang="pt-BR" href="https://techdoug.com/" />
     <link
       rel="alternate"
@@ -636,6 +648,7 @@
           </div>
         </div>
       </section>
+      <div class="rosa-slot" aria-hidden="true"><div class="rosa"></div></div>
       <div class="stack-marquee" aria-hidden="true">
         <div class="marquee-track">
           <div class="marquee-group">

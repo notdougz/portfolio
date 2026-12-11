@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Prévias da reformulação, techdoug.com</title>
+    <style>
+      body {
+        margin: 0;
+        background: #05070b;
+        color: #e8eef6;
+        font: 15px/1.5 system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding: 18px 24px;
+      }
+      header strong {
+        margin-right: auto;
+        font-size: 17px;
+      }
+      header a {
+        color: inherit;
+        text-decoration: none;
+        padding: 9px 16px;
+        border-radius: 10px;
+        border: 1px solid #2b3543;
+      }
+      header a[aria-current] {
+        background: #70bdff;
+        color: #04111f;
+        border-color: #70bdff;
+        font-weight: 700;
+      }
+      .palco {
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 10px 24px 40px;
+      }
+      .tel {
+        flex: none;
+        width: 390px;
+        height: 844px;
+        border: 12px solid #1b2028;
+        border-radius: 52px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px #000a;
+      }
+      .tel iframe {
+        width: 390px;
+        height: 844px;
+        border: 0;
+      }
+      .pc {
+        flex: none;
+        width: 960px;
+        height: 600px;
+        border: 10px solid #1b2028;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px #000a;
+      }
+      .pc iframe {
+        width: 1440px;
+        height: 900px;
+        border: 0;
+        transform: scale(0.6667);
+        transform-origin: 0 0;
+      }
+      @media (max-width: 1460px) {
+        .pc {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>techdoug.com, prévias</strong>
+      <a href="?opcao=a">A. Teclas</a>
+      <a href="?opcao=b">B. Pôster</a>
+      <a href="?opcao=c">C. Matriz</a>
+      <a href="?opcao=">Site atual</a>
+    </header>
+    <div class="palco">
+      <div class="tel"><iframe title="Celular"></iframe></div>
+      <div class="pc"><iframe title="Computador"></iframe></div>
+    </div>
+    <script>
+      const o = new URLSearchParams(location.search).get("opcao") ?? "a";
+      document.querySelectorAll("header a").forEach((a) => {
+        if (a.getAttribute("href") === "?opcao=" + o)
+          a.setAttribute("aria-current", "page");
+      });
+      document
+        .querySelectorAll("iframe")
+        .forEach((f) => (f.src = "/" + (o ? "?opcao=" + o : "")));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+/* Opção A, "Teclas": o site inteiro vira um teclado. Tudo que se aperta
+   é uma tecla com curso de verdade; as tecnologias viram um teclado;
+   o cursor em pixel da marca pisca depois dos títulos. */
+html.opcao-a {
+  --bg: #0a0d13;
+  --surface: #131924;
+  --cap: #171e2a;
+  --cap-top: #1f2836;
+  --cap-edge: #05070b;
+  --line: #243041;
+  --blue: #70bdff;
+  --rose: #8f1d30;
+}
+html.opcao-a[data-theme="light"] {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --cap: #ffffff;
+  --cap-top: #ffffff;
+  --cap-edge: #b8c6d8;
+  --line: #d3dde9;
+  --blue: #0a6cc0;
+}
+
+/* A tecla: um único componente para todo botão e link de ação. */
+html.opcao-a .site-header .resume-link,
+html.opcao-a .site-header .language-switch,
+html.opcao-a .site-header .theme-toggle,
+html.opcao-a .menu-toggle,
+html.opcao-a .button,
+html.opcao-a .project-links a,
+html.opcao-a .project-links button,
+html.opcao-a .project-navigation .icon-button,
+html.opcao-a .copy-email,
+html.opcao-a .contact-social a,
+html.opcao-a .previous-toggle,
+html.opcao-a .a-dock a,
+html.opcao-a .a-dock button {
+  background: linear-gradient(var(--cap-top), var(--cap)) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 5px 0 var(--cap-edge),
+    0 9px 18px #0006,
+    inset 0 1px 0 #ffffff12 !important;
+  transform: translateY(0);
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out,
+    color 150ms !important;
+}
+html.opcao-a .site-header .resume-link:hover,
+html.opcao-a .button:hover,
+html.opcao-a .project-links a:hover,
+html.opcao-a .project-links button:hover,
+html.opcao-a .copy-email:hover,
+html.opcao-a .contact-social a:hover {
+  color: var(--blue) !important;
+}
+html.opcao-a .site-header .resume-link:active,
+html.opcao-a .site-header .language-switch:active,
+html.opcao-a .site-header .theme-toggle:active,
+html.opcao-a .menu-toggle:active,
+html.opcao-a .button:active,
+html.opcao-a .project-links a:active,
+html.opcao-a .project-links button:active,
+html.opcao-a .project-navigation .icon-button:active,
+html.opcao-a .copy-email:active,
+html.opcao-a .contact-social a:active,
+html.opcao-a .previous-toggle:active,
+html.opcao-a .a-dock a:active,
+html.opcao-a .a-dock button:active,
+html.opcao-a .is-pressed {
+  transform: translateY(4px) !important;
+  box-shadow:
+    0 1px 0 var(--cap-edge),
+    0 3px 8px #0005,
+    inset 0 1px 0 #ffffff12 !important;
+}
+
+/* Cabeçalho: no celular fica só a marca e a tecla do menu. */
+html.opcao-a .site-header {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+}
+html.opcao-a .site-header .navigation {
+  background: transparent;
+  border: 0;
+}
+html.opcao-a .site-header .navigation a {
+  border-radius: 10px;
+}
+html.opcao-a .site-header .navigation a.active {
+  background: var(--cap-top);
+  box-shadow: 0 3px 0 var(--cap-edge);
+}
+
+/* Títulos: o quadradinho azul da marca vira um cursor que pisca. */
+html.opcao-a h2::after,
+html.opcao-a .hero-intro h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.34em;
+  height: 0.34em;
+  margin-left: 0.12em;
+  background: var(--blue);
+  vertical-align: baseline;
+  animation: a-blink 1.05s steps(1) infinite;
+}
+html.opcao-a .contact-section h2::after {
+  display: none;
+}
+@keyframes a-blink {
+  50% {
+    opacity: 0;
+  }
+}
+html.opcao-a .hero-intro h1 span {
+  color: var(--text);
+}
+html.opcao-a .hero-greeting {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9px;
+  color: var(--blue);
+  background: var(--cap-top);
+  box-shadow: 0 3px 0 var(--cap-edge);
+  font-weight: 600;
+}
+
+/* Cartões: superfícies de tecla, sem a sombra cinza padrão. */
+html.opcao-a .education-cards article,
+html.opcao-a .experience.current,
+html.opcao-a .ai-workflow,
+html.opcao-a .project-detail {
+  background: linear-gradient(var(--cap-top), var(--cap));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow:
+    0 7px 0 var(--cap-edge),
+    inset 0 1px 0 #ffffff10;
+}
+
+/* Tecnologias: um teclado de verdade, tecla por tecla. */
+html.opcao-a .tech-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 14px 12px !important;
+}
+html.opcao-a .tech-item {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: space-between;
+  gap: 14px;
+  aspect-ratio: 1 / 0.86;
+  padding: 12px 12px 10px !important;
+  background: linear-gradient(var(--cap-top), var(--cap));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 6px 0 var(--cap-edge),
+    0 10px 18px #0005,
+    inset 0 1px 0 #ffffff12;
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out;
+  cursor: default;
+}
+html.opcao-a .tech-item .tech-orb {
+  width: 30px !important;
+  height: 30px !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.opcao-a .tech-item .tech-orb img {
+  width: 26px;
+  height: 26px;
+}
+html.opcao-a .tech-item span {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+html.opcao-a .tech-item:hover,
+html.opcao-a .tech-item.is-pressed {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 var(--cap-edge),
+    0 3px 8px #0005,
+    inset 0 1px 0 #ffffff12;
+}
+html.opcao-a .tech-item.is-pressed::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+}
+
+/* Faixa de tecnologias vira uma fileira de teclas. */
+html.opcao-a .stack-marquee span {
+  display: inline-block;
+  padding: 6px 16px;
+  margin: 0 4px;
+  border-radius: 12px;
+  background: linear-gradient(var(--cap-top), var(--cap));
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 0 var(--cap-edge);
+  -webkit-text-stroke: 0 !important;
+  color: var(--text) !important;
+}
+html.opcao-a .stack-marquee i {
+  display: none;
+}
+
+/* A rosa: pixel por pixel, conforme a página desce. */
+html.opcao-a .rosa-slot {
+  display: grid;
+  place-items: center;
+  padding: 40px 0 70px;
+}
+html.opcao-a .rosa {
+  width: clamp(64px, 9vw, 96px);
+}
+html.opcao-a .rosa svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 18px #8f1d3033);
+}
+html.opcao-a .rosa rect {
+  opacity: 0;
+  transform: translateY(6px);
+  transform-box: fill-box;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+html.opcao-a .rosa rect.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dock do celular: Currículo, idioma e tema descem para o polegar. */
+.a-dock {
+  display: none;
+}
+@media (max-width: 760px) {
+  html.opcao-a .site-header .resume-link,
+  html.opcao-a .site-header .language-switch,
+  html.opcao-a .site-header .theme-toggle {
+    display: none !important;
+  }
+  html.opcao-a .site-header {
+    justify-content: space-between;
+  }
+  html.opcao-a .site-header .logo-mark {
+    height: 22px;
+  }
+  html.opcao-a .menu-toggle {
+    width: 46px;
+    height: 42px;
+  }
+  html.opcao-a .a-dock {
+    position: fixed;
+    z-index: 60;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 140%);
+    display: flex;
+    gap: 8px;
+    padding: 8px 8px 13px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.opcao-a .a-dock.show {
+    transform: translate(-50%, 0);
+  }
+  html.opcao-a .a-dock a,
+  html.opcao-a .a-dock button {
+    height: 44px;
+    min-width: 48px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: 600 14px var(--font);
+    color: var(--text);
+  }
+  html.opcao-a .a-dock svg {
+    width: 18px;
+    height: 18px;
+  }
+  html.opcao-a .tech-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 9px !important;
+  }
+  html.opcao-a .tech-item span {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.opcao-a h2::after,
+  html.opcao-a .hero-intro h1::after {
+    animation: none;
+  }
+  html.opcao-a .rosa rect {
+    opacity: 1;
+    transform: none;
+  }
+}

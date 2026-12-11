@@ -1,0 +1,279 @@
+/* Opção B, "Pôster": o nome ocupa a tela inteira e o avatar fica na frente
+   dele; os títulos das seções são enormes e se preenchem conforme a rolagem.
+   Um gesto só, tipográfico; o resto fica quieto. */
+html.opcao-b {
+  --bg: #070a0f;
+  --stroke: #3a4a60;
+  --blue: #70bdff;
+}
+html.opcao-b[data-theme="light"] {
+  --bg: #f1f4f8;
+  --stroke: #9fb2c8;
+  --blue: #0a6cc0;
+}
+
+/* Herói: o nome é o pôster. */
+html.opcao-b .hero-intro {
+  position: static;
+}
+html.opcao-b .hero-grid {
+  display: block;
+  position: relative;
+  padding: 0;
+}
+html.opcao-b .hero-greeting,
+html.opcao-b .role-context {
+  display: none;
+}
+html.opcao-b .hero-intro h1 {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  text-align: center;
+  font-size: clamp(76px, 16.5vw, 300px);
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+  color: var(--text);
+}
+html.opcao-b .hero-intro h1 br {
+  display: block;
+}
+html.opcao-b .hero-intro h1 span {
+  color: transparent !important;
+  -webkit-text-stroke: 2px var(--blue);
+}
+html.opcao-b .hero-intro h1 span * {
+  color: transparent !important;
+}
+html.opcao-b .portrait-halo {
+  opacity: 0.6;
+}
+html.opcao-b .hero-summary {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 70px;
+  max-width: 340px;
+  margin: 0;
+  font-size: 17px;
+}
+html.opcao-b .hero-role {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 70px;
+}
+html.opcao-b .role-title {
+  font-size: clamp(22px, 2.1vw, 34px) !important;
+  letter-spacing: -0.03em;
+}
+html.opcao-b .scroll-cue {
+  display: none;
+}
+
+/* Títulos das seções: contorno que se enche de tinta com a rolagem. */
+html.opcao-b main h2:not(#hero-title):not(#contact-title) {
+  font-size: clamp(54px, 10.5vw, 170px) !important;
+  line-height: 0.88 !important;
+  letter-spacing: -0.06em !important;
+  font-weight: 800;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px var(--stroke);
+  background: linear-gradient(
+    100deg,
+    var(--text) calc(var(--fill, 0) * 100% - 8%),
+    transparent calc(var(--fill, 0) * 100% + 8%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-wrap: balance;
+}
+html.opcao-b main h2:not(#hero-title):not(#contact-title) * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+html.opcao-b .section-kicker,
+html.opcao-b .eyebrow {
+  color: var(--blue);
+}
+
+/* Contato vira o fecho do pôster. */
+html.opcao-b #contact-title {
+  font-size: clamp(64px, 13vw, 230px) !important;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+/* Experiência e projetos: números grandes em contorno, nada de cartão. */
+html.opcao-b .experience-year {
+  font-size: clamp(40px, 5vw, 76px) !important;
+  line-height: 0.9 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 1.2px var(--blue);
+}
+html.opcao-b .project-index {
+  font: 800 clamp(48px, 6vw, 96px) / 0.9 var(--display) !important;
+  letter-spacing: -0.05em;
+  color: transparent !important;
+  -webkit-text-stroke: 1.2px var(--stroke);
+}
+html.opcao-b .education-cards article,
+html.opcao-b .experience.current,
+html.opcao-b .ai-workflow {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-top: 2px solid var(--text) !important;
+  border-radius: 0 !important;
+}
+html.opcao-b .stack-marquee span {
+  font-size: clamp(40px, 6vw, 92px) !important;
+  font-weight: 800;
+}
+
+/* A rosa: um traço só, desenhado pela rolagem. */
+html.opcao-b .rosa-slot {
+  display: grid;
+  place-items: center;
+  padding: 30px 0 60px;
+}
+html.opcao-b .rosa {
+  width: clamp(70px, 8vw, 104px);
+}
+html.opcao-b .rosa svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+html.opcao-b .rosa path {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Celular: só a marca e a palavra Menu; o menu ocupa a tela. */
+html.opcao-b .b-menu-extra {
+  display: none;
+}
+@media (max-width: 999px) {
+  html.opcao-b .site-header .resume-link,
+  html.opcao-b .site-header .language-switch,
+  html.opcao-b .site-header .theme-toggle {
+    display: none !important;
+  }
+  html.opcao-b .menu-toggle {
+    width: auto !important;
+    padding: 0 4px;
+    flex-direction: row !important;
+    gap: 0 !important;
+  }
+  html.opcao-b .menu-toggle span {
+    display: none;
+  }
+  html.opcao-b .menu-toggle::before {
+    content: "Menu";
+    font: 600 16px var(--font);
+    color: var(--text);
+  }
+  html.opcao-b .menu-toggle[aria-expanded="true"]::before {
+    content: "Fechar";
+  }
+  html.opcao-b .site-header .navigation.open {
+    position: fixed !important;
+    inset: 68px 0 0 0 !important;
+    height: calc(100svh - 68px);
+    padding: 28px 22px 40px !important;
+    background: var(--bg) !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 0 !important;
+    border: 0 !important;
+  }
+  html.opcao-b .site-header .navigation.open > a {
+    font: 800 46px/1.05 var(--display) !important;
+    letter-spacing: -0.05em;
+    min-height: 0 !important;
+    padding: 6px 0 !important;
+    color: var(--text) !important;
+  }
+  html.opcao-b .navigation.open .b-menu-extra {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+  html.opcao-b .b-menu-extra a,
+  html.opcao-b .b-menu-extra button {
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 15px var(--font) !important;
+    color: var(--text);
+  }
+  html.opcao-b .b-menu-extra a:first-child {
+    background: var(--text);
+    color: var(--bg);
+  }
+  html.opcao-b .b-menu-extra svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 760px) {
+  html.opcao-b .hero {
+    min-height: 900px !important;
+  }
+  html.opcao-b .hero-intro h1 {
+    top: 250px;
+    font-size: 25vw;
+    line-height: 0.82;
+  }
+  html.opcao-b .hero-intro h1 span {
+    -webkit-text-stroke-width: 1.5px;
+  }
+  html.opcao-b .hero-role {
+    left: 0;
+    right: 0;
+    bottom: 150px;
+    margin: 0;
+    text-align: left;
+  }
+  html.opcao-b .role-title {
+    font-size: 26px !important;
+  }
+  html.opcao-b .hero-summary {
+    right: 0;
+    bottom: 50px;
+    max-width: none;
+    font-size: 16px;
+  }
+  html.opcao-b .avatar-track,
+  html.opcao-b .avatar-stage {
+    height: 900px !important;
+  }
+  html.opcao-b .hero-portrait {
+    top: auto !important;
+    bottom: 215px !important;
+    height: 500px !important;
+    transform: translateX(-50%) !important;
+  }
+  html.opcao-b .avatar-stage {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.opcao-b main h2 {
+    --fill: 1.2 !important;
+  }
+}

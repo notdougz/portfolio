@@ -11,6 +11,7 @@ export default defineConfig({
           "about.html",
           "projects.html",
           "curriculo.html",
+          "previas.html",
           "robots.txt",
           "sitemap.xml",
         ])
