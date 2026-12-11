@@ -1,270 +1,41 @@
-/* Opção B, "Pôster": o nome ocupa a tela inteira e o avatar fica na frente
-   dele; os títulos das seções são enormes e se preenchem conforme a rolagem.
-   Um gesto só, tipográfico; o resto fica quieto. */
-html.opcao-b {
-  --bg: #070a0f;
-  --stroke: #3a4a60;
-  --blue: #70bdff;
-}
-html.opcao-b[data-theme="light"] {
-  --bg: #f1f4f8;
-  --stroke: #9fb2c8;
-  --blue: #0a6cc0;
-}
-
-/* Herói: o nome é o pôster. */
-html.opcao-b .hero-intro {
-  position: static;
-}
-html.opcao-b .hero-grid {
-  display: block;
-  position: relative;
-  padding: 0;
-}
-html.opcao-b .hero-greeting,
-html.opcao-b .role-context {
-  display: none;
-}
-html.opcao-b .hero-intro h1 {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 46%;
-  transform: translate(-50%, -50%);
-  width: 100vw;
-  text-align: center;
-  font-size: clamp(76px, 16.5vw, 300px);
-  line-height: 0.8;
-  letter-spacing: -0.065em;
-  font-weight: 800;
-  color: var(--text);
-}
-html.opcao-b .hero-intro h1 br {
-  display: block;
-}
-html.opcao-b .hero-intro h1 span {
-  color: transparent !important;
-  -webkit-text-stroke: 2px var(--blue);
-}
-html.opcao-b .hero-intro h1 span * {
-  color: transparent !important;
-}
-html.opcao-b .portrait-halo {
-  opacity: 0.6;
-}
-html.opcao-b .hero-summary {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  bottom: 70px;
-  max-width: 340px;
-  margin: 0;
-  font-size: 17px;
-}
-html.opcao-b .hero-role {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 70px;
-}
-html.opcao-b .role-title {
-  font-size: clamp(22px, 2.1vw, 34px) !important;
-  letter-spacing: -0.03em;
-}
-html.opcao-b .scroll-cue {
-  display: none;
-}
-
-/* Títulos das seções: contorno que se enche de tinta com a rolagem. */
-html.opcao-b main h2:not(#hero-title):not(#contact-title) {
-  font-size: clamp(54px, 10.5vw, 170px) !important;
-  line-height: 0.88 !important;
-  letter-spacing: -0.06em !important;
-  font-weight: 800;
-  color: transparent !important;
-  -webkit-text-stroke: 1.5px var(--stroke);
-  background: linear-gradient(
-    100deg,
-    var(--text) calc(var(--fill, 0) * 100% - 8%),
-    transparent calc(var(--fill, 0) * 100% + 8%)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-wrap: balance;
-}
-html.opcao-b main h2:not(#hero-title):not(#contact-title) * {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-}
-html.opcao-b .section-kicker,
-html.opcao-b .eyebrow {
-  color: var(--blue);
-}
-
-/* Contato vira o fecho do pôster. */
-html.opcao-b #contact-title {
-  font-size: clamp(64px, 13vw, 230px) !important;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-}
-
-/* Experiência e projetos: números grandes em contorno, nada de cartão. */
-html.opcao-b .experience-year {
-  font-size: clamp(40px, 5vw, 76px) !important;
-  line-height: 0.9 !important;
-  color: transparent !important;
-  -webkit-text-stroke: 1.2px var(--blue);
-}
-html.opcao-b .project-index {
-  font: 800 clamp(48px, 6vw, 96px) / 0.9 var(--display) !important;
-  letter-spacing: -0.05em;
-  color: transparent !important;
-  -webkit-text-stroke: 1.2px var(--stroke);
-}
-html.opcao-b .education-cards article,
-html.opcao-b .experience.current,
-html.opcao-b .ai-workflow {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  border-top: 2px solid var(--text) !important;
-  border-radius: 0 !important;
-}
-html.opcao-b .stack-marquee span {
-  font-size: clamp(40px, 6vw, 92px) !important;
-  font-weight: 800;
-}
-
-/* A rosa: um traço só, desenhado pela rolagem. */
-html.opcao-b .rosa-slot {
-  display: grid;
-  place-items: center;
-  padding: 30px 0 60px;
-}
-html.opcao-b .rosa {
-  width: clamp(70px, 8vw, 104px);
-}
-html.opcao-b .rosa svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-html.opcao-b .rosa path {
-  fill: none;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Celular: só a marca e a palavra Menu; o menu ocupa a tela. */
-html.opcao-b .b-menu-extra {
-  display: none;
-}
-@media (max-width: 999px) {
-  html.opcao-b .site-header .resume-link,
-  html.opcao-b .site-header .language-switch,
-  html.opcao-b .site-header .theme-toggle {
-    display: none !important;
-  }
-  html.opcao-b .menu-toggle {
-    width: auto !important;
-    padding: 0 4px;
-    flex-direction: row !important;
-    gap: 0 !important;
-  }
-  html.opcao-b .menu-toggle span {
-    display: none;
-  }
-  html.opcao-b .menu-toggle::before {
-    content: "Menu";
-    font: 600 16px var(--font);
-    color: var(--text);
-  }
-  html.opcao-b .menu-toggle[aria-expanded="true"]::before {
-    content: "Fechar";
-  }
-  html.opcao-b .site-header .navigation.open {
-    position: fixed !important;
-    inset: 68px 0 0 0 !important;
-    height: calc(100svh - 68px);
-    padding: 28px 22px 40px !important;
-    background: var(--bg) !important;
-    display: flex !important;
-    flex-direction: column;
-    gap: 0 !important;
-    border: 0 !important;
-  }
-  html.opcao-b .site-header .navigation.open > a {
-    font: 800 46px/1.05 var(--display) !important;
-    letter-spacing: -0.05em;
-    min-height: 0 !important;
-    padding: 6px 0 !important;
-    color: var(--text) !important;
-  }
-  html.opcao-b .navigation.open .b-menu-extra {
-    display: flex;
-    gap: 10px;
-    margin-top: auto;
-    flex-wrap: wrap;
-  }
-  html.opcao-b .b-menu-extra a,
-  html.opcao-b .b-menu-extra button {
-    height: 48px;
-    padding: 0 18px;
-    border-radius: 999px;
-    border: 1.5px solid var(--text);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font: 600 15px var(--font) !important;
-    color: var(--text);
-  }
-  html.opcao-b .b-menu-extra a:first-child {
-    background: var(--text);
-    color: var(--bg);
-  }
-  html.opcao-b .b-menu-extra svg {
-    width: 18px;
-    height: 18px;
-  }
-}
+/* ---- Comum às 3 prévias ---- */
+/* Celular: o logo não encosta mais nas ações; Currículo vira só o ícone de download. */
 @media (max-width: 760px) {
-  /* No celular o pôster vira fluxo normal: nome enorme, depois o texto,
-     depois o avatar, sem nada sobreposto. */
-  html.opcao-b .hero-intro h1 {
-    position: static;
-    transform: none;
-    width: auto;
-    margin: 0 -4px;
-    text-align: left;
-    font-size: 23vw;
-    line-height: 0.84;
-  }
-  html.opcao-b .hero-intro h1 span {
-    -webkit-text-stroke-width: 1.5px;
-  }
-  html.opcao-b .hero-summary,
-  html.opcao-b .hero-role {
-    position: static;
-    max-width: 32ch;
-    margin: 28px 0 0;
-    text-align: left;
-  }
-  html.opcao-b .hero-summary {
-    font-size: 17px;
-  }
-  html.opcao-b .hero-role {
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px solid var(--stroke);
-  }
-  html.opcao-b .role-title {
-    font-size: 26px !important;
+  .site-header .logo-mark { height: 17px; }
+  .site-header .resume-link { width: 40px; min-width: 40px; padding: 0; justify-content: center; }
+  .site-header .resume-link span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html.opcao-b main h2 {
-    --fill: 1.2 !important;
-  }
+/* Rosa: discreta, no meio da página, entre IA e projetos. */
+.rosa-slot { display: grid; place-items: center; height: clamp(230px, 28vw, 330px); pointer-events: none; position: relative; }
+.rosa { width: clamp(92px, 8.4vw, 120px); }
+.rosa-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rosa-svg .r-glow { opacity: var(--glow, 0); transition: opacity .3s; }
+:root[data-theme="light"] .rosa-svg .r-glow { opacity: calc(var(--glow, 0) * .45); }
+:root[data-theme="light"] .rosa-svg .r-stem,
+:root[data-theme="light"] .rosa-svg .r-thorn,
+:root[data-theme="light"] .rosa-svg .r-sepala { stroke: #241a1c; }
+
+/* ---- Opção B · Constelação: a stack vira um mapa de ligações ---- */
+.opcao-b .tech-groups { position: relative; }
+.opcao-b .tech-item { position: relative; z-index: 1; }
+.b-mapa { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.b-mapa path {
+  fill: none; stroke: color-mix(in srgb, var(--blue) 34%, var(--line)); stroke-width: 1.1;
+  stroke-dasharray: var(--len); stroke-dashoffset: calc(var(--len) * (1 - var(--p, 0)));
+  transition: stroke .25s, stroke-width .25s, opacity .25s;
 }
+.b-mapa circle { fill: var(--blue); filter: drop-shadow(0 0 4px var(--blue)); opacity: var(--pulso, 0); }
+.b-mapa.foco path { opacity: .18; }
+.b-mapa.foco path.on { opacity: 1; stroke: var(--blue); stroke-width: 1.6; }
+.opcao-b .tech-item .tech-orb { transition: box-shadow .3s, border-color .3s, transform .3s var(--ease-ui); }
+.opcao-b .tech-item.b-ligado .tech-orb {
+  border-color: color-mix(in srgb, var(--blue) 60%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 14%, transparent), 0 0 22px color-mix(in srgb, var(--blue) 30%, transparent);
+}
+.opcao-b .tech-item.b-ligado.b-centro .tech-orb { transform: translateY(-3px); }
+:root[data-theme="light"] .b-mapa path { stroke: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+/* Rosa B: o traço desenha a rosa, depois a cor preenche. */
+.opcao-b .rosa-svg .r-line { stroke-dasharray: var(--len); }

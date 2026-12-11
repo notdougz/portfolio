@@ -1,328 +1,57 @@
-/* Opção A, "Teclas": o site inteiro vira um teclado. Tudo que se aperta
-   é uma tecla com curso de verdade; as tecnologias viram um teclado;
-   o cursor em pixel da marca pisca depois dos títulos. */
-html.opcao-a {
-  --bg: #0a0d13;
-  --surface: #131924;
-  --cap: #171e2a;
-  --cap-top: #1f2836;
-  --cap-edge: #05070b;
-  --line: #243041;
-  --blue: #70bdff;
-  --rose: #7a1022;
-}
-html.opcao-a[data-theme="light"] {
-  --bg: #eef2f7;
-  --surface: #ffffff;
-  --cap: #ffffff;
-  --cap-top: #ffffff;
-  --cap-edge: #b8c6d8;
-  --line: #d3dde9;
-  --blue: #0a6cc0;
-}
-
-/* A tecla: um único componente para todo botão e link de ação. */
-html.opcao-a .site-header .resume-link,
-html.opcao-a .site-header .language-switch,
-html.opcao-a .site-header .theme-toggle,
-html.opcao-a .menu-toggle,
-html.opcao-a .button,
-html.opcao-a .project-links a,
-html.opcao-a .project-links button,
-html.opcao-a .project-navigation .icon-button,
-html.opcao-a .copy-email,
-html.opcao-a .contact-social a,
-html.opcao-a .previous-toggle,
-html.opcao-a .a-dock a,
-html.opcao-a .a-dock button {
-  background: linear-gradient(var(--cap-top), var(--cap)) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 12px !important;
-  box-shadow:
-    0 5px 0 var(--cap-edge),
-    0 9px 18px #0006,
-    inset 0 1px 0 #ffffff12 !important;
-  transform: translateY(0);
-  transition:
-    transform 90ms ease-out,
-    box-shadow 90ms ease-out,
-    color 150ms !important;
-}
-html.opcao-a .site-header .resume-link:hover,
-html.opcao-a .button:hover,
-html.opcao-a .project-links a:hover,
-html.opcao-a .project-links button:hover,
-html.opcao-a .copy-email:hover,
-html.opcao-a .contact-social a:hover {
-  color: var(--blue) !important;
-}
-html.opcao-a .site-header .resume-link:active,
-html.opcao-a .site-header .language-switch:active,
-html.opcao-a .site-header .theme-toggle:active,
-html.opcao-a .menu-toggle:active,
-html.opcao-a .button:active,
-html.opcao-a .project-links a:active,
-html.opcao-a .project-links button:active,
-html.opcao-a .project-navigation .icon-button:active,
-html.opcao-a .copy-email:active,
-html.opcao-a .contact-social a:active,
-html.opcao-a .previous-toggle:active,
-html.opcao-a .a-dock a:active,
-html.opcao-a .a-dock button:active,
-html.opcao-a .is-pressed {
-  transform: translateY(4px) !important;
-  box-shadow:
-    0 1px 0 var(--cap-edge),
-    0 3px 8px #0005,
-    inset 0 1px 0 #ffffff12 !important;
-}
-
-/* Cabeçalho: no celular fica só a marca e a tecla do menu. */
-html.opcao-a .site-header {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(14px);
-}
-html.opcao-a .site-header .navigation {
-  background: transparent;
-  border: 0;
-}
-html.opcao-a .site-header .navigation a {
-  border-radius: 10px;
-}
-html.opcao-a .site-header .navigation a.active {
-  background: var(--cap-top);
-  box-shadow: 0 3px 0 var(--cap-edge);
-}
-
-/* Títulos: o quadradinho azul da marca vira um cursor que pisca. */
-html.opcao-a h2 > :last-child::after,
-html.opcao-a .hero-intro h1 > :last-child::after {
-  content: "";
-  display: inline-block;
-  width: 0.34em;
-  height: 0.34em;
-  margin-left: 0.12em;
-  background: var(--blue);
-  vertical-align: baseline;
-  animation: a-blink 1.05s steps(1) infinite;
-}
-html.opcao-a .contact-section h2 > :last-child::after {
-  display: none;
-}
-@keyframes a-blink {
-  50% {
-    opacity: 0;
-  }
-}
-html.opcao-a .hero-intro h1 span {
-  color: var(--text);
-}
-html.opcao-a .hero-greeting {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 9px;
-  color: var(--blue);
-  background: var(--cap-top);
-  box-shadow: 0 3px 0 var(--cap-edge);
-  font-weight: 600;
-}
-
-/* Cartões: superfícies de tecla, sem a sombra cinza padrão. */
-html.opcao-a .education-cards article,
-html.opcao-a .experience.current,
-html.opcao-a .ai-workflow,
-html.opcao-a .project-detail {
-  background: linear-gradient(var(--cap-top), var(--cap));
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow:
-    0 7px 0 var(--cap-edge),
-    inset 0 1px 0 #ffffff10;
-}
-html.opcao-a .ai-workflow {
-  padding: 30px 34px 34px !important;
-  align-items: start;
-}
-
-/* Tecnologias: um teclado de verdade, tecla por tecla. */
-html.opcao-a .tech-list {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 14px 12px !important;
-}
-html.opcao-a .tech-list > li {
-  width: 100%;
-}
-html.opcao-a .tech-item {
-  position: relative;
-  width: 100%;
-  display: flex !important;
-  flex-direction: column;
-  align-items: flex-start !important;
-  justify-content: space-between;
-  gap: 14px;
-  aspect-ratio: 1 / 0.86;
-  padding: 12px 12px 10px !important;
-  background: linear-gradient(var(--cap-top), var(--cap));
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow:
-    0 6px 0 var(--cap-edge),
-    0 10px 18px #0005,
-    inset 0 1px 0 #ffffff12;
-  transition:
-    transform 90ms ease-out,
-    box-shadow 90ms ease-out;
-  cursor: default;
-}
-html.opcao-a .tech-item .tech-orb {
-  width: 30px !important;
-  height: 30px !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-html.opcao-a .tech-item .tech-orb img {
-  width: 26px;
-  height: 26px;
-}
-html.opcao-a .tech-item span {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-html.opcao-a .tech-item:hover,
-html.opcao-a .tech-item.is-pressed {
-  transform: translateY(5px);
-  box-shadow:
-    0 1px 0 var(--cap-edge),
-    0 3px 8px #0005,
-    inset 0 1px 0 #ffffff12;
-}
-html.opcao-a .tech-item.is-pressed::after {
-  content: "";
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  width: 6px;
-  height: 6px;
-  background: var(--blue);
-  box-shadow: 0 0 10px var(--blue);
-}
-
-/* Faixa de tecnologias vira uma fileira de teclas. */
-html.opcao-a .stack-marquee span {
-  display: inline-block;
-  padding: 6px 16px;
-  margin: 0 4px;
-  border-radius: 12px;
-  background: linear-gradient(var(--cap-top), var(--cap));
-  border: 1px solid var(--line);
-  box-shadow: 0 5px 0 var(--cap-edge);
-  -webkit-text-stroke: 0 !important;
-  color: var(--text) !important;
-}
-html.opcao-a .stack-marquee i {
-  display: none;
-}
-
-/* A rosa: pixel por pixel, conforme a página desce. */
-html.opcao-a .rosa-slot {
-  display: grid;
-  place-items: center;
-  padding: 56px 0 80px;
-}
-html.opcao-a .rosa {
-  width: clamp(92px, 11vw, 132px);
-}
-html.opcao-a .rosa svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  
-}
-html.opcao-a .rosa rect {
-  opacity: 0;
-  transform: translateY(6px);
-  transform-box: fill-box;
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
-}
-html.opcao-a .rosa rect.on {
-  opacity: 1;
-  transform: none;
-}
-
-/* Dock do celular: Currículo, idioma e tema descem para o polegar. */
-.a-dock {
-  display: none;
-}
+/* ---- Comum às 3 prévias ---- */
+/* Celular: o logo não encosta mais nas ações; Currículo vira só o ícone de download. */
 @media (max-width: 760px) {
-  html.opcao-a .site-header .resume-link,
-  html.opcao-a .site-header .language-switch,
-  html.opcao-a .site-header .theme-toggle {
-    display: none !important;
+  .site-header .logo-mark { height: 17px; }
+  .site-header .resume-link { width: 40px; min-width: 40px; padding: 0; justify-content: center; }
+  .site-header .resume-link span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
   }
-  html.opcao-a .site-header {
-    justify-content: space-between;
-  }
-  html.opcao-a .site-header .logo-mark {
-    height: 22px;
-  }
-  html.opcao-a .menu-toggle {
-    width: 46px;
-    height: 42px;
-  }
-  html.opcao-a .a-dock {
-    position: fixed;
-    z-index: 60;
-    left: 50%;
-    bottom: calc(14px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 140%);
-    display: flex;
-    gap: 8px;
-    padding: 8px 8px 13px;
-    border-radius: 18px;
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--line);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  html.opcao-a .a-dock.show {
-    transform: translate(-50%, 0);
-  }
-  html.opcao-a .a-dock a,
-  html.opcao-a .a-dock button {
-    height: 44px;
-    min-width: 48px;
-    padding: 0 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font: 600 14px var(--font);
-    color: var(--text);
-  }
-  html.opcao-a .a-dock svg {
-    width: 18px;
-    height: 18px;
-  }
-  html.opcao-a .tech-list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px 9px !important;
-  }
-  html.opcao-a .tech-item span {
-    font-size: 12px;
-  }
+}
+/* Rosa: discreta, no meio da página, entre IA e projetos. */
+.rosa-slot { display: grid; place-items: center; height: clamp(230px, 28vw, 330px); pointer-events: none; position: relative; }
+.rosa { width: clamp(92px, 8.4vw, 120px); }
+.rosa-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rosa-svg .r-glow { opacity: var(--glow, 0); transition: opacity .3s; }
+:root[data-theme="light"] .rosa-svg .r-glow { opacity: calc(var(--glow, 0) * .45); }
+:root[data-theme="light"] .rosa-svg .r-stem,
+:root[data-theme="light"] .rosa-svg .r-thorn,
+:root[data-theme="light"] .rosa-svg .r-sepala { stroke: #241a1c; }
+
+/* ---- Opção A · Teclas: teclas flutuando em volta do avatar ---- */
+.a-teclas { position: absolute; inset: 0; pointer-events: none; }
+.a-tecla {
+  position: absolute; left: var(--x); top: var(--y);
+  width: calc(clamp(50px, 4.4vw, 70px) * var(--s, 1)); aspect-ratio: 1;
+  display: grid; place-items: center; border-radius: 28%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 82%, #ffffff 18%), var(--surface) 62%);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, #ffffff 8%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -4px 0 rgba(0,0,0,.38), 0 18px 34px rgba(0,0,0,.42);
+  translate: calc(var(--mx, 0) * var(--d) * 1px) calc((var(--my, 0) + var(--sy, 0)) * var(--d) * 1px);
+  rotate: var(--r, 0deg);
+  opacity: 0; scale: .4;
+  transition: opacity .7s var(--ease-ui), scale .9s cubic-bezier(.34, 1.56, .64, 1), translate .5s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s;
+}
+.a-teclas.on .a-tecla { opacity: 1; scale: 1; }
+.a-tecla > span { display: grid; place-items: center; width: 100%; height: 100%; animation: a-flutua var(--t, 7s) ease-in-out infinite; animation-delay: calc(var(--i) * -1.3s); }
+.a-tecla img { width: 44%; height: auto; }
+.a-tecla.atras { z-index: -1; filter: blur(1.2px) brightness(.8); }
+@keyframes a-flutua { 50% { transform: translateY(-9px) rotate(2deg); } }
+:root[data-theme="light"] .a-tecla {
+  background: linear-gradient(180deg, #ffffff, #eef2f7);
+  border-color: rgba(20, 30, 45, .1);
+  box-shadow: inset 0 -4px 0 rgba(20, 30, 45, .08), 0 16px 30px rgba(20, 30, 45, .14);
+}
+@media (max-width: 999px) {
+  .a-tecla { width: calc(46px * var(--s, 1)); }
+  .a-tecla.so-pc { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.opcao-a h2 > :last-child::after,
-  html.opcao-a .hero-intro h1 > :last-child::after {
-    animation: none;
-  }
-  html.opcao-a .rosa rect {
-    opacity: 1;
-    transform: none;
-  }
+  .a-tecla > span { animation: none; }
 }
+/* Rosa A: as pétalas se abrem com a rolagem. */
+.opcao-a .rosa-svg .r-petal, .opcao-a .rosa-svg .r-spiral, .opcao-a .rosa-svg .r-brilho, .opcao-a .rosa-svg .r-sepala {
+  transform-box: view-box; transform-origin: 60px 62px;
+}
+.opcao-a .rosa-svg .r-haste .r-line { stroke-dasharray: var(--len); }

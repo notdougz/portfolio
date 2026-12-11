@@ -1,68 +1,138 @@
-// Opção B, "Pôster".
+/* Opção B · Constelação */
 (function () {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const base = (document.currentScript && document.currentScript.src || "").replace(/opcao-b\.js.*$/, "");
+  const s = document.createElement("script");
+  s.src = base + "rosa.js";
+  s.onload = iniciarRosa;
+  document.head.appendChild(s);
 
-  // Títulos se enchem de tinta enquanto passam pela tela.
-  const titles = [
-    ...document.querySelectorAll("main h2:not(#hero-title):not(#contact-title)"),
+  const pares = [
+    ["Python", "FastAPI"], ["Python", "Django"], ["FastAPI", "PostgreSQL"], ["Django", "PostgreSQL"],
+    ["PostgreSQL", "MySQL"], ["Node.js", "AdonisJS"], ["AdonisJS", "MySQL"],
+    ["React", "Next.js"], ["TypeScript", "React"], ["TypeScript", "JavaScript"], ["JavaScript", "HTML5"], ["HTML5", "CSS"],
+    ["Vitest", "Playwright"], ["Docker", "GitHub Actions"], ["Git", "GitHub Actions"],
+    ["Node.js", "TypeScript", 1], ["Python", "Pytest", 1], ["TypeScript", "Vitest", 1], ["FastAPI", "Docker", 1], ["Next.js", "Playwright", 1],
   ];
-  // Rosa: um traço contínuo que se desenha com a rolagem.
-  const slot = document.querySelector(".rosa");
-  if (slot) {
-    slot.innerHTML = `<svg viewBox="0 0 100 170" aria-hidden="true">
-      <path stroke="#7a1022" d="M52 38c-5-6-15-2-13 6 2 7 14 8 18 0 5-10-6-19-17-15-12 5-14 21-4 29 11 9 30 4 34-10 4-15-8-29-24-29"/>
-      <path stroke="#7a1022" d="M32 34c-9 9-10 26 0 36 10 10 28 11 38 2 9-8 11-22 6-33"/>
-      <path stroke="#4a0914" d="M30 50c-6 2-9 8-6 14M76 46c6 4 7 12 3 18"/>
-      <path stroke="#3a2328" d="M51 80c-3 22 2 44-2 84"/>
-      <path stroke="#3a2328" d="M50 120c-12-11-28-10-36-1 12 8 27 9 36 1zM51 104c9-8 22-8 29 0-9 6-21 7-29 0z"/>
-      <path stroke="#3a2328" d="M49 140l-5-3M52 92l5-2"/>
-    </svg>`;
-  }
-  const strokes = slot ? [...slot.querySelectorAll("path")] : [];
-  strokes.forEach((p) => {
-    const len = p.getTotalLength();
-    p.style.strokeDasharray = len;
-    p.style.strokeDashoffset = reduced ? 0 : len;
-    p.dataset.len = len;
-  });
+  const NS = "http://www.w3.org/2000/svg";
 
-  function tick() {
-    const vh = innerHeight;
-    titles.forEach((h) => {
-      const r = h.getBoundingClientRect();
-      const t = (vh * 0.95 - r.top) / (vh * 0.55);
-      h.style.setProperty("--fill", reduced ? 1.2 : Math.max(0, Math.min(1.2, t)));
-    });
-    if (slot && !reduced) {
-      const r = slot.getBoundingClientRect();
-      const t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.65)));
-      strokes.forEach((p, i) => {
-        // Cada traço começa um pouco depois do anterior.
-        const local = Math.max(0, Math.min(1, t * 1.6 - i * 0.12));
-        p.style.strokeDashoffset = p.dataset.len * (1 - local);
+  function montarMapa() {
+    const grupos = document.querySelector(".tech-section .tech-groups");
+    if (!grupos) return;
+    const itens = new Map();
+    for (const li of grupos.querySelectorAll(".tech-item")) itens.set(li.querySelector("span").textContent.trim(), li);
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "b-mapa");
+    svg.setAttribute("aria-hidden", "true");
+    grupos.prepend(svg);
+    let arestas = [];
+    let progresso = 0;
+
+    const centro = (li, ref) => {
+      const o = li.querySelector(".tech-orb").getBoundingClientRect();
+      return [o.left + o.width / 2 - ref.left, o.top + o.height / 2 - ref.top, o.width / 2];
+    };
+    function desenhar() {
+      svg.innerHTML = "";
+      arestas = [];
+      const ref = grupos.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${ref.width} ${ref.height}`);
+      const estreito = innerWidth <= 760;
+      pares.forEach(([a, b, cruza], k) => {
+        if (cruza && estreito) return;
+        const A = itens.get(a), B = itens.get(b);
+        if (!A || !B) return;
+        let [x1, y1, r1] = centro(A, ref), [x2, y2, r2] = centro(B, ref);
+        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+        // começa e termina na borda da bolinha
+        x1 += (dx / L) * r1; y1 += (dy / L) * r1; x2 -= (dx / L) * r2; y2 -= (dy / L) * r2;
+        const curva = (k % 2 ? 1 : -1) * Math.min(46, L * 0.18);
+        const cx = (x1 + x2) / 2 - (dy / L) * curva, cy = (y1 + y2) / 2 + (dx / L) * curva;
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+        svg.appendChild(p);
+        p.style.setProperty("--len", Math.ceil(p.getTotalLength()));
+        arestas.push({ p, a, b, k });
+        if (k % 3 === 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("r", "2.2");
+          const mov = document.createElementNS(NS, "animateMotion");
+          mov.setAttribute("dur", `${3.2 + (k % 4) * 0.6}s`);
+          mov.setAttribute("repeatCount", "indefinite");
+          mov.setAttribute("begin", `${(k % 5) * 0.7}s`);
+          mov.setAttribute("path", p.getAttribute("d"));
+          c.appendChild(mov);
+          svg.appendChild(c);
+        }
       });
+      aplicar();
+    }
+    function aplicar() {
+      arestas.forEach(({ p }, i) => {
+        const t = Math.min(1, Math.max(0, (progresso - i * 0.025) / 0.45));
+        p.style.setProperty("--p", t.toFixed(3));
+      });
+      svg.style.setProperty("--pulso", progresso >= 1 ? 0.9 : 0);
+    }
+    const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pedido = false;
+    const medir = () => {
+      pedido = false;
+      const r = grupos.getBoundingClientRect();
+      const p = reduz ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.9 - r.top) / (innerHeight * 0.55)));
+      if (p !== progresso) { progresso = Math.max(progresso, p); aplicar(); }
+    };
+    addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(medir); } }, { passive: true });
+    let t;
+    const redesenhar = () => { clearTimeout(t); t = setTimeout(desenhar, 150); };
+    addEventListener("resize", redesenhar);
+    new ResizeObserver(redesenhar).observe(grupos);
+    for (const img of grupos.querySelectorAll("img")) if (!img.complete) img.addEventListener("load", redesenhar, { once: true });
+    setTimeout(desenhar, 300);
+    setTimeout(desenhar, 2000);
+    medir();
+
+    // passar o mouse (ou tocar) numa tecnologia acende as ligações dela
+    const focar = (nome) => {
+      svg.classList.toggle("foco", !!nome);
+      for (const li of itens.values()) li.classList.remove("b-ligado", "b-centro");
+      arestas.forEach(({ p, a, b }) => {
+        const on = nome && (a === nome || b === nome);
+        p.classList.toggle("on", !!on);
+        if (on) { itens.get(a).classList.add("b-ligado"); itens.get(b).classList.add("b-ligado"); }
+      });
+      if (nome) itens.get(nome).classList.add("b-ligado", "b-centro");
+    };
+    for (const [nome, li] of itens) {
+      li.addEventListener("pointerenter", () => focar(nome));
+      li.addEventListener("pointerleave", () => focar(null));
     }
   }
-  addEventListener("scroll", tick, { passive: true });
-  addEventListener("resize", tick);
-  tick();
 
-  // Menu do celular: as três ações vão para dentro do menu.
-  const nav = document.querySelector(".navigation");
-  const resume = document.querySelector(".site-header .resume-link");
-  const lang = document.querySelector(".site-header .language-switch");
-  const theme = document.querySelector(".site-header .theme-toggle");
-  if (nav && resume && lang && theme) {
-    const extra = document.createElement("div");
-    extra.className = "b-menu-extra";
-    const t = document.createElement("button");
-    t.type = "button";
-    t.innerHTML = theme.querySelector(".theme-moon").innerHTML + "<span>Tema</span>";
-    t.addEventListener("click", (e) => {
-      e.stopPropagation();
-      theme.click();
+  function iniciarRosa() {
+    const m = window.rosaMontar && window.rosaMontar();
+    if (!m) return;
+    const linhas = [...m.svg.querySelectorAll(".r-line")];
+    const solidos = [...m.svg.querySelectorAll(".r-fill")];
+    const c = (v) => Math.min(1, Math.max(0, v));
+    linhas.forEach((el) => {
+      if (!el.getAttribute("stroke") || el.getAttribute("stroke") === "none") el.setAttribute("stroke", "#7a1022");
+      el.dataset.sw = el.getAttribute("stroke-width") || "1";
     });
-    extra.append(resume.cloneNode(true), lang.cloneNode(true), t);
-    nav.appendChild(extra);
+    window.rosaProgresso(m.slot, (p) => {
+      linhas.forEach((el, i) => {
+        const L = parseFloat(el.style.getPropertyValue("--len"));
+        const t = c((p - i * 0.025) / 0.5);
+        el.style.strokeDashoffset = (1 - t) * L;
+        // durante o desenho o traço fica vermelho e mais visível
+        el.style.strokeWidth = p < 0.7 ? Math.max(1.2, +el.dataset.sw) : el.dataset.sw;
+        el.style.stroke = p < 0.7 ? "#b3203a" : "";
+        el.style.fillOpacity = c((p - 0.55) / 0.4);
+      });
+      solidos.forEach((el) => { el.style.opacity = c((p - 0.6) / 0.35); });
+      m.rosa.style.setProperty("--glow", c((p - 0.6) / 0.4));
+    });
   }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montarMapa);
+  else montarMapa();
 })();

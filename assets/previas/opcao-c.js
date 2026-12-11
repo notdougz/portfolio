@@ -1,139 +1,101 @@
-// Opção C, "Matriz".
+/* Opção C · Matriz */
 (function () {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const base = (document.currentScript && document.currentScript.src || "").replace(/opcao-c\.js.*$/, "");
   const s = document.createElement("script");
-  s.src = "/assets/previas/rosa.js";
-  let rosa = null;
-  s.onload = () => {
-    rosa = window.rosaPixels();
-    queue();
-  };
+  s.src = base + "rosa.js";
+  s.onload = iniciarRosa;
   document.head.appendChild(s);
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const canvas = document.createElement("canvas");
-  canvas.className = "c-matriz";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.prepend(canvas);
-  const ctx = canvas.getContext("2d");
-  const GAP = 18;
-  let w = 0,
-    h = 0,
-    dpr = 1;
-  // A luz nasce atrás do avatar e depois segue o dedo ou o mouse.
-  const light = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45 };
-  let touched = false;
-
-  function size() {
-    dpr = Math.min(2, devicePixelRatio || 1);
-    w = innerWidth;
-    h = innerHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    queue();
-  }
-  const css = (n) =>
-    getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
-  function draw() {
-    raf = 0;
-    light.x += (light.tx - light.x) * 0.12;
-    light.y += (light.ty - light.y) * 0.12;
-    ctx.clearRect(0, 0, w, h);
-    const dot = css("--dot");
-    const blue = css("--blue");
-    const lx = light.x * w,
-      ly = light.y * h,
-      R = Math.max(220, Math.min(w, h) * 0.42);
-    const offY = -(scrollY % GAP);
-    for (let y = offY + GAP / 2; y < h; y += GAP) {
-      for (let x = GAP / 2; x < w; x += GAP) {
-        const d = Math.hypot(x - lx, y - ly);
-        const k = Math.max(0, 1 - d / R);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = dot;
-        ctx.fillRect(x - 1, y - 1, 2, 2);
-        if (k > 0) {
-          ctx.globalAlpha = k * k * 0.85;
-          ctx.fillStyle = blue;
-          ctx.fillRect(x - 1, y - 1, 2 + k * 1.5, 2 + k * 1.5);
+  function grade() {
+    const cv = document.createElement("canvas");
+    cv.className = "c-grade";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.prepend(cv);
+    const ctx = cv.getContext("2d");
+    const GAP = 22;
+    let w, h, dpr, px = -999, py = -999, alvoX = -999, alvoY = -999, fino = matchMedia("(pointer: fine)").matches;
+    let cores = {};
+    const lerCores = () => {
+      const st = getComputedStyle(document.documentElement);
+      const claro = document.documentElement.dataset.theme === "light";
+      cores = { blue: st.getPropertyValue("--blue").trim() || "#70bdff", base: claro ? "20,30,45" : "168,179,194", a: claro ? 0.16 : 0.1 };
+    };
+    const tamanho = () => {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      w = innerWidth; h = innerHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lerCores(); desenhar();
+    };
+    function desenhar() {
+      ctx.clearRect(0, 0, w, h);
+      const off = -(scrollY * 0.25) % GAP;
+      const R = fino ? 170 : 140;
+      for (let y = off; y < h + GAP; y += GAP) {
+        for (let x = GAP / 2; x < w; x += GAP) {
+          const d = Math.hypot(x - px, y - py);
+          if (d < R) {
+            const k = 1 - d / R, e = k * k;
+            ctx.fillStyle = cores.blue;
+            ctx.globalAlpha = 0.12 + e * 0.75;
+            ctx.beginPath(); ctx.arc(x, y, 1 + e * 1.3, 0, 6.283); ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(${cores.base},${cores.a})`;
+            ctx.globalAlpha = 1;
+            ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+          }
         }
       }
+      ctx.globalAlpha = 1;
     }
-    // Rosa: pontos vermelhos que acendem quando o espaço dela cruza a tela.
-    const slot = document.querySelector(".rosa-slot");
-    if (rosa && slot) {
-      const r = slot.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < h) {
-        const mid = r.top + r.height / 2;
-        const vis = reduced ? 1 : Math.max(0, 1 - Math.abs(mid - h / 2) / (h * 0.55));
-        const cell = Math.min(12, r.height / 19);
-        const ox = w / 2 - (15 * cell) / 2,
-          oy = mid - (window.ROSA_MAPA.length * cell) / 2;
-        rosa.forEach((p, i) => {
-          // Acende de baixo para cima conforme a rosa chega ao centro.
-          const order = 1 - p.y / window.ROSA_MAPA.length;
-          const a = Math.max(0, Math.min(1, vis * 1.6 - order * 0.6));
-          if (!a) return;
-          ctx.globalAlpha = a;
-          ctx.fillStyle = p.c;
-          const sz = cell * 0.62;
-          ctx.fillRect(ox + p.x * cell, oy + p.y * cell, sz, sz);
-        });
-      }
+    let pedido = false, anima = false;
+    const passo = () => {
+      pedido = false;
+      px += (alvoX - px) * 0.22; py += (alvoY - py) * 0.22;
+      desenhar();
+      if (Math.abs(alvoX - px) + Math.abs(alvoY - py) > 0.5) pedir();
+    };
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(passo); } };
+    if (fino && !reduz) {
+      addEventListener("pointermove", (e) => {
+        if (px < -900) { px = e.clientX; py = e.clientY; }
+        alvoX = e.clientX; alvoY = e.clientY; pedir();
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => { alvoX = alvoY = -999; px = py = -999; pedir(); });
+    } else if (!reduz) {
+      // no toque a luz acompanha o dedo e depois descansa
+      addEventListener("touchstart", (e) => { const t = e.touches[0]; px = alvoX = t.clientX; py = alvoY = t.clientY; pedir(); }, { passive: true });
+      addEventListener("touchmove", (e) => { const t = e.touches[0]; alvoX = t.clientX; alvoY = t.clientY; pedir(); }, { passive: true });
     }
-    ctx.globalAlpha = 1;
-    if (Math.abs(light.tx - light.x) > 0.002 || Math.abs(light.ty - light.y) > 0.002)
-      queue();
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", tamanho);
+    new MutationObserver(() => { lerCores(); desenhar(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    tamanho();
   }
-  let raf = 0;
-  const queue = () => {
-    if (!raf) raf = requestAnimationFrame(draw);
-  };
 
-  addEventListener("pointermove", (e) => {
-    touched = true;
-    light.tx = e.clientX / w;
-    light.ty = e.clientY / h;
-    queue();
-  });
-  addEventListener(
-    "scroll",
-    () => {
-      // Sem mouse, a luz passeia devagar pela tela conforme a rolagem.
-      if (!touched || matchMedia("(pointer: coarse)").matches) {
-        light.tx = 0.5 + 0.32 * Math.sin(scrollY / 520);
-        light.ty = 0.35 + 0.15 * Math.cos(scrollY / 700);
-      }
-      queue();
-    },
-    { passive: true },
-  );
-  addEventListener("resize", size);
-  new MutationObserver(queue).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-  size();
+  function iniciarRosa() {
+    const m = window.rosaMontar && window.rosaMontar();
+    if (!m) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const defs = m.svg.querySelector("defs");
+    defs.insertAdjacentHTML("beforeend",
+      '<pattern id="rg-pontos" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r="0" fill="#fff"/></pattern>' +
+      '<mask id="rg-mascara" maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="250"><rect x="-20" y="-20" width="160" height="250" fill="url(#rg-pontos)"/></mask>');
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("mask", "url(#rg-mascara)");
+    for (const el of [...m.svg.children]) if (el.tagName !== "defs") g.appendChild(el);
+    m.svg.appendChild(g);
+    const ponto = defs.querySelector("#rg-pontos circle");
+    const c = (v) => Math.min(1, Math.max(0, v));
+    window.rosaProgresso(m.slot, (p) => {
+      // os pontos crescem até virar superfície contínua
+      const t = c(p / 0.9);
+      ponto.setAttribute("r", (0.35 + t * t * 2.2).toFixed(3));
+      m.rosa.style.setProperty("--glow", c((p - 0.55) / 0.45));
+    });
+  }
 
-  // Celular: currículo flutuante; idioma vai para o menu.
-  const resume = document.querySelector(".site-header .resume-link");
-  const lang = document.querySelector(".site-header .language-switch");
-  const nav = document.querySelector(".navigation");
-  if (resume) {
-    const cv = resume.cloneNode(true);
-    cv.className = "c-cv";
-    document.body.appendChild(cv);
-    const show = () => cv.classList.toggle("show", scrollY > 300);
-    addEventListener("scroll", show, { passive: true });
-    show();
-  }
-  if (lang && nav && matchMedia("(max-width: 760px)").matches) {
-    const l = document.createElement("a");
-    l.href = lang.getAttribute("href");
-    l.textContent = "English";
-    nav.appendChild(l);
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", grade);
+  else grade();
 })();

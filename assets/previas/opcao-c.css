@@ -1,157 +1,25 @@
-/* Opção C, "Matriz": o fundo inteiro é uma grade de pixels, como a marca.
-   Uma luz azul acompanha o dedo ou o mouse e acende os pontos por onde passa.
-   Bordas pontilhadas e marcadores de pixel ligam tudo à logo. */
-html.opcao-c {
-  --bg: #080b10;
-  --dot: #1c2532;
-  --edge: #2e3b4e;
-  --blue: #70bdff;
-}
-html.opcao-c[data-theme="light"] {
-  --bg: #f3f6fa;
-  --dot: #d5dee9;
-  --edge: #a9b9cc;
-  --blue: #0a6cc0;
-}
-html.opcao-c body {
-  background: var(--bg);
-}
-.c-matriz {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-html.opcao-c main,
-html.opcao-c .site-footer {
-  position: relative;
-  z-index: 1;
-}
-html.opcao-c .section,
-html.opcao-c .ai-section,
-html.opcao-c .tech-section,
-html.opcao-c .education-section,
-html.opcao-c .contact-section,
-html.opcao-c .site-footer,
-html.opcao-c .stack-marquee {
-  background: transparent !important;
-}
-
-/* Títulos ganham a assinatura em pixel: três quadrados em degrau. */
-html.opcao-c main h2:not(#contact-title)::after {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 8px;
-  margin-top: 22px;
-  background: var(--blue);
-  box-shadow:
-    12px 0 0 color-mix(in srgb, var(--blue) 55%, transparent),
-    24px 0 0 color-mix(in srgb, var(--blue) 25%, transparent);
-}
-html.opcao-c .hero-intro h1 span {
-  color: var(--blue);
-}
-
-/* Cartões: só contorno pontilhado, sem caixa sólida. */
-html.opcao-c .education-cards article,
-html.opcao-c .experience.current,
-html.opcao-c .ai-workflow,
-html.opcao-c .project-detail {
-  background: color-mix(in srgb, var(--bg) 70%, transparent) !important;
-  border: 2px dotted var(--edge) !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
-  backdrop-filter: blur(2px);
-}
-html.opcao-c .tech-orb {
-  border-radius: 4px !important;
-  border: 2px dotted var(--edge) !important;
-  background: transparent !important;
-}
-html.opcao-c .resume-link,
-html.opcao-c .button {
-  border-radius: 6px !important;
-}
-html.opcao-c .stack-marquee i {
-  font-size: 0;
-  width: 8px;
-  height: 8px;
-  display: inline-block;
-  background: var(--blue);
-  vertical-align: middle;
-  margin: 0 24px;
-}
-
-/* A rosa aparece na própria grade: só reserva o espaço. */
-html.opcao-c .rosa-slot {
-  display: block;
-  height: 300px;
-}
-
-.c-cv {
-  display: none;
-}
+/* ---- Comum às 3 prévias ---- */
+/* Celular: o logo não encosta mais nas ações; Currículo vira só o ícone de download. */
 @media (max-width: 760px) {
-  /* Topo do celular: menu à esquerda, marca no meio, tema à direita. */
-  html.opcao-c .site-header {
-    display: grid !important;
-    grid-template-columns: 44px 1fr 44px;
-    align-items: center;
-  }
-  html.opcao-c .site-header .logo {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-  }
-  html.opcao-c .site-header .header-actions {
-    display: contents !important;
-  }
-  html.opcao-c .site-header .resume-link,
-  html.opcao-c .site-header .language-switch {
-    display: none !important;
-  }
-  html.opcao-c .site-header .menu-toggle {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  html.opcao-c .site-header .theme-toggle {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-  }
-  html.opcao-c .site-header .navigation {
-    grid-column: 1 / -1;
-  }
-  html.opcao-c .c-cv {
-    position: fixed;
-    z-index: 60;
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 48px;
-    padding: 0 18px;
-    border-radius: 6px;
-    background: var(--blue);
-    color: #04111f;
-    font: 700 15px var(--font);
-    box-shadow: 0 10px 30px #0008;
-    transform: translateY(160%);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  html.opcao-c .c-cv.show {
-    transform: none;
-  }
-  html.opcao-c .c-cv svg {
-    width: 18px;
-    height: 18px;
-  }
-  html.opcao-c .navigation .c-lang {
-    display: block;
-  }
-  html.opcao-c .rosa-slot {
-    height: 240px;
+  .site-header .logo-mark { height: 17px; }
+  .site-header .resume-link { width: 40px; min-width: 40px; padding: 0; justify-content: center; }
+  .site-header .resume-link span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
   }
 }
+/* Rosa: discreta, no meio da página, entre IA e projetos. */
+.rosa-slot { display: grid; place-items: center; height: clamp(230px, 28vw, 330px); pointer-events: none; position: relative; }
+.rosa { width: clamp(92px, 8.4vw, 120px); }
+.rosa-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rosa-svg .r-glow { opacity: var(--glow, 0); transition: opacity .3s; }
+:root[data-theme="light"] .rosa-svg .r-glow { opacity: calc(var(--glow, 0) * .45); }
+:root[data-theme="light"] .rosa-svg .r-stem,
+:root[data-theme="light"] .rosa-svg .r-thorn,
+:root[data-theme="light"] .rosa-svg .r-sepala { stroke: #241a1c; }
+
+/* ---- Opção C · Matriz: grade de pontos que acende onde você passa ---- */
+.c-grade { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.opcao-c main, .opcao-c .site-footer { position: relative; z-index: 1; }
+.opcao-c body { background: var(--bg); }
+.opcao-c .section, .opcao-c .hero { background-color: transparent; }
