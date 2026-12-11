@@ -269,6 +269,8 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
 const motionReady = import("./animations.js").catch(() => {
   /* All content remains usable if motion cannot load. */
 });
+// Decorative rose bloom; optional, so a failure never affects the page.
+motionReady.then(() => import("./rose.js")).catch(() => {});
 // Pin spacing and font metrics must settle before restoring a section on PT/EN navigation.
 // The curtain never waits more than a moment, even if motion or fonts stall.
 setTimeout(openCurtain, 2500);
