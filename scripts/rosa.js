@@ -6,21 +6,22 @@ const stage = document.querySelector(".rosa-stage");
 
 // Petal shapes share one 200x280 drawing; the calyx sits at (100, 146).
 const PARTS = [
-  // key, kind, path, extra style
-  ["back", "pt c1", "M44 100C34 70 52 40 82 36C70 52 64 74 70 100Z", "--r:-38deg"],
-  ["back", "pt c1", "M156 100C166 70 148 40 118 36C130 52 136 74 130 100Z", "--r:38deg"],
-  ["back", "pt c1", "M70 46C84 26 116 26 130 46C118 42 82 42 70 46Z", "--r:0deg"],
-  ["outer", "pt c2", "M100 124C70 128 28 116 24 86C42 92 60 82 70 66C74 90 86 110 100 124Z", "--r:-52deg"],
-  ["outer", "pt c2", "M100 124C130 128 172 116 176 86C158 92 140 82 130 66C126 90 114 110 100 124Z", "--r:52deg"],
-  ["cup", "pt c2", "M48 96C46 64 70 44 100 44C130 44 154 64 152 96C150 126 128 146 100 146C72 146 50 126 48 96Z", "--r:0deg"],
-  ["frontL", "pt c3", "M48 96C54 124 76 142 102 144C84 130 74 108 80 86C68 86 56 90 48 96Z", "--r:-28deg"],
-  ["frontR", "pt c4", "M152 96C146 124 124 142 98 144C118 128 128 106 120 84C134 86 144 90 152 96Z", "--r:28deg"],
-  ["bowl", "pt c5", "M74 84C74 64 88 54 102 54C118 54 128 66 126 84C124 102 112 112 100 112C86 112 74 100 74 84Z", "--r:0deg"],
-  ["fold", "pt c6", "M84 72C90 60 112 58 120 70C110 66 96 68 90 80C88 76 86 74 84 72Z", "--r:14deg"],
-  ["spiral", "ln sp", "M101 70C112 70 114 82 105 86C96 90 88 82 94 75C98 70 106 72 106 78", ""],
-  ["edges", "ln ed", "M80 86C78 104 90 118 102 120M120 84C124 102 114 116 102 120", ""],
-  ["rim", "ln rim", "M58 80C66 60 84 50 100 50M100 50C118 50 136 60 144 78", ""],
-  ["sepals", "pt lf", "M86 142C90 154 96 156 100 150C104 156 112 154 114 142C108 148 92 148 86 142Z", "--r:0deg"],
+  // key, class, path, style
+  ["back", "pt g1", "M100 140C70 140 40 124 34 96C30 78 38 60 52 52C58 66 70 74 84 76C80 96 86 120 100 140Z", "--r:-40deg"],
+  ["back", "pt g1", "M100 140C130 140 160 124 166 96C170 78 162 60 148 52C142 66 130 74 116 76C120 96 114 120 100 140Z", "--r:40deg"],
+  ["back", "pt g1", "M60 62C66 40 84 30 100 34C116 30 134 40 140 62C126 54 112 52 100 56C88 52 74 54 60 62Z", "--r:0deg"],
+  ["cup", "pt g2", "M56 90C54 64 74 48 100 48C126 48 146 64 144 90C142 118 124 140 100 142C76 140 58 118 56 90Z", "--r:0deg"],
+  ["curl", "pt g7", "M66 72C72 56 88 50 100 52C92 58 86 68 86 80C78 76 72 74 66 72Z", "--r:-18deg"],
+  ["curl", "pt g7r", "M134 72C128 56 112 50 100 52C108 58 114 68 114 80C122 76 128 74 134 72Z", "--r:18deg"],
+  ["bud", "pt g5", "M84 78C84 62 94 56 102 56C112 56 118 64 117 76C116 90 108 98 100 98C92 98 84 90 84 78Z", "--r:0deg"],
+  ["fold", "pt g6", "M90 70C94 62 108 60 113 68C106 66 98 68 95 76C93 74 92 72 90 70Z", "--r:14deg"],
+  ["frontL", "pt g3", "M54 92C58 120 78 140 104 142C88 128 80 108 84 88C74 86 62 88 54 92Z", "--r:-28deg"],
+  ["frontR", "pt g4", "M146 92C142 120 122 140 96 142C112 128 120 108 116 88C126 86 138 88 146 92Z", "--r:28deg"],
+  ["frontC", "pt g8", "M76 116C86 130 114 130 124 116C118 134 108 142 100 142C92 142 82 134 76 116Z", "--r:0deg"],
+  ["spiral", "ln sp", "M101 70C110 70 111 80 104 83C97 86 92 80 96 75", ""],
+  ["edges", "ln ed", "M54 92C62 88 74 86 84 88M146 92C138 88 126 86 116 88M76 116C86 130 114 130 124 116", ""],
+  ["rim", "ln rim", "M34 96C34 82 42 66 52 56M166 96C166 82 158 66 148 56M66 72C74 60 86 54 100 52C114 54 126 60 134 72", ""],
+  ["sepals", "pt lf", "M84 140C88 154 95 157 100 150C105 157 112 154 116 140C108 147 92 147 84 140Z", "--r:0deg"],
 ];
 const STEM = [
   ["stem", "ln st", "M100 146C97 180 104 214 99 272", ""],
@@ -33,17 +34,30 @@ const STEM = [
   ["leaves", "ln vein", "M103 241C120 236 136 228 150 218", ""],
 ];
 
+
+const DEFS = `<svg class="rosa-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="rz-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a1426"/><stop offset=".45" stop-color="#3a0a14"/><stop offset="1" stop-color="#0e0407"/></linearGradient>
+<radialGradient id="rz-g2" cx=".5" cy=".28" r=".75"><stop offset="0" stop-color="#7d182b"/><stop offset=".6" stop-color="#430c16"/><stop offset="1" stop-color="#1c0509"/></radialGradient>
+<linearGradient id="rz-g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22060c"/><stop offset=".65" stop-color="#5e1222"/><stop offset="1" stop-color="#8e2034"/></linearGradient>
+<linearGradient id="rz-g4" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#1a050a"/><stop offset=".65" stop-color="#521020"/><stop offset="1" stop-color="#80192d"/></linearGradient>
+<radialGradient id="rz-g5" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#a8283e"/><stop offset=".55" stop-color="#6b1324"/><stop offset="1" stop-color="#2e0710"/></radialGradient>
+<linearGradient id="rz-g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7394f"/><stop offset="1" stop-color="#6b1324"/></linearGradient>
+<linearGradient id="rz-g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f1f33"/><stop offset="1" stop-color="#3b0912"/></linearGradient>
+<linearGradient id="rz-g7r" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80192d"/><stop offset="1" stop-color="#330810"/></linearGradient>
+<linearGradient id="rz-g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a172a"/><stop offset="1" stop-color="#22060c"/></linearGradient>
+</defs></svg>`;
+
 const OPEN = {
   stem: [0, 0.35], leaves: [0.2, 0.45], thorns: [0.3, 0.45], sepals: [0.34, 0.5],
   back: [0.4, 0.64], outer: [0.44, 0.7], cup: [0.5, 0.74], frontL: [0.57, 0.81],
-  frontR: [0.6, 0.84], bowl: [0.66, 0.9], fold: [0.72, 0.94], spiral: [0.76, 1],
-  edges: [0.8, 1], rim: [0.84, 1],
+  frontR: [0.6, 0.84], frontC: [0.63, 0.87], curl: [0.64, 0.9], bud: [0.68, 0.92],
+  fold: [0.74, 0.95], spiral: [0.78, 1], edges: [0.8, 1], rim: [0.84, 1],
 };
 const DRAW = {
   stem: [0, 0.3], leaves: [0.1, 0.36], thorns: [0.2, 0.36], sepals: [0.3, 0.48],
   back: [0.24, 0.5], outer: [0.28, 0.54], cup: [0.32, 0.6], frontL: [0.38, 0.64],
-  frontR: [0.4, 0.66], bowl: [0.44, 0.7], fold: [0.5, 0.72], spiral: [0.54, 0.78],
-  edges: [0.58, 0.8], rim: [0.62, 0.84],
+  frontR: [0.4, 0.66], frontC: [0.42, 0.68], curl: [0.44, 0.7], bud: [0.47, 0.72],
+  fold: [0.5, 0.74], spiral: [0.54, 0.78], edges: [0.58, 0.8], rim: [0.62, 0.84],
 };
 const shift = (map, from, to) =>
   Object.fromEntries(Object.entries(map).map(([k, [a, b]]) => [k, [from + a * (to - from), from + b * (to - from)]]));
@@ -126,7 +140,7 @@ if (stage) {
   const asked = Number.parseInt(new URLSearchParams(location.search).get("rosa") ?? "", 10);
   const version = asked >= 1 && asked <= 5 ? asked : 1;
   stage.dataset.rosa = String(version);
-  stage.querySelector(".rosa-inner").innerHTML = BUILD[version]();
+  stage.querySelector(".rosa-inner").innerHTML = DEFS + BUILD[version]();
 
   const pieces = [...stage.querySelectorAll("[data-a]")].map((el) => ({
     el, a: Number(el.dataset.a), b: Number(el.dataset.b), last: -1,

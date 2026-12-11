@@ -48,24 +48,26 @@
 }
 
 /* Shared drawing */
-.rosa-svg .c1 { fill: var(--rz-1); }
-.rosa-svg .c2 { fill: var(--rz-2); }
-.rosa-svg .c3 { fill: var(--rz-3); }
-.rosa-svg .c4 { fill: var(--rz-4); }
-.rosa-svg .c5 { fill: var(--rz-5); }
-.rosa-svg .c6 { fill: var(--rz-6); }
+.rosa-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.rosa-svg .g1 { fill: url(#rz-g1); }
+.rosa-svg .g2 { fill: url(#rz-g2); }
+.rosa-svg .g3 { fill: url(#rz-g3); }
+.rosa-svg .g4 { fill: url(#rz-g4); }
+.rosa-svg .g5 { fill: url(#rz-g5); }
+.rosa-svg .g6 { fill: url(#rz-g6); }
+.rosa-svg .g7 { fill: url(#rz-g7); }
+.rosa-svg .g7r { fill: url(#rz-g7r); }
+.rosa-svg .g8 { fill: url(#rz-g8); }
+.rosa-svg .pt { stroke: rgba(8, 2, 4, 0.55); stroke-width: 0.7; }
 .rosa-svg .lf { fill: var(--rz-leaf); }
 .rosa-svg .th { fill: var(--rz-stem); }
 .rosa-svg .ln { fill: none; stroke-linecap: round; }
 .rosa-svg .st { stroke: var(--rz-stem); stroke-width: 4.5; }
 .rosa-svg .vein { stroke: var(--rz-vein); stroke-width: 1; }
 .rosa-svg .sp { stroke: var(--rz-ink); stroke-width: 2.2; }
-.rosa-svg .ed { stroke: #14070a; stroke-width: 1.6; }
-.rosa-svg .rim { stroke: var(--rz-hi); stroke-width: 1.4; opacity: 0.85; }
-:root:not([data-theme="light"]) .rosa-svg .pt {
-  stroke: var(--rz-line);
-  stroke-width: 0.8;
-}
+.rosa-svg .ed { stroke: #c23a51; stroke-width: 0.9; opacity: 0.55; }
+.rosa-svg .rim { stroke: #c23a51; stroke-width: 1.1; opacity: 0.7; }
+.rosa-svg .lf { stroke: none; }
 
 /* Pieces that grow from where they join the plant */
 .rosa-svg .pt {
