@@ -75,7 +75,7 @@ const rose = (times, { stem = true, cls = "", box = "0 0 200 280" } = {}) =>
 // 3: a rose built from petals in real 3D space.
 function rose3d() {
   const rings = [
-    { n: 5, w: 16, h: 30, off: 0, t1: 60, a: 0.3, b: 0.8, sepal: true },
+    { n: 5, w: 9, h: 30, off: 16, t1: 2, a: 0.3, b: 0.8, sepal: true },
     { n: 9, w: 34, h: 40, off: 2, t1: 10, a: 0.22, b: 0.7, tone: 0 },
     { n: 7, w: 30, h: 36, off: 1, t1: 30, a: 0.34, b: 0.8, tone: 1 },
     { n: 6, w: 24, h: 30, off: 1, t1: 50, a: 0.46, b: 0.9, tone: 2 },
@@ -113,7 +113,7 @@ function divider() {
     `<path class="ln st" pathLength="1" d="${right}" data-a="0" data-b="0.55"/>` +
     thorns.map((p, i) => t(...p, i, false) + t(...p, i, true)).join("") +
     leaf(250, 150, 1, 0.24) + leaf(750, 150, -1, 0.24) + leaf(430, 118, -1, 0.38) + leaf(570, 118, 1, 0.38) +
-    `<svg x="436" y="10" width="128" height="179" viewBox="0 0 200 280">${rose(shift(OPEN, 0.45, 1), { stem: false }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>` +
+    `<svg x="420" y="-5" width="160" height="224" viewBox="0 0 200 280" overflow="visible">${rose(shift(OPEN, 0.45, 1), { stem: false }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>` +
     `</svg>`
   );
 }
@@ -159,8 +159,11 @@ if (stage) {
     let out = 1;
     if (!reduce.matches && root.dataset.motion !== "reduced") {
       // 0 when the stage enters at the bottom, 1 a little after it reaches the top.
-      p = clamp((vh - box.top) / (vh + Math.max(0, box.height - vh) * 0.55));
-      out = clamp(box.bottom / (vh * 0.6));
+      p =
+        version === 4
+          ? clamp((vh - box.top) / ((vh + box.height) / 2))
+          : clamp((vh - box.top) / (vh + Math.max(0, box.height - vh) * 0.55));
+      out = version === 4 ? 1 : clamp(box.bottom / (vh * 0.6));
     }
     stage.style.setProperty("--p", p.toFixed(4));
     stage.style.setProperty("--out", out.toFixed(3));

@@ -191,7 +191,11 @@
   width: min(100vw - 2 * var(--gutter, 24px), 1100px);
 }
 .rosa-divider .st {
-  stroke-width: 3;
+  stroke-width: 3.5;
+  stroke: #3a252a;
+}
+:root[data-theme="light"] .rosa-divider .st {
+  stroke: var(--rz-stem);
 }
 .rosa-divider .th,
 .rosa-divider .leaf {
