@@ -73,6 +73,7 @@
     const slot = document.querySelector(".rosa-slot");
     const alvo = slot && slot.querySelector(".rosa");
     if (!alvo) return null;
+    if (!slot.id) slot.id = "rosa";
     alvo.innerHTML = svg;
     for (const p of alvo.querySelectorAll(".r-line")) {
       const L = Math.ceil(p.getTotalLength());
