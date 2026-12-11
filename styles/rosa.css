@@ -1,0 +1,271 @@
+/* Rosa Caveira: black and deep red, no words. Drawn from --p (stage) and --q (each piece). */
+.rosa-stage {
+  --p: 0;
+  --out: 1;
+  --rz-1: #14070a;
+  --rz-2: #3b0912;
+  --rz-3: #56101d;
+  --rz-4: #480d18;
+  --rz-5: #6b1324;
+  --rz-6: #82202f;
+  --rz-hi: #b02a41;
+  --rz-ink: #1a0508;
+  --rz-stem: #2b1d21;
+  --rz-leaf: #241a1d;
+  --rz-vein: #6b1324;
+  --rz-line: rgba(186, 44, 68, 0.5);
+  --rz-glow: rgba(150, 18, 40, 0.42);
+  --rz-black: #050304;
+  position: relative;
+  height: 130svh;
+  pointer-events: none;
+  user-select: none;
+}
+:root[data-theme="light"] .rosa-stage {
+  --rz-stem: #15100f;
+  --rz-leaf: #1b1416;
+  --rz-vein: #4a0c17;
+  --rz-line: rgba(59, 9, 18, 0.55);
+  --rz-glow: rgba(140, 16, 36, 0.28);
+}
+.rosa-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.rosa-inner {
+  width: min(52vw, 280px);
+  opacity: var(--out);
+}
+.rosa-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Shared drawing */
+.rosa-svg .c1 { fill: var(--rz-1); }
+.rosa-svg .c2 { fill: var(--rz-2); }
+.rosa-svg .c3 { fill: var(--rz-3); }
+.rosa-svg .c4 { fill: var(--rz-4); }
+.rosa-svg .c5 { fill: var(--rz-5); }
+.rosa-svg .c6 { fill: var(--rz-6); }
+.rosa-svg .lf { fill: var(--rz-leaf); }
+.rosa-svg .th { fill: var(--rz-stem); }
+.rosa-svg .ln { fill: none; stroke-linecap: round; }
+.rosa-svg .st { stroke: var(--rz-stem); stroke-width: 4.5; }
+.rosa-svg .vein { stroke: var(--rz-vein); stroke-width: 1; }
+.rosa-svg .sp { stroke: var(--rz-ink); stroke-width: 2.2; }
+.rosa-svg .ed { stroke: #14070a; stroke-width: 1.6; }
+.rosa-svg .rim { stroke: var(--rz-hi); stroke-width: 1.4; opacity: 0.85; }
+:root:not([data-theme="light"]) .rosa-svg .pt {
+  stroke: var(--rz-line);
+  stroke-width: 0.8;
+}
+
+/* Pieces that grow from where they join the plant */
+.rosa-svg .pt {
+  transform-box: view-box;
+  transform-origin: 100px 146px;
+}
+.rosa-svg .leaf,
+.rosa-svg .th {
+  transform-box: fill-box;
+  transform-origin: var(--o, 50% 50%);
+}
+.rosa-svg .ln {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--q, 1));
+}
+
+/* 1. Desabrochar: the stem draws itself and the petals unfurl from the calyx */
+.r1 .pt {
+  opacity: min(1, calc(var(--q, 1) * 1.6));
+  transform: rotate(calc((1 - var(--q, 1)) * var(--r, 0deg)))
+    scale(calc(0.12 + 0.88 * var(--q, 1)));
+}
+.r1 .leaf,
+.r1 .th {
+  transform: scale(var(--q, 1));
+}
+.r1 .rosa-head {
+  transform-box: view-box;
+  transform-origin: 100px 146px;
+  transform: rotate(calc((1 - var(--p)) * -10deg));
+}
+
+/* 2. Traço: a single line drawing, then the dark red seeps in */
+.r2 .pt,
+.r2 .lf,
+.r2 .th {
+  --fill: clamp(0, calc((var(--p) - 0.78) * 4.5), 1);
+  stroke: var(--rz-hi);
+  stroke-width: 1.1;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--q, 1));
+  fill-opacity: var(--fill);
+}
+:root[data-theme="light"] .r2 .pt,
+:root[data-theme="light"] .r2 .lf,
+:root[data-theme="light"] .r2 .th {
+  stroke: var(--rz-2);
+}
+.r2 .sp,
+.r2 .ed {
+  stroke: var(--rz-hi);
+}
+.r2 .rim {
+  opacity: calc(0.85 * clamp(0, calc((var(--p) - 0.78) * 4.5), 1));
+}
+
+/* 3. Rosa em 3D: real petals in space, closed bud turning as it opens */
+.rosa-stage[data-rosa="3"] .rosa-inner {
+  width: min(72vw, 380px);
+}
+.r3 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  perspective: 1100px;
+  container-type: inline-size;
+  transform: translateY(calc((1 - var(--p)) * 60px));
+}
+.r3-glow {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--rz-glow) 0%, transparent 66%);
+  opacity: var(--p);
+  transform: scale(calc(0.5 + 0.6 * var(--p)));
+}
+.r3-head {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(62deg - var(--p) * 14deg)) rotateZ(calc(var(--p) * 150deg));
+}
+.r3-petal {
+  --t: calc(88 + (var(--t1) - 88) * var(--q, 1));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 1cqw);
+  height: calc(var(--h) * 1cqw);
+  margin-left: calc(var(--w) * -0.5cqw);
+  margin-top: calc(var(--h) * -1cqw);
+  transform-origin: 50% 100%;
+  transform: rotateZ(var(--ang)) translateY(calc(var(--off) * -1cqw))
+    rotateX(calc(var(--t) * -1deg));
+  border-radius: 50% 50% 44% 44% / 66% 66% 34% 34%;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(176, 42, 65, calc(0.2 + var(--tone) * 0.12)) 0%, transparent 60%),
+    linear-gradient(to top, var(--rz-black) 0%, var(--rz-2) 42%, var(--rz-5) 86%, var(--rz-6) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 42, 65, 0.28),
+    inset 0 -18px 22px -12px rgba(0, 0, 0, 0.7);
+  filter: brightness(calc(0.7 + var(--tone) * 0.08));
+  opacity: min(1, calc(0.25 + var(--q, 1)));
+}
+.r3-sepal {
+  border-radius: 50% 50% 40% 40% / 80% 80% 20% 20%;
+  background: linear-gradient(to top, var(--rz-black), var(--rz-leaf));
+  box-shadow: none;
+  filter: none;
+}
+
+/* 4. Haste: a thorny stem grows from both edges and meets in a small rose */
+.rosa-stage[data-rosa="4"] {
+  height: 80svh;
+}
+.rosa-stage[data-rosa="4"] .rosa-sticky {
+  position: relative;
+  height: 100%;
+}
+.rosa-stage[data-rosa="4"] .rosa-inner {
+  width: min(100vw - 2 * var(--gutter, 24px), 1100px);
+}
+.rosa-divider .st {
+  stroke-width: 3;
+}
+.rosa-divider .th,
+.rosa-divider .leaf {
+  transform: scale(var(--q, 1));
+}
+.rosa-divider .pt {
+  opacity: min(1, calc(var(--q, 1) * 1.6));
+  transform: rotate(calc((1 - var(--q, 1)) * var(--r, 0deg)))
+    scale(calc(0.12 + 0.88 * var(--q, 1)));
+}
+
+/* 5. Brasa: a black rose rising against an ember glow, petals falling */
+.r5 {
+  position: relative;
+  transform: translateY(calc((1 - var(--p)) * 80px));
+}
+.r5-glow {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 34, 58, 0.55) 0%, var(--rz-glow) 26%, transparent 64%);
+  opacity: clamp(0, calc(var(--p) * 1.3 - 0.15), 1);
+  scale: calc(0.35 + 0.75 * var(--p));
+  animation: rosa-breathe 5.5s ease-in-out infinite;
+}
+@keyframes rosa-breathe {
+  50% { filter: brightness(1.22); }
+}
+.r5-rose .pt,
+.r5-rose .lf,
+.r5-rose .th {
+  fill: var(--rz-black);
+  stroke: none;
+}
+.r5-rose .st { stroke: var(--rz-black); }
+.r5-rose .vein,
+.r5-rose .sp,
+.r5-rose .ed { stroke: #1c0e11; }
+.r5-rose .rim {
+  stroke: #d0384f;
+  opacity: calc(0.9 * var(--p));
+}
+.r5-rose .rosa-head {
+  transform-box: view-box;
+  transform-origin: 100px 146px;
+  transform: rotate(calc((1 - var(--p)) * 12deg));
+}
+.r5-fall {
+  position: absolute;
+  left: calc(50% + var(--x) * 1%);
+  top: 26%;
+  width: 4.5%;
+  --f: clamp(0, calc((var(--p) - var(--d)) * 1.6), 1);
+  opacity: calc(min(1, var(--f) * 4) * (1 - var(--f) * 0.85));
+  transform: translateY(calc(var(--f) * 260%))
+    translateX(calc(sin(var(--f) * 3rad + var(--i) * 1rad) * 120%))
+    rotate(calc(var(--f) * (200deg + var(--i) * 60deg)));
+}
+.r5-fall svg {
+  display: block;
+  width: 100%;
+  fill: var(--rz-5);
+}
+
+@media (max-width: 720px) {
+  .rosa-stage { height: 115svh; }
+  .rosa-inner { width: min(56vw, 240px); }
+  .rosa-stage[data-rosa="3"] .rosa-inner { width: min(78vw, 320px); }
+  .rosa-stage[data-rosa="4"] { height: 52svh; }
+  .rosa-stage[data-rosa="4"] .rosa-inner { width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r5-glow { animation: none; }
+}
+:root[data-motion="reduced"] .r5-glow { animation: none; }

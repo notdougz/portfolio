@@ -1,3 +1,4 @@
+import "./rosa.js";
 import "./projects.js";
 import "./life.js";
 import { openCurtain } from "./curtain.js";
