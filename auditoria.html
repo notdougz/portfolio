@@ -9,5 +9,9 @@ const secs=(p.get("s")||"inicio,sobre,experiencia,ia,projetos,tecnologias,formac
 const r=document.getElementById("r");
 secs.forEach(s=>{const d=document.createElement("div");d.className="f "+(modo==="d"?"":"m");
 const q=new URLSearchParams();if(o)q.set("opcao",o);if(tema)q.set("tema",tema);
-d.innerHTML=`<span>${s}</span>`+(modo==="d"?`<div class="d"><iframe src="/?${q}#${s}"></iframe></div>`:`<iframe src="/?${q}#${s}"></iframe>`);r.appendChild(d)});
+const sel=s.startsWith(".")?s.split("~"):null,h=sel?"":"#"+s;
+d.innerHTML=`<span>${s}</span>`+(modo==="d"?`<div class="d"><iframe src="/?${q}${h}"></iframe></div>`:`<iframe src="/?${q}${h}"></iframe>`);r.appendChild(d);
+if(sel){const f=d.querySelector("iframe");f.addEventListener("load",()=>setTimeout(()=>{const w=f.contentWindow,el=w.document.querySelector(sel[0]);if(!el)return;
+const y=el.getBoundingClientRect().top+w.scrollY-w.innerHeight/2+el.offsetHeight/2-(+sel[1]||0);
+w.lenis?w.lenis.scrollTo(y,{immediate:true}):w.scrollTo(0,y);w.dispatchEvent(new Event("scroll"))},4500))}});
 </script></body></html>

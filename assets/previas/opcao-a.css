@@ -24,9 +24,9 @@
   position: absolute; left: var(--x); top: var(--y);
   width: calc(clamp(50px, 4.4vw, 70px) * var(--s, 1)); aspect-ratio: 1;
   display: grid; place-items: center; border-radius: 28%;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 82%, #ffffff 18%), var(--surface) 62%);
-  border: 1px solid color-mix(in srgb, var(--line) 80%, #ffffff 8%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -4px 0 rgba(0,0,0,.38), 0 18px 34px rgba(0,0,0,.42);
+  background: linear-gradient(180deg, #232e3d, #141b25 70%);
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -5px 0 rgba(0,0,0,.45), 0 18px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.4);
   translate: calc(var(--mx, 0) * var(--d) * 1px) calc((var(--my, 0) + var(--sy, 0)) * var(--d) * 1px);
   rotate: var(--r, 0deg);
   opacity: 0; scale: .4;
