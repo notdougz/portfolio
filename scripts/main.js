@@ -276,6 +276,8 @@ Promise.all([motionReady, document.fonts?.ready]).then(() => {
   anchorIntent.abort();
   restoreSection();
   requestAnimationFrame(openCurtain);
+  // Decorative petals load last and never block the page.
+  import("./petals.js").then(({ initPetals }) => initPetals()).catch(() => {});
 });
 function restoreSection() {
   if (
