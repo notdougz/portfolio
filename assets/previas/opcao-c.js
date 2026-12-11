@@ -71,10 +71,10 @@
         const vis = reduced ? 1 : Math.max(0, 1 - Math.abs(mid - h / 2) / (h * 0.55));
         const cell = Math.min(12, r.height / 19);
         const ox = w / 2 - (15 * cell) / 2,
-          oy = mid - (17 * cell) / 2;
+          oy = mid - (window.ROSA_MAPA.length * cell) / 2;
         rosa.forEach((p, i) => {
           // Acende de baixo para cima conforme a rosa chega ao centro.
-          const order = 1 - p.y / 17;
+          const order = 1 - p.y / window.ROSA_MAPA.length;
           const a = Math.max(0, Math.min(1, vis * 1.6 - order * 0.6));
           if (!a) return;
           ctx.globalAlpha = a;

@@ -13,7 +13,7 @@
     const px = window.rosaPixels();
     px.sort((a, b) => b.y - a.y || a.x - b.x);
     slot.innerHTML =
-      '<svg viewBox="0 0 15 17" shape-rendering="crispEdges">' +
+      '<svg viewBox="0 0 15 ' + window.ROSA_MAPA.length + '" shape-rendering="crispEdges">' +
       px
         .map(
           (p) =>

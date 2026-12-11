@@ -10,12 +10,12 @@
   const slot = document.querySelector(".rosa");
   if (slot) {
     slot.innerHTML = `<svg viewBox="0 0 100 170" aria-hidden="true">
-      <path stroke="#8f1d30" d="M52 38c-5-6-15-2-13 6 2 7 14 8 18 0 5-10-6-19-17-15-12 5-14 21-4 29 11 9 30 4 34-10 4-15-8-29-24-29"/>
-      <path stroke="#8f1d30" d="M32 34c-9 9-10 26 0 36 10 10 28 11 38 2 9-8 11-22 6-33"/>
-      <path stroke="#6e1524" d="M30 50c-6 2-9 8-6 14M76 46c6 4 7 12 3 18"/>
-      <path stroke="#3d5a46" d="M51 80c-3 22 2 44-2 84"/>
-      <path stroke="#3d5a46" d="M50 120c-12-11-28-10-36-1 12 8 27 9 36 1zM51 104c9-8 22-8 29 0-9 6-21 7-29 0z"/>
-      <path stroke="#3d5a46" d="M49 140l-5-3M52 92l5-2"/>
+      <path stroke="#7a1022" d="M52 38c-5-6-15-2-13 6 2 7 14 8 18 0 5-10-6-19-17-15-12 5-14 21-4 29 11 9 30 4 34-10 4-15-8-29-24-29"/>
+      <path stroke="#7a1022" d="M32 34c-9 9-10 26 0 36 10 10 28 11 38 2 9-8 11-22 6-33"/>
+      <path stroke="#4a0914" d="M30 50c-6 2-9 8-6 14M76 46c6 4 7 12 3 18"/>
+      <path stroke="#3a2328" d="M51 80c-3 22 2 44-2 84"/>
+      <path stroke="#3a2328" d="M50 120c-12-11-28-10-36-1 12 8 27 9 36 1zM51 104c9-8 22-8 29 0-9 6-21 7-29 0z"/>
+      <path stroke="#3a2328" d="M49 140l-5-3M52 92l5-2"/>
     </svg>`;
   }
   const strokes = slot ? [...slot.querySelectorAll("path")] : [];

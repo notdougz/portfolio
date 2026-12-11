@@ -9,7 +9,7 @@ html.opcao-a {
   --cap-edge: #05070b;
   --line: #243041;
   --blue: #70bdff;
-  --rose: #8f1d30;
+  --rose: #7a1022;
 }
 html.opcao-a[data-theme="light"] {
   --bg: #eef2f7;
@@ -95,8 +95,8 @@ html.opcao-a .site-header .navigation a.active {
 }
 
 /* Títulos: o quadradinho azul da marca vira um cursor que pisca. */
-html.opcao-a h2::after,
-html.opcao-a .hero-intro h1::after {
+html.opcao-a h2 > :last-child::after,
+html.opcao-a .hero-intro h1 > :last-child::after {
   content: "";
   display: inline-block;
   width: 0.34em;
@@ -106,7 +106,7 @@ html.opcao-a .hero-intro h1::after {
   vertical-align: baseline;
   animation: a-blink 1.05s steps(1) infinite;
 }
-html.opcao-a .contact-section h2::after {
+html.opcao-a .contact-section h2 > :last-child::after {
   display: none;
 }
 @keyframes a-blink {
@@ -139,6 +139,10 @@ html.opcao-a .project-detail {
     0 7px 0 var(--cap-edge),
     inset 0 1px 0 #ffffff10;
 }
+html.opcao-a .ai-workflow {
+  padding: 30px 34px 34px !important;
+  align-items: start;
+}
 
 /* Tecnologias: um teclado de verdade, tecla por tecla. */
 html.opcao-a .tech-list {
@@ -146,8 +150,12 @@ html.opcao-a .tech-list {
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 14px 12px !important;
 }
+html.opcao-a .tech-list > li {
+  width: 100%;
+}
 html.opcao-a .tech-item {
   position: relative;
+  width: 100%;
   display: flex !important;
   flex-direction: column;
   align-items: flex-start !important;
@@ -222,16 +230,16 @@ html.opcao-a .stack-marquee i {
 html.opcao-a .rosa-slot {
   display: grid;
   place-items: center;
-  padding: 40px 0 70px;
+  padding: 56px 0 80px;
 }
 html.opcao-a .rosa {
-  width: clamp(64px, 9vw, 96px);
+  width: clamp(92px, 11vw, 132px);
 }
 html.opcao-a .rosa svg {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 0 18px #8f1d3033);
+  
 }
 html.opcao-a .rosa rect {
   opacity: 0;
@@ -309,8 +317,8 @@ html.opcao-a .rosa rect.on {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.opcao-a h2::after,
-  html.opcao-a .hero-intro h1::after {
+  html.opcao-a h2 > :last-child::after,
+  html.opcao-a .hero-intro h1 > :last-child::after {
     animation: none;
   }
   html.opcao-a .rosa rect {
