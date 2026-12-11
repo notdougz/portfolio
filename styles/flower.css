@@ -1,0 +1,42 @@
+/* Flor que desabrocha no canto da seção de contato (scripts/flower.js). */
+.has-flower {
+  position: relative;
+  isolation: isolate;
+}
+.flower-bloom {
+  --flower-width: clamp(270px, 34vw, 540px);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+  contain: strict;
+}
+.flower-bloom.is-still {
+  visibility: visible;
+}
+.flower-svg {
+  position: absolute;
+  top: calc(var(--flower-width) * -0.13);
+  right: calc(var(--flower-width) * -0.33);
+  width: var(--flower-width);
+  height: auto;
+  overflow: visible;
+}
+:root[data-theme="light"] .flower-halo {
+  display: none;
+}
+@media (max-width: 760px) {
+  .flower-bloom {
+    --flower-width: 250px;
+  }
+  .flower-svg {
+    top: calc(var(--flower-width) * -0.2);
+    right: calc(var(--flower-width) * -0.36);
+  }
+}
+:root[data-theme="light"] .flower-svg path {
+  stroke-opacity: 0.35;
+}
