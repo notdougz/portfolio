@@ -4066,3 +4066,69 @@ body {
     padding-bottom: 24px;
   }
 }
+
+/* A quiet interlude where a flower blooms with the scroll. */
+.flower-interlude {
+  position: relative;
+  pointer-events: none;
+}
+.flower-interlude.is-scrubbed {
+  height: 300vh;
+  height: 300svh;
+}
+.flower-stage {
+  display: none;
+}
+.flower-interlude.is-scrubbed .flower-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.flower-interlude.is-static .flower-stage {
+  display: grid;
+  place-items: center;
+  padding: 40px var(--gutter) 80px;
+}
+.flower-art {
+  display: block;
+  width: auto;
+  height: min(82svh, 760px);
+  max-width: 88vw;
+  overflow: visible;
+}
+.flower-glow-core {
+  stop-color: #7a0f26;
+  stop-opacity: 0.42;
+}
+.flower-glow-mid {
+  stop-color: #4a0716;
+  stop-opacity: 0.14;
+}
+.flower-glow-edge {
+  stop-color: #4a0716;
+  stop-opacity: 0;
+}
+:root[data-theme="light"] .flower-glow-core {
+  stop-color: #8c1a33;
+  stop-opacity: 0.1;
+}
+:root[data-theme="light"] .flower-glow-mid {
+  stop-color: #8c1a33;
+  stop-opacity: 0.03;
+}
+.flower-interlude.is-static .flower-art {
+  height: min(56svh, 460px);
+}
+@media (max-width: 999px) {
+  .flower-interlude.is-scrubbed {
+    height: 240vh;
+    height: 240svh;
+  }
+  .flower-art {
+    height: min(72svh, 620px);
+  }
+}
