@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Versão C · Lambe-lambe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F3F2EE}
+.vc{--pa:#F3F2EE;--bl:#2140C9;--ink:#151515;--mu:#4D4D4D;--rd:#A3122E;container-type:inline-size;font-family:'Archivo',system-ui,sans-serif;color:var(--ink);background:var(--pa);overflow:hidden}
+.vc *{box-sizing:border-box}.vc a{color:inherit}
+.vc .blk{font-family:'Archivo Black','Archivo',sans-serif;font-weight:400;letter-spacing:-.035em;text-transform:uppercase}
+.vc .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border:3px solid var(--ink);background:var(--pa);font-weight:800;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.vc a.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.vc .btn.bl{background:var(--bl);color:#fff}.vc .btn.rd{background:var(--rd);color:#fff}.vc .btn.dk{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--bl)}
+.vc .stk{display:inline-block;padding:8px 14px;border:3px solid var(--ink);font-weight:800;background:#fff}
+.vc .mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes slap{from{opacity:0;transform:scale(1.6) rotate(-14deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+.vc .ld{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.vc .ld2{animation:slap .5s .7s cubic-bezier(.3,1.6,.5,1) both}
+@supports (animation-timeline:view()){.vc .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}.vc .sl{animation:slap linear both;animation-timeline:view();animation-range:entry 10% cover 35%}.vc .spin{animation:spin linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
+@keyframes spin{from{transform:rotate(-40deg) scale(.6)}to{transform:rotate(24deg) scale(1.05)}}
+.vc .nav-full{display:flex}.vc .nav-mob{display:none}.vc .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vc .proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@container (max-width:760px){.vc .nav-full{display:none}.vc .nav-mob{display:block}.vc .two,.vc .proj{grid-template-columns:minmax(0,1fr)}.vc .pad{padding-left:20px!important;padding-right:20px!important}.vc .hero-h{font-size:76px!important}.vc .h2{font-size:58px!important}.vc .mega{font-size:84px!important}.vc .ava{width:230px!important}.vc .big{font-size:22px!important}.vc .hide-m{display:none!important}}
+.vc details>summary{list-style:none;cursor:pointer}.vc details>summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){.vc *{animation:none!important}}
+</style>
+</head><body>
+<div class="vc">
+<header class="pad" style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 48px; background: #F3F2EE; border-bottom: 3px solid #151515">
+<a href="#inicio" aria-label="techdoug, início" style="display: flex; color: #151515; flex-shrink: 0"><svg class="logo-mark" style="width:118px;height:20px" viewBox="0 0 49 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v1h-1zM2 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM28 0h1v1h-1zM28 1h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM30 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM34 5h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM36 2h1v1h-1zM40 2h1v1h-1zM36 3h1v1h-1zM40 3h1v1h-1zM36 4h1v1h-1zM40 4h1v1h-1zM36 5h1v1h-1zM40 5h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1zM43 2h1v1h-1zM44 2h1v1h-1zM45 2h1v1h-1zM46 2h1v1h-1zM42 3h1v1h-1zM46 3h1v1h-1zM42 4h1v1h-1zM46 4h1v1h-1zM43 5h1v1h-1zM44 5h1v1h-1zM45 5h1v1h-1zM46 5h1v1h-1zM46 6h1v1h-1zM42 7h1v1h-1zM43 7h1v1h-1zM44 7h1v1h-1zM45 7h1v1h-1z"/><rect class="logo-dot" x="48" y="6" width="1" height="1"/></svg></a>
+<nav class="nav-full" aria-label="Seções" style="align-items: center; gap: 26px; font-size: 16px; font-weight: 700">
+<a href="#sobre" style="text-decoration: none">Sobre</a>
+<a href="#experiencia" style="text-decoration: none">Experiência</a>
+<a href="#ia" style="text-decoration: none">IA aplicada</a>
+<a href="#projetos" style="text-decoration: none">Projetos</a>
+<a href="#contato" style="text-decoration: none">Contato</a>
+<a class="btn rd" href="https://techdoug.com/assets/Douglas_Oliveira.pdf" style="padding: 10px 16px; box-shadow: 4px 4px 0 #151515"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Currículo</a>
+</nav>
+<details class="nav-mob" style="position: relative">
+<summary class="btn" aria-label="Abrir menu" style="padding: 9px 14px; box-shadow: 3px 3px 0 #151515"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>Menu</summary>
+<div style="position: absolute; right: 0; top: 58px; width: 250px; padding: 8px; display: flex; flex-direction: column; font-size: 18px; font-weight: 700; background: #fff; border: 3px solid #151515; box-shadow: 6px 6px 0 #151515">
+<a href="#sobre" style="padding: 12px; text-decoration: none">Sobre</a>
+<a href="#experiencia" style="padding: 12px; text-decoration: none">Experiência</a>
+<a href="#ia" style="padding: 12px; text-decoration: none">IA aplicada</a>
+<a href="#projetos" style="padding: 12px; text-decoration: none">Projetos</a>
+<a href="#contato" style="padding: 12px; text-decoration: none">Contato</a>
+<a href="https://techdoug.com/assets/Douglas_Oliveira.pdf" style="padding: 12px; text-decoration: none; color: #A3122E">Baixar currículo</a>
+</div>
+</details>
+</header>
+
+<section id="inicio" style="background: #2140C9; color: #fff; position: relative; border-bottom: 3px solid #151515">
+<div class="pad two" style="padding: 56px 48px 72px; gap: 32px; align-items: end">
+<div>
+<p class="ld" style="margin: 0 0 18px; font-size: 22px; font-weight: 700">Olá, eu sou</p>
+<h1 class="blk hero-h ld" style="margin: 0; font-size: 150px; line-height: .84">Douglas Oliveira</h1>
+<p class="big ld" style="margin: 28px 0 0; font-size: 26px; line-height: 1.35; font-weight: 600; max-width: 26ch">Desenvolvedor Full-Stack. Construo APIs, interfaces e experiências com IA aplicada, hoje na Humana AI.</p>
+<div class="ld" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; color: #151515">
+<a class="btn" href="#projetos">Ver projetos</a>
+<a class="btn" href="https://www.linkedin.com/in/douglas-oliveira-627088188/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>LinkedIn</a>
+<a class="btn" href="https://github.com/notdougz"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.58 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+</div>
+</div>
+<div style="position: relative; display: flex; justify-content: center">
+<div class="ava ld" style="width: 440px; aspect-ratio: 1 / 1.08; background: #F3F2EE; border: 3px solid #151515; box-shadow: 12px 12px 0 #151515; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; transform: rotate(2deg)">
+<img src="img/avatar-douglas.webp" alt="Avatar ilustrado de Douglas Oliveira, com cabelo cacheado, barba e camiseta preta" style="width: 86%; display: block">
+</div>
+<span class="stk ld2" style="position: absolute; left: 0; top: 24px; transform: rotate(-8deg); color: #151515; font-size: 18px">São Paulo, SP</span>
+<span class="stk ld2" style="position: absolute; right: 0; bottom: 36px; transform: rotate(6deg); background: #A3122E; color: #fff; font-size: 18px">IA aplicada</span>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: #151515; color: #F3F2EE; border-bottom: 3px solid #151515; overflow: hidden; padding: 16px 0">
+<div class="mq blk" style="font-size: 30px; gap: 0"><span style="display: flex; align-items: center"><span style="padding: 0 28px; white-space: nowrap">Python</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">React</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">TypeScript</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">Node.js</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">FastAPI</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">PostgreSQL</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">Next.js</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">Docker</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">IA aplicada</span><span style="color: #A3122E">●</span></span><span style="display: flex; align-items: center"><span style="padding: 0 28px; white-space: nowrap">Python</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">React</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">TypeScript</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">Node.js</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">FastAPI</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">PostgreSQL</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">Next.js</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">Docker</span><span style="color: #A3122E">●</span><span style="padding: 0 28px; white-space: nowrap">IA aplicada</span><span style="color: #A3122E">●</span></span></div>
+</div>
+
+<section id="sobre" class="pad two" style="padding: 112px 48px; gap: 56px; align-items: center">
+<div class="rv" style="position: relative">
+<img src="img/pindorama.webp" alt="Douglas em partida de Ultimate Frisbee" style="width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; display: block; border: 3px solid #151515; box-shadow: 12px 12px 0 #2140C9; filter: grayscale(.15) contrast(1.08)">
+<span class="stk sl" style="position: absolute; right: -12px; bottom: 28px; transform: rotate(-5deg); font-size: 17px">Campeão brasileiro de Ultimate Frisbee</span>
+</div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 22px">
+<h2 class="blk h2" style="margin: 0; font-size: 92px; line-height: .86">Sobre mim</h2>
+<p class="big" style="margin: 0; font-size: 28px; line-height: 1.3; font-weight: 700">Desenvolvedor Full-Stack com foco em back-end e inteligência artificial aplicada a produtos.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4D4D4D">Na Humana AI, conecto modelos de linguagem, agentes e ferramentas a aplicações web. Trabalho da concepção de uma funcionalidade à entrega, cuidando das APIs, da interface, dos dados e dos testes.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4D4D4D">Minha base combina Python, Node.js, React e TypeScript. Fora do código, o Ultimate Frisbee é minha grande paixão.</p>
+<p style="margin: 0; font-size: 17px; font-weight: 700">São Paulo, Brasil. ADS pela FAM, 2024.</p>
+</div>
+</section>
+
+<section id="experiencia" class="pad" style="padding: 104px 48px; background: #fff; border-top: 3px solid #151515; border-bottom: 3px solid #151515">
+<h2 class="blk h2 rv" style="margin: 0 0 48px; font-size: 92px; line-height: .86">Experiência</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px">
+<article class="rv" style="border: 3px solid #151515; box-shadow: 8px 8px 0 #2140C9; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #F3F2EE">
+<span class="stk" style="align-self: flex-start; background: #2140C9; color: #fff; transform: rotate(-2deg)">Mar 2026 até hoje</span>
+<h3 class="blk" style="margin: 0; font-size: 40px; line-height: .9">Humana AI</h3><p style="margin: 0; font-weight: 700">Desenvolvedor Full-Stack, remoto</p>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; line-height: 1.55; color: #4D4D4D"><li>Plataforma de IA, da concepção à entrega em produção.</li><li>Integração de LLMs, agentes, ferramentas, memória e streaming.</li><li>React/TypeScript, APIs Node.js/Next.js e PostgreSQL com controle de acesso.</li><li>Testes com Vitest e Playwright, CI e suporte à produção.</li></ul>
+</article>
+<article class="rv" style="border: 3px solid #151515; box-shadow: 8px 8px 0 #151515; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #F3F2EE">
+<span class="stk" style="align-self: flex-start; transform: rotate(1.5deg)">Nov 2025 a mar 2026</span>
+<h3 class="blk" style="margin: 0; font-size: 40px; line-height: .9">Appen Seguros</h3><p style="margin: 0; font-weight: 700">Desenvolvedor Full-Stack, híbrido</p>
+<p style="margin: 0; line-height: 1.6; color: #4D4D4D">Automação de faturamento e rotinas operacionais com Python. APIs internas com Node.js e AdonisJS, aplicações em React e TypeScript, integrações com operadoras de saúde e suporte a sistemas em produção.</p>
+</article>
+<article class="rv" style="border: 3px solid #151515; box-shadow: 8px 8px 0 #A3122E; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #F3F2EE">
+<span class="stk" style="align-self: flex-start; transform: rotate(-1deg)">Mai a nov 2025</span>
+<h3 class="blk" style="margin: 0; font-size: 40px; line-height: .9">Autônomo</h3><p style="margin: 0; font-weight: 700">Desenvolvedor Full-Stack, remoto</p>
+<p style="margin: 0; line-height: 1.6; color: #4D4D4D">Sistema completo para gestão de barbearia: agenda, clientes, serviços, controle financeiro e notificações por SMS. Desenvolvimento, deploy e manutenção em produção.</p>
+</article>
+</div>
+<details class="rv" style="margin-top: 36px; border: 3px solid #151515; background: #F3F2EE">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 44px"><span style="font-size: 20px; font-weight: 800">Antes do desenvolvimento, 2018 a 2025</span><span class="stk" style="background: #151515; color: #fff; font-size: 15px; white-space: nowrap">Ver 3 experiências</span></summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding: 4px 22px 24px; line-height: 1.55; color: #4D4D4D">
+<div><h4 style="margin: 0 0 4px; font-size: 18px; color: #151515">Hospital e Maternidade Santa Joana</h4><p style="margin: 0 0 6px">Assistente administrativo, 2021 a 2025</p><p style="margin: 0">Rotinas administrativas hospitalares, registros de atendimento e internações no ERP SoulMV e acompanhamento das solicitações aos convênios.</p></div>
+<div><h4 style="margin: 0 0 4px; font-size: 18px; color: #151515">Pro Matre Paulista</h4><p style="margin: 0 0 6px">Mensageiro, 2020</p><p style="margin: 0">Organização do setor e registros em sistema. Acompanhamento de pacientes e documentos nas rotinas do hospital.</p></div>
+<div><h4 style="margin: 0 0 4px; font-size: 18px; color: #151515">Santa Rita Industrial e Comercial</h4><p style="margin: 0 0 6px">Jovem aprendiz, 2018 a 2019</p><p style="margin: 0">Organização e conferência de pedidos, com apoio às rotinas de expedição.</p></div>
+</div>
+</details>
+</section>
+
+<section id="ia" class="pad" style="padding: 104px 48px; background: #151515; color: #F3F2EE; position: relative">
+<div class="two" style="gap: 48px; align-items: center">
+<div class="rv">
+<h2 class="blk h2" style="margin: 0; font-size: 104px; line-height: .84">IA integrada ao produto</h2>
+<p style="margin: 28px 0 0; font-size: 19px; line-height: 1.65; color: #CFCFCF; max-width: 54ch">Na Humana AI, conecto modelos, agentes e ferramentas à experiência de quem usa a aplicação. Trabalho com diferentes agentes de desenvolvimento, escolhendo a abordagem conforme o problema, e combino especificações, contexto e validação para orientar a implementação e a revisão do código.</p>
+<a class="btn bl" href="mailto:doug.dev@hotmail.com" style="margin-top: 32px; box-shadow: 5px 5px 0 #F3F2EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Vamos falar sobre IA</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-content: center">
+<span class="stk sl" style="color: #151515; font-size: 20px; transform: rotate(-4deg)">MCP e integração de ferramentas</span>
+<span class="stk sl" style="background: #2140C9; color: #fff; font-size: 20px; transform: rotate(3deg)">RAG e recuperação de conhecimento</span>
+<span class="stk sl" style="background: #A3122E; color: #fff; font-size: 20px; transform: rotate(-2deg)">Fine-tuning de modelos</span>
+<span class="stk sl" style="color: #151515; font-size: 20px; transform: rotate(2deg)">Spec-Driven Development</span>
+<span class="stk sl" style="background: #2140C9; color: #fff; font-size: 20px; transform: rotate(-3deg)">Engenharia de contexto e prompts</span>
+<span class="stk sl" style="color: #151515; font-size: 20px; transform: rotate(4deg)">Skills e agentes de desenvolvimento</span>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="display: flex; justify-content: center; padding: 72px 0 8px">
+<div class="spin" style="width: 150px; height: 150px; border-radius: 50%; background: #fff; border: 3px solid #151515; box-shadow: 6px 6px 0 #A3122E; display: grid; place-items: center; overflow: hidden">
+<div style="width: 92px; margin-top: 18px"><svg class="rosa-svg" viewBox="0 0 200 280" aria-hidden="true" focusable="false"><g class="rosa-stem"><path d="M100 146C97 180 104 214 99 272" fill="none" stroke="#15100f" stroke-width="4.5" stroke-linecap="round"/><path d="M99 176l-10-4 9 10z M102 222l10-5-8 11z M100 258l-9-3 8 8z" fill="#15100f"/><path d="M98 200C80 186 58 190 44 179C53 203 76 213 98 206Z" fill="#1b1416"/><path d="M96 203C80 198 64 192 50 183" fill="none" stroke="#4a0c17" stroke-width="1"/><path d="M101 238C118 224 141 226 156 213C147 238 124 249 101 244Z" fill="#1b1416"/><path d="M103 241C120 236 136 228 150 218" fill="none" stroke="#4a0c17" stroke-width="1"/></g><g class="rosa-head"><path d="M44 100C34 70 52 40 82 36C70 52 64 74 70 100Z M156 100C166 70 148 40 118 36C130 52 136 74 130 100Z M70 46C84 26 116 26 130 46C118 42 82 42 70 46Z" fill="#120a0c"/><path d="M48 96C46 64 70 44 100 44C130 44 154 64 152 96C150 126 128 146 100 146C72 146 50 126 48 96Z" fill="#3b0912"/><path d="M48 96C54 124 76 142 102 144C84 130 74 108 80 86C68 86 56 90 48 96Z" fill="#56101d"/><path d="M152 96C146 124 124 142 98 144C118 128 128 106 120 84C134 86 144 90 152 96Z" fill="#480d18"/><path d="M74 84C74 64 88 54 102 54C118 54 128 66 126 84C124 102 112 112 100 112C86 112 74 100 74 84Z" fill="#6b1324"/><path d="M84 72C90 60 112 58 120 70C110 66 96 68 90 80C88 76 86 74 84 72Z" fill="#82202f"/><path d="M101 70C112 70 114 82 105 86C96 90 88 82 94 75C98 70 106 72 106 78" fill="none" stroke="#1a0508" stroke-width="2.2" stroke-linecap="round"/><path d="M80 86C78 104 90 118 102 120M120 84C124 102 114 116 102 120" fill="none" stroke="#14070a" stroke-width="1.6" stroke-linecap="round"/><path d="M58 80C66 60 84 50 100 50M100 50C118 50 136 60 144 78" fill="none" stroke="#a3263b" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><path d="M86 142C90 154 96 156 100 150C104 156 112 154 114 142C108 148 92 148 86 142Z" fill="#1b1416"/></g></svg></div>
+</div>
+</div>
+
+<section id="projetos" class="pad" style="padding: 72px 48px 104px">
+<h2 class="blk h2 rv" style="margin: 0 0 56px; font-size: 92px; line-height: .86">Projetos</h2>
+<div style="display: flex; flex-direction: column; gap: 72px"><article class="proj rv" style="gap: 48px; align-items: center">
+<a href="https://github.com/notdougz/projeto-barbearia" style="display: block; border: 3px solid #151515; box-shadow: 12px 12px 0 #2140C9; background: #fff; transform: rotate(0.8deg)"><img src="img/dashboard.webp" alt="Dashboard real do sistema de agendamentos da barbearia" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block"></a>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; font-weight: 800; color: #2140C9">Projeto para cliente, Full-Stack</p>
+<h3 class="blk" style="margin: 0; font-size: 54px; line-height: .88">Sistema de agendamentos</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4D4D4D">Sistema desenvolvido para um cliente real: agendamentos, clientes, serviços, financeiro e notificações por SMS. Da implementação ao deploy e à manutenção.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="stk" style="font-size: 15px; transform: rotate(1.5deg)"><strong>250</strong> testes automatizados</span><span class="stk" style="font-size: 15px; transform: rotate(-1.5deg)"><strong>CI/CD</strong> GitHub Actions</span><span class="stk" style="font-size: 15px; transform: rotate(1.5deg)"><strong>Cliente</strong> real em produção</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 15px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/django.svg" alt="" style="width: 20px; height: 20px">Django</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/python.svg" alt="" style="width: 20px; height: 20px">Python</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/postgresql.svg" alt="" style="width: 20px; height: 20px">PostgreSQL</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/railway.svg" alt="" style="width: 20px; height: 20px">Railway</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px"><a class="btn dk" href="https://github.com/notdougz/projeto-barbearia" style=""><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.58 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Ver código</a></div>
+</div>
+</article>
+<article class="proj rv" style="gap: 48px; align-items: center">
+<a href="https://github.com/notdougz/first-api" style="display: block; border: 3px solid #151515; box-shadow: 12px 12px 0 #A3122E; background: #fff; transform: rotate(-0.8deg)"><img src="img/tarefas.webp" alt="Interface real do gerenciador de tarefas First API" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block"></a>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; font-weight: 800; color: #2140C9">Projeto pessoal, API REST</p>
+<h3 class="blk" style="margin: 0; font-size: 54px; line-height: .88">First API</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4D4D4D">API assíncrona com autenticação JWT, tarefas isoladas por usuário, testes automatizados e interface integrada. Aplicação conteinerizada com Docker.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="stk" style="font-size: 15px; transform: rotate(1.5deg)"><strong>JWT</strong> autenticação</span><span class="stk" style="font-size: 15px; transform: rotate(-1.5deg)"><strong>Async</strong> FastAPI + SQLAlchemy</span><span class="stk" style="font-size: 15px; transform: rotate(1.5deg)"><strong>Docker</strong> Compose</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 15px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/fastapi.svg" alt="" style="width: 20px; height: 20px">FastAPI</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/sqlalchemy.svg" alt="" style="width: 20px; height: 20px">SQLAlchemy</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/docker.svg" alt="" style="width: 20px; height: 20px">Docker</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/pytest.svg" alt="" style="width: 20px; height: 20px">Pytest</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px"><a class="btn dk" href="https://github.com/notdougz/first-api" style=""><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.58 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Ver código</a></div>
+</div>
+</article>
+<article class="proj rv" style="gap: 48px; align-items: center">
+<a href="https://jogo-roan-alpha.vercel.app/" style="display: block; border: 3px solid #151515; box-shadow: 12px 12px 0 #151515; background: #fff; transform: rotate(0.8deg)"><img src="img/numero-secreto.webp" alt="Jogo do Número Secreto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block"></a>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; font-weight: 800; color: #2140C9">Estudo, JavaScript interativo</p>
+<h3 class="blk" style="margin: 0; font-size: 54px; line-height: .88">Jogo do Número Secreto</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4D4D4D">Jogo de adivinhação com dicas a cada tentativa, contagem de jogadas e opção de reiniciar. Desenvolvido com JavaScript, HTML e CSS.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="stk" style="font-size: 15px; transform: rotate(1.5deg)"><strong>Ao vivo</strong> deploy na Vercel</span><span class="stk" style="font-size: 15px; transform: rotate(-1.5deg)"><strong>JS</strong> sem frameworks</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 15px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/javascript.svg" alt="" style="width: 20px; height: 20px">JavaScript</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/html5.svg" alt="" style="width: 20px; height: 20px">HTML5</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/css.svg" alt="" style="width: 20px; height: 20px">CSS</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/vercel.svg" alt="" style="width: 20px; height: 20px">Vercel</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px"><a class="btn dk" href="https://github.com/notdougz/jogo-do-numero-secreto" style=""><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.58 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Ver código</a><a class="btn bl" href="https://jogo-roan-alpha.vercel.app/" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Jogar</a></div>
+</div>
+</article>
+<article class="proj rv" style="gap: 48px; align-items: center">
+<a href="https://amigo-secreto-nine-wine.vercel.app/" style="display: block; border: 3px solid #151515; box-shadow: 12px 12px 0 #2140C9; background: #fff; transform: rotate(-0.8deg)"><img src="img/amigo-secreto.webp" alt="Interface do sorteio de Amigo Secreto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block"></a>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; font-weight: 800; color: #2140C9">Estudo, lógica e interface</p>
+<h3 class="blk" style="margin: 0; font-size: 54px; line-height: .88">Amigo Secreto</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4D4D4D">Aplicação para adicionar participantes e sortear um amigo secreto, com validação de nomes e atualização da interface em JavaScript.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="stk" style="font-size: 15px; transform: rotate(1.5deg)"><strong>Ao vivo</strong> deploy na Vercel</span><span class="stk" style="font-size: 15px; transform: rotate(-1.5deg)"><strong>JS</strong> DOM e validação</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 15px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/javascript.svg" alt="" style="width: 20px; height: 20px">JavaScript</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/html5.svg" alt="" style="width: 20px; height: 20px">HTML5</span><span style="display: inline-flex; align-items: center; gap: 6px"><img src="/assets/icons/css.svg" alt="" style="width: 20px; height: 20px">CSS</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px"><a class="btn dk" href="https://github.com/notdougz/amigo-secreto" style=""><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.58 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Ver código</a><a class="btn bl" href="https://amigo-secreto-nine-wine.vercel.app/" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Experimentar</a></div>
+</div>
+</article>
+</div>
+</section>
+
+<section class="pad" style="padding: 104px 48px; background: #2140C9; color: #fff; border-top: 3px solid #151515; border-bottom: 3px solid #151515">
+<h2 class="blk h2 rv" style="margin: 0 0 48px; font-size: 92px; line-height: .86">Tecnologias</h2>
+<div style="display: flex; flex-direction: column; gap: 36px"><div class="rv" style="display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-size: 22px; font-weight: 800">Back-end e dados</h3><div style="display: flex; flex-wrap: wrap; gap: 14px"><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-1.5deg)"><img src="/assets/icons/python.svg" alt="" style="width: 24px; height: 24px">Python</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(1deg)"><img src="/assets/icons/fastapi.svg" alt="" style="width: 24px; height: 24px">FastAPI</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-0.5deg)"><img src="/assets/icons/django.svg" alt="" style="width: 24px; height: 24px">Django</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(2deg)"><img src="/assets/icons/nodedotjs.svg" alt="" style="width: 24px; height: 24px">Node.js</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-2deg)"><img src="/assets/icons/adonisjs.svg" alt="" style="width: 24px; height: 24px">AdonisJS</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(0.5deg)"><img src="/assets/icons/postgresql.svg" alt="" style="width: 24px; height: 24px">PostgreSQL</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(1.5deg)"><img src="/assets/icons/mysql.svg" alt="" style="width: 24px; height: 24px">MySQL</span></div></div><div class="rv" style="display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-size: 22px; font-weight: 800">Interfaces web</h3><div style="display: flex; flex-wrap: wrap; gap: 14px"><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-1.5deg)"><img src="/assets/icons/react.svg" alt="" style="width: 24px; height: 24px">React</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(1deg)"><img src="/assets/icons/nextdotjs.svg" alt="" style="width: 24px; height: 24px">Next.js</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-0.5deg)"><img src="/assets/icons/typescript.svg" alt="" style="width: 24px; height: 24px">TypeScript</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(2deg)"><img src="/assets/icons/javascript.svg" alt="" style="width: 24px; height: 24px">JavaScript</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-2deg)"><img src="/assets/icons/html5.svg" alt="" style="width: 24px; height: 24px">HTML5</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(0.5deg)"><img src="/assets/icons/css.svg" alt="" style="width: 24px; height: 24px">CSS</span></div></div><div class="rv" style="display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-size: 22px; font-weight: 800">Qualidade e entrega</h3><div style="display: flex; flex-wrap: wrap; gap: 14px"><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-1.5deg)"><img src="/assets/icons/vitest.svg" alt="" style="width: 24px; height: 24px">Vitest</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(1deg)"><img src="/assets/icons/playwright.svg" alt="" style="width: 24px; height: 24px">Playwright</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-0.5deg)"><img src="/assets/icons/pytest.svg" alt="" style="width: 24px; height: 24px">Pytest</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(2deg)"><img src="/assets/icons/docker.svg" alt="" style="width: 24px; height: 24px">Docker</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(-2deg)"><img src="/assets/icons/git.svg" alt="" style="width: 24px; height: 24px">Git</span><span class="stk" style="display: inline-flex; align-items: center; gap: 10px; color: #151515; font-size: 17px; transform: rotate(0.5deg)"><img src="/assets/icons/githubactions.svg" alt="" style="width: 24px; height: 24px">GitHub Actions</span></div></div></div>
+</section>
+
+<section class="pad" style="padding: 104px 48px">
+<h2 class="blk h2 rv" style="margin: 0 0 48px; font-size: 92px; line-height: .86">Formação</h2>
+<div class="two" style="gap: 28px">
+<article class="rv" style="border: 3px solid #151515; box-shadow: 8px 8px 0 #151515; padding: 30px; background: #fff; display: flex; flex-direction: column; gap: 10px"><span class="stk" style="align-self: flex-start; background: #2140C9; color: #fff">Graduação, 2022 a 2024</span><h3 class="blk" style="margin: 0; font-size: 36px; line-height: .95">Análise e Desenvolvimento de Sistemas</h3><p style="margin: 0; font-weight: 700">Centro Universitário FAM</p><p style="margin: 0; color: #4D4D4D; line-height: 1.6">Tecnólogo concluído, com base em programação, bancos de dados e desenvolvimento de sistemas.</p></article>
+<article class="rv" style="border: 3px solid #151515; box-shadow: 8px 8px 0 #151515; padding: 30px; background: #fff; display: flex; flex-direction: column; gap: 10px"><span class="stk" style="align-self: flex-start">Formação complementar</span><h3 class="blk" style="margin: 0; font-size: 36px; line-height: .95">Oracle Next Education</h3><p style="margin: 0; font-weight: 700">Oracle + Alura</p><p style="margin: 0; color: #4D4D4D; line-height: 1.6">Trilhas de desenvolvimento Java e IA, projetos web e competências de colaboração e autogestão.</p><a class="btn" href="https://www.linkedin.com/in/douglas-oliveira-627088188/details/certifications/" style="align-self: flex-start; margin-top: 8px; padding: 10px 16px">Ver certificações</a></article>
+</div>
+</section>
+
+<section id="contato" style="background: #A3122E; color: #fff; border-top: 3px solid #151515">
+<div class="pad" style="padding: 104px 48px 40px">
+<h2 class="blk mega rv" style="margin: 0; font-size: 190px; line-height: .8">Vamos conversar</h2>
+<p class="rv" style="margin: 36px 0 0; font-size: 21px; line-height: 1.6; max-width: 52ch">Quer conversar sobre uma oportunidade em desenvolvimento Full-Stack, back-end ou IA aplicada? Me encontre por aqui.</p>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; color: #151515">
+<a class="btn" href="mailto:doug.dev@hotmail.com" style="font-size: 18px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>doug.dev@hotmail.com</a>
+<a class="btn" href="https://github.com/notdougz"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.58 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/douglas-oliveira-627088188/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>LinkedIn</a>
+<a class="btn" href="https://wa.me/5511962778904"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 21.5h-.01a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.43-9.45 9.43Z"/></svg>WhatsApp</a>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 96px; padding-top: 22px; border-top: 3px solid #151515; font-weight: 700"><span>© 2026 Douglas Oliveira</span><a href="#inicio">Voltar ao topo</a></div>
+</div>
+</section>
+</div>
+</body></html>
