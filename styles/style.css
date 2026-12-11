@@ -4066,3 +4066,25 @@ body {
     padding-bottom: 24px;
   }
 }
+
+/* Flor: haste decorativa na margem direita (scripts/flower.js). Só existe com
+   movimento ativo; não recebe cliques e fica abaixo do header. */
+.flower-vine {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(var(--gutter), 132px);
+  height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 40;
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .flower-vine {
+    width: 40px;
+  }
+}
+:root[data-motion="reduced"] .flower-vine {
+  display: none;
+}
