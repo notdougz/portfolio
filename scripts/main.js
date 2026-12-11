@@ -266,7 +266,11 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
     },
     { passive: true, signal: anchorIntent.signal },
   );
-const motionReady = import("./animations.js").catch(() => {
+const motionReady = Promise.all([
+  import("./animations.js"),
+  // The flower interlude sets its own height, so it must settle before anchors.
+  import("./flower.js").catch(() => {}),
+]).catch(() => {
   /* All content remains usable if motion cannot load. */
 });
 // Pin spacing and font metrics must settle before restoring a section on PT/EN navigation.
