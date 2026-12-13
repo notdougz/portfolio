@@ -1,89 +1,33 @@
 // Pétalas que acompanham a leitura, como um detalhe decorativo discreto.
-// Poucas pétalas SVG, cada uma ligada a um trecho do scroll (sem loops infinitos).
-// No fim da página, algumas pétalas se juntam e formam uma flor no alto de uma haste.
+// Poucas pétalas ilustradas (assets/flor), cada uma ligada a um trecho do scroll.
+// No fim da página, as pétalas se juntam e uma flor se abre no alto de uma haste.
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "../styles/petals.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-// Formas em viewBox 0 0 100 120, com a base da pétala em (50, 118).
-const SHAPES = {
-  // Pétala aberta e arredondada, com a borda de cima levemente ondulada.
-  open: {
-    body: "M50 118C28 108 6 86 6 56 6 30 20 10 40 7c4 0 7 2 10 2s6-2 10-2c20 3 34 23 34 49 0 30-22 52-44 62Z",
-    sheen:
-      "M50 116C34 104 14 84 12 58 11 38 20 20 34 13 24 32 22 58 32 82c6 13 12 24 18 34Z",
-    curl: "M40 7c4 0 7 2 10 2s6-2 10-2c10 1 19 7 25 16-9-6-20-8-35-8-12 0-21 2-29 6 6-8 12-13 19-14Z",
-  },
-  // Pétala mais estreita e curvada, como as do miolo.
-  cupped: {
-    body: "M50 118C36 104 20 80 20 54 20 28 34 8 52 6c18-2 32 16 30 44-2 30-18 54-32 68Z",
-    sheen:
-      "M50 116C40 102 26 80 26 56 26 36 34 20 46 12 38 32 36 58 42 82c2 12 5 24 8 34Z",
-    curl: "M34 16c6-7 12-10 18-10 14-1 26 9 29 26-8-12-20-18-30-17-7 0-12 0-17 1Z",
-  },
-};
-
-// Vermelho profundo, bordô e vinho.
-const TONES = {
-  rubro: ["#e02a3c", "#a8101f", "#4e040f"],
-  bordo: ["#c41a2e", "#8a0c1d", "#3e030c"],
-  vinho: ["#a8172c", "#6e0a1a", "#30020a"],
-};
-
-let defsReady = false;
-function ensureDefs() {
-  if (defsReady) return;
-  defsReady = true;
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  svg.classList.add("petal-defs");
-  svg.innerHTML = `<defs>${Object.entries(TONES)
-    .map(
-      ([name, [light, mid, deep]]) => `
-      <radialGradient id="petal-${name}" cx="46%" cy="34%" r="72%">
-        <stop offset="0" stop-color="${light}"/>
-        <stop offset=".55" stop-color="${mid}"/>
-        <stop offset="1" stop-color="${deep}"/>
-      </radialGradient>`,
-    )
-    .join("")}
-      <linearGradient id="petal-base" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#1a0206" stop-opacity=".75"/>
-        <stop offset=".42" stop-color="#1a0206" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="petal-sheen" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ff9aa6" stop-opacity=".22"/>
-        <stop offset="1" stop-color="#ff9aa6" stop-opacity="0"/>
-      </linearGradient>
-    </defs>`;
-  document.body.append(svg);
-}
-
-function petalSVG(shape = "open", tone = "bordo") {
-  const { body, sheen, curl } = SHAPES[shape];
-  return `<svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
-    <path d="${body}" fill="url(#petal-${tone})"/>
-    <path d="${body}" fill="url(#petal-base)"/>
-    <path d="${sheen}" fill="url(#petal-sheen)"/>
-    <path d="${curl}" fill="#ffb3bd" opacity=".12"/>
-    <path d="${body}" fill="none" stroke="#1f0207" stroke-opacity=".35" stroke-width="1.2"/>
-    <path d="M50 116C49 92 48 62 50 18" fill="none" stroke="#2a030a" stroke-opacity=".28" stroke-width=".9" stroke-linecap="round"/>
-    <path d="M50 96C42 82 34 66 30 46M50 92c8-12 15-26 19-44" fill="none" stroke="#2a030a" stroke-opacity=".14" stroke-width=".6" stroke-linecap="round"/>
-  </svg>`;
-}
+// Três desenhos de pétala; forma e tom escolhem o desenho, o lado e o brilho.
+const PETAL_ART = { rubro: 1, bordo: 2, vinho: 3 };
+const PETAL_RATIO = { 1: 150 / 162, 2: 151 / 129, 3: 113 / 166 };
+const PETAL_GLOW = { rubro: 1, bordo: 0.9, vinho: 0.8 };
 
 function createPetal(parent, { shape, tone, size, left, top, className = "" }) {
+  const art = PETAL_ART[tone] ?? 1;
   const petal = document.createElement("div");
   petal.className = `petal ${className}`.trim();
   petal.style.setProperty("--petal-size", size);
+  petal.style.aspectRatio = PETAL_RATIO[art];
   if (left !== undefined) petal.style.left = left;
   if (top !== undefined) petal.style.top = top;
-  petal.innerHTML = petalSVG(shape, tone);
+  const image = new Image();
+  image.src = `assets/flor/petala-${art}.webp`;
+  image.alt = "";
+  image.decoding = "async";
+  image.draggable = false;
+  image.style.filter = `brightness(${PETAL_GLOW[tone] ?? 1})`;
+  if (shape === "cupped") image.style.scale = "-1 1";
+  petal.append(image);
   parent.append(petal);
   return petal;
 }
@@ -359,39 +303,17 @@ function wanderingPetals(layer, mobile) {
     );
   }
 
-  // 6 a 8. Mais algumas pétalas que descem devagar pelas margens, com parallax.
+  // Mais algumas pétalas que descem devagar pelas margens, com parallax.
+  // prettier-ignore
   const drifters = [
-    {
-      selector: ".ai-section",
-      shape: "open",
-      tone: "rubro",
-      size: 48,
-      left: "94%",
-      from: -10,
-      to: 70,
-      spin: 160,
-    },
-    {
-      selector: ".experience-section",
-      shape: "open",
-      tone: "bordo",
-      size: 38,
-      left: "90%",
-      from: 30,
-      to: 90,
-      spin: -140,
-      desktop: true,
-    },
-    {
-      selector: ".education-section",
-      shape: "cupped",
-      tone: "rubro",
-      size: 42,
-      left: "4%",
-      from: -20,
-      to: 60,
-      spin: 200,
-    },
+    { selector: ".about-section", shape: "cupped", tone: "rubro", size: 40, left: "5%", from: 10, to: 80, spin: -180 },
+    { selector: ".experience-section", shape: "open", tone: "bordo", size: 38, left: "90%", from: 30, to: 90, spin: -140, desktop: true },
+    { selector: ".ai-section", shape: "open", tone: "rubro", size: 48, left: "94%", from: -10, to: 70, spin: 160 },
+    { selector: ".ai-section", shape: "cupped", tone: "vinho", size: 34, left: "3%", from: 20, to: 95, spin: 220, desktop: true },
+    { selector: ".projects-section", shape: "open", tone: "bordo", size: 42, left: "95%", from: 5, to: 75, spin: -200, desktop: true },
+    { selector: ".tech-section", shape: "open", tone: "rubro", size: 36, left: "4%", from: 0, to: 70, spin: 170 },
+    { selector: ".education-section", shape: "cupped", tone: "rubro", size: 42, left: "4%", from: -20, to: 60, spin: 200 },
+    { selector: ".education-section", shape: "open", tone: "vinho", size: 34, left: "93%", from: 10, to: 85, spin: -160 },
   ];
   drifters.forEach(
     ({ selector, shape, tone, size, left, from, to, spin, desktop }) => {
@@ -438,9 +360,7 @@ function wanderingPetals(layer, mobile) {
 // página corre rápido e voltam ao normal quando ela para.
 function reactToSpeed(mobile) {
   const inner = [
-    ...document.querySelectorAll(
-      ".petal-layer .petal svg, .flower-art-petala img",
-    ),
+    ...document.querySelectorAll(".petal-layer .petal img, .flower-rain img"),
   ];
   if (!inner.length) return;
   const limit = mobile ? 18 : 32;
@@ -467,12 +387,16 @@ function reactToSpeed(mobile) {
 }
 
 // A flor final: uma ilustração em camadas (assets/flor) com a flor no alto de uma
-// haste com espinhos, segurada por uma mão. Com o scroll a mão sobe, a haste cresce,
-// pétalas caem até o alto da haste e a flor se abre ali.
+// haste com espinhos, segurada por uma mão. Quando o contato entra na tela, a mão
+// sobe, a haste cresce, as folhas se abrem, pétalas caem até o alto da haste e a
+// flor se abre ali. Depois tudo continua vivo: a flor balança, as folhas tremem e
+// pétalas caem devagar sobre ela.
 // Posição de cada camada em % do quadro (proporção 1342 x 2150).
 // prettier-ignore
 const ART = {
-  haste: { left: 10.51, top: 30.33, width: 65.65, height: 67.77 },
+  haste: { left: 35.99, top: 34.23, width: 12.15, height: 63.86 },
+  "folha-1": { left: 44.86, top: 30.33, width: 31.3, height: 22.7 },
+  "folha-2": { left: 10.51, top: 30.79, width: 26.53, height: 21.3 },
   mao: { left: 30.55, top: 52.6, width: 69.0, height: 47.16 },
   flor: { left: 9.84, top: 0.28, width: 68.85, height: 36.23 },
   "petala-1": { left: 75.71, top: 22.19, width: 12.74, height: 8.6 },
@@ -485,7 +409,21 @@ const BLOOM_CENTER = { x: 44.3, y: 18.4 };
 // prettier-ignore
 const GATHER = [
   ["open", "rubro"], ["cupped", "bordo"], ["open", "vinho"], ["open", "bordo"],
-  ["cupped", "rubro"], ["open", "rubro"], ["cupped", "vinho"], ["open", "bordo"],
+  ["cupped", "rubro"], ["cupped", "vinho"], ["open", "rubro"], ["cupped", "bordo"],
+  ["open", "vinho"], ["cupped", "rubro"],
+];
+// Pétalas que continuam caindo sobre a flor: posição de partida (% do quadro),
+// desvio lateral, tamanho, duração em segundos e se passam na frente dela.
+// prettier-ignore
+const RAIN = [
+  { shape: "open", tone: "rubro", x: 18, drift: -26, size: 0.15, time: 6.4, front: true },
+  { shape: "cupped", tone: "bordo", x: 62, drift: 22, size: 0.12, time: 7.6, front: false },
+  { shape: "open", tone: "vinho", x: 40, drift: -14, size: 0.1, time: 5.6, front: false },
+  { shape: "cupped", tone: "rubro", x: 80, drift: 18, size: 0.14, time: 8.2, front: true },
+  { shape: "open", tone: "bordo", x: -4, drift: 20, size: 0.11, time: 7, front: false },
+  { shape: "cupped", tone: "vinho", x: 52, drift: -30, size: 0.13, time: 6, front: true },
+  { shape: "open", tone: "rubro", x: 30, drift: 30, size: 0.09, time: 8.8, front: false },
+  { shape: "open", tone: "bordo", x: 96, drift: -24, size: 0.12, time: 6.8, front: true },
 ];
 
 function artLayer(parent, name) {
@@ -508,55 +446,188 @@ function buildFlower(contact, mobile) {
   const flower = document.createElement("div");
   flower.className = "petal-flower";
   flower.setAttribute("aria-hidden", "true");
-  const stem = artLayer(flower, "haste");
-  const hand = artLayer(flower, "mao");
-  const gather = GATHER.map(([shape, tone]) =>
+  const rainSpecs = mobile ? RAIN.slice(0, 5) : RAIN;
+  const rainPetal = (spec) =>
     createPetal(flower, {
+      shape: spec.shape,
+      tone: spec.tone,
+      size: `calc(var(--flower-size) * ${spec.size})`,
+      left: `${spec.x}%`,
+      top: "-12%",
+      className: "flower-rain",
+    });
+  const rain = [];
+  rainSpecs.forEach(
+    (spec) => !spec.front && rain.push([rainPetal(spec), spec]),
+  );
+  // Tudo o que a mão segura balança junto, em volta do ponto onde ela aperta.
+  const top = document.createElement("div");
+  top.className = "flower-top";
+  flower.append(top);
+  const stem = artLayer(top, "haste");
+  const leaves = [artLayer(top, "folha-1"), artLayer(top, "folha-2")];
+  const gather = GATHER.map(([shape, tone]) =>
+    createPetal(top, {
       shape,
       tone,
-      size: "calc(var(--flower-size) * 0.2)",
-      left: `${BLOOM_CENTER.x - 10}%`,
-      top: `${BLOOM_CENTER.y - 7.5}%`,
+      size: "calc(var(--flower-size) * 0.17)",
+      left: `${BLOOM_CENTER.x - 8.5}%`,
+      top: `${BLOOM_CENTER.y - 6}%`,
       className: "flower-gather",
     }),
   );
-  const bloom = artLayer(flower, "flor");
+  const bloom = artLayer(top, "flor");
   const loose = ["petala-1", "petala-2", "petala-3"].map((name) =>
-    artLayer(flower, name),
+    artLayer(top, name),
   );
+  const hand = artLayer(flower, "mao");
+  rainSpecs.forEach((spec) => spec.front && rain.push([rainPetal(spec), spec]));
   contact.classList.add("has-petal-flower");
   contact.append(flower);
-  return { flower, mobile, stem, hand, gather, bloom, loose };
+  return {
+    flower,
+    mobile,
+    top,
+    stem,
+    leaves,
+    hand,
+    gather,
+    bloom,
+    loose,
+    rain,
+  };
 }
 
-function animateFlower({ flower, mobile, stem, hand, gather, bloom, loose }) {
-  const spread = mobile ? 0.5 : 1;
-  const timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: flower.parentElement,
-      start: "top 85%",
-      end: "max",
-      scrub: mobile ? 0.6 : 1.2,
-    },
-  });
-  // Primeiro a mão sobe; depois a haste cresce de baixo para cima.
-  timeline.fromTo(
+// Movimento contínuo, bem leve, depois que a flor está montada.
+function keepAlive({ flower, top, leaves, hand, bloom, loose, rain }) {
+  const life = gsap.timeline({ paused: true });
+  const loop = { repeat: -1, yoyo: true, ease: "sine.inOut" };
+  life.fromTo(
+    top,
+    { rotation: -1.6 },
+    { rotation: 1.8, duration: 4.2, ...loop },
+    0,
+  );
+  life.fromTo(
     hand,
-    { yPercent: 22, rotation: 7, autoAlpha: 0 },
+    { rotation: 0.9, y: 0 },
+    { rotation: -0.8, y: -3, duration: 4.2, ...loop },
+    0,
+  );
+  life.fromTo(
+    bloom,
+    { scale: 1, rotation: -1.5 },
+    { scale: 1.03, rotation: 2, duration: 3.1, ...loop },
+    0,
+  );
+  leaves.forEach((leaf, index) =>
+    life.fromTo(
+      leaf,
+      { rotation: index ? 3 : -3 },
+      { rotation: index ? -4 : 4, duration: 2.3 + index * 0.5, ...loop },
+      0,
+    ),
+  );
+  loose.forEach((petal, index) =>
+    life.fromTo(
+      petal,
+      { y: 0, rotation: 0 },
+      {
+        y: index % 2 ? -6 : 7,
+        rotation: index % 2 ? 10 : -12,
+        duration: 2.8 + index * 0.6,
+        ...loop,
+      },
+      0,
+    ),
+  );
+  // Pétalas caindo sobre a flor, uma depois da outra, sem parar.
+  rain.forEach(([petal, spec], index) => {
+    const fall = () => flower.offsetHeight * 0.92;
+    const side = () => (flower.offsetWidth * spec.drift) / 100;
+    life.fromTo(
+      petal,
+      {
+        x: 0,
+        y: 0,
+        rotation: index * 47,
+        rotationY: 0,
+        rotationX: 0,
+        autoAlpha: 0,
+      },
+      {
+        keyframes: {
+          x: [0, () => side() * 0.7, () => side() * 0.3, side],
+          y: [0, () => fall() * 0.3, () => fall() * 0.65, fall],
+          rotation: [
+            index * 47,
+            index * 47 + 90,
+            index * 47 + 150,
+            index * 47 + 260,
+          ],
+          rotationY: [0, 60, -40, 30],
+          rotationX: [0, 30, 60, 20],
+          autoAlpha: [0, 1, 1, 0],
+          easeEach: "sine.inOut",
+        },
+        ease: "none",
+        duration: spec.time,
+        repeat: -1,
+        repeatDelay: 0.6 + (index % 3) * 0.7,
+      },
+      index * 0.9,
+    );
+  });
+  return life;
+}
+
+function animateFlower(parts) {
+  const { flower, mobile, stem, leaves, hand, gather, bloom, loose, rain } =
+    parts;
+  const spread = mobile ? 0.5 : 1;
+  gsap.set(
+    rain.map(([petal]) => petal),
+    { autoAlpha: 0 },
+  );
+  const life = keepAlive(parts);
+  const intro = gsap.timeline({
+    paused: true,
+    onComplete: () => life.play(),
+  });
+  // Primeiro a mão sobe e se firma; a haste cresce de baixo para cima.
+  intro.fromTo(
+    hand,
+    { yPercent: 38, xPercent: 10, rotation: 12, autoAlpha: 0 },
     {
       yPercent: 0,
+      xPercent: 0,
       rotation: 0,
       autoAlpha: 1,
-      ease: "power2.out",
-      duration: 0.3,
+      ease: "power3.out",
+      duration: 1,
     },
     0,
   );
-  timeline.fromTo(
+  intro.fromTo(
     stem,
     { clipPath: "inset(100% 0% 0% 0%)" },
-    { clipPath: "inset(0% 0% 0% 0%)", ease: "sine.inOut", duration: 0.4 },
-    0.22,
+    { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 0.9 },
+    0.45,
+  );
+  // As folhas se abrem a partir da haste.
+  leaves.forEach((leaf, index) =>
+    intro.fromTo(
+      leaf,
+      { scale: 0, rotation: index ? 70 : -70, autoAlpha: 0 },
+      {
+        scale: 1,
+        rotation: index ? 3 : -3,
+        autoAlpha: 1,
+        ease: "back.out(1.8)",
+        duration: 0.7,
+      },
+      1.05 + index * 0.14,
+    ),
   );
   // As pétalas chegam de cima, de pontos fixos, e se juntam no alto da haste.
   gather.forEach((petal, index) => {
@@ -564,7 +635,7 @@ function animateFlower({ flower, mobile, stem, hand, gather, bloom, loose }) {
     const fromX = side * (70 + ((index * 37) % 150)) * spread;
     const fromY = (-240 - ((index * 53) % 190)) * spread;
     const fromTurn = side * (120 + ((index * 29) % 100));
-    timeline.fromTo(
+    intro.fromTo(
       petal,
       {
         x: fromX,
@@ -585,29 +656,39 @@ function animateFlower({ flower, mobile, stem, hand, gather, bloom, loose }) {
           easeEach: "sine.inOut",
         },
         ease: "none",
-        duration: 0.5,
+        duration: 1.1,
       },
-      0.4 + index * 0.035,
+      1.1 + index * 0.07,
     );
   });
-  // A flor se abre do miolo para fora, girando até o lugar.
-  timeline.fromTo(
+  // A flor se abre do miolo para fora, girando até o lugar; a mão sente o peso.
+  intro.fromTo(
     bloom,
     {
-      scale: 0.2,
-      rotation: -70,
+      scale: 0.15,
+      rotation: -80,
       autoAlpha: 0,
-      clipPath: "circle(12% at 50% 52%)",
+      clipPath: "circle(10% at 50% 52%)",
     },
     {
       scale: 1,
-      rotation: 0,
+      rotation: -1.5,
       autoAlpha: 1,
-      clipPath: "circle(80% at 50% 52%)",
-      ease: "power2.out",
-      duration: 0.45,
+      clipPath: "circle(85% at 50% 52%)",
+      ease: "back.out(1.5)",
+      duration: 1,
     },
-    0.72,
+    1.95,
+  );
+  intro.to(
+    hand,
+    { y: 5, rotation: 1.6, duration: 0.22, ease: "sine.out" },
+    2.5,
+  );
+  intro.to(
+    hand,
+    { y: 0, rotation: 0.9, duration: 0.6, ease: "elastic.out(1, 0.5)" },
+    2.72,
   );
   // Já aberta, a flor solta três pétalas, que param ao lado dela.
   loose.forEach((petal, index) => {
@@ -615,12 +696,12 @@ function animateFlower({ flower, mobile, stem, hand, gather, bloom, loose }) {
     const toCenter = (axis, size, start) => () =>
       ((BLOOM_CENTER[axis] - start - size / 2) / 100) *
       (axis === "x" ? flower.offsetWidth : flower.offsetHeight);
-    timeline.fromTo(
+    intro.fromTo(
       petal,
       {
         x: toCenter("x", box.width, box.left),
         y: toCenter("y", box.height, box.top),
-        rotation: index % 2 ? 160 : -160,
+        rotation: index % 2 ? 200 : -200,
         scale: 0.3,
         autoAlpha: 0,
       },
@@ -631,25 +712,51 @@ function animateFlower({ flower, mobile, stem, hand, gather, bloom, loose }) {
         scale: 1,
         autoAlpha: 1,
         ease: "power2.out",
-        duration: 0.3,
+        duration: 0.7,
       },
-      1.0 + index * 0.06,
+      2.6 + index * 0.12,
     );
   });
-  // A composição inteira se endireita um pouco: um último respiro.
-  timeline.fromTo(
-    flower,
-    { rotation: -4 },
-    { rotation: 0, ease: "sine.out", duration: timeline.duration() },
-    0,
-  );
-  return timeline;
+  intro.progress(0);
+  // Entra quando o contato aparece, volta se a página sobe, e só se mexe à vista.
+  ScrollTrigger.create({
+    trigger: flower.parentElement,
+    start: "top 72%",
+    end: "bottom top",
+    onEnter: () => intro.play(),
+    onLeaveBack: () => {
+      life.pause();
+      intro.reverse();
+    },
+  });
+  ScrollTrigger.create({
+    trigger: flower.parentElement,
+    start: "top bottom",
+    end: "bottom top",
+    onToggle: (self) => {
+      if (!self.isActive) life.pause();
+      else if (intro.progress() === 1) life.play();
+    },
+  });
+  // A flor inteira se inclina um pouco com a velocidade da rolagem.
+  const lean = gsap.quickTo(flower, "rotation", {
+    duration: 0.8,
+    ease: "power3.out",
+  });
+  const rest = gsap.delayedCall(0.2, () => lean(0));
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate(self) {
+      lean(gsap.utils.clamp(-1, 1, self.getVelocity() / 2600) * -5);
+      rest.restart(true);
+    },
+  });
 }
 
 let media;
 
 function init() {
-  ensureDefs();
   media = gsap.matchMedia();
   media.add(
     {
@@ -691,6 +798,4 @@ init();
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
     media?.revert();
-    document.querySelector(".petal-defs")?.remove();
-    defsReady = false;
   });

@@ -1,12 +1,5 @@
 /* Pétalas decorativas (scripts/petals.js). Só decoração: */
 /* nada aqui muda o layout, e nada recebe clique ou foco. */
-.petal-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .petal-layer {
   position: fixed;
   inset: 0;
@@ -21,7 +14,6 @@
 .petal {
   position: absolute;
   width: var(--petal-size, 56px);
-  aspect-ratio: 100 / 120;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -30,11 +22,11 @@
   filter: drop-shadow(0 6px 10px rgba(20, 0, 4, 0.28));
 }
 
-.petal svg {
+.petal img {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  user-select: none;
 }
 
 .petal-crossing {
@@ -58,6 +50,12 @@
   transform-origin: 60% 95%;
   perspective: 600px;
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+}
+
+.flower-top {
+  position: absolute;
+  inset: 0;
+  transform-origin: 42% 66%;
 }
 
 .flower-art {
@@ -86,7 +84,16 @@
   transform-origin: 50% 80%;
 }
 
-.petal-flower .flower-gather {
+.flower-art-folha:nth-of-type(2) {
+  transform-origin: 2% 68%;
+}
+
+.flower-art-folha:nth-of-type(3) {
+  transform-origin: 98% 68%;
+}
+
+.petal-flower .flower-gather,
+.petal-flower .flower-rain {
   filter: none;
 }
 
