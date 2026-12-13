@@ -78,18 +78,6 @@
   mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
 }
 
-.flower-art-mao > img,
-.flower-fingers,
-.flower-fingers img {
-  position: absolute;
-  inset: 0;
-}
-
-/* Os dedos giram a partir das articulações com a palma. */
-.flower-fingers {
-  transform-origin: 38.9% 26%;
-}
-
 .flower-art-haste {
   mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
 }

@@ -388,8 +388,8 @@ function reactToSpeed(mobile) {
 
 // A flor final: uma ilustração em camadas (assets/flor) com a flor no alto de uma
 // haste com espinhos. Quando o contato entra na tela, a haste cresce, as folhas se
-// abrem, pétalas caem até o alto da haste e a flor se abre ali; então uma mão chega
-// aberta e fecha os dedos na haste. Depois tudo continua vivo: a flor balança, as
+// abrem, pétalas caem até o alto da haste e a flor se abre ali; então uma mão vem
+// de baixo e segura a haste. Depois tudo continua vivo: a flor balança, as
 // folhas tremem e pétalas caem devagar sobre ela.
 // Posição de cada camada em % do quadro (proporção 1342 x 2150).
 // prettier-ignore
@@ -441,7 +441,7 @@ function artLayer(parent, name) {
   layer.className = `flower-art flower-art-${name.replace(/-\d$/, "")}`;
   for (const side of ["left", "top", "width", "height"])
     layer.style[side] = `${box[side]}%`;
-  if (name !== "mao") layer.append(artImage(name));
+  layer.append(artImage(name));
   parent.append(layer);
   return layer;
 }
@@ -484,13 +484,7 @@ function buildFlower(contact, mobile) {
   const loose = ["petala-1", "petala-2", "petala-3"].map((name) =>
     artLayer(top, name),
   );
-  // A mão: palma e dedos em camadas, para os dedos abrirem e fecharem na haste.
   const hand = artLayer(flower, "mao");
-  hand.append(artImage("mao-palma"));
-  const fingers = document.createElement("div");
-  fingers.className = "flower-fingers";
-  fingers.append(artImage("mao-dedos"));
-  hand.append(fingers);
   rainSpecs.forEach((spec) => spec.front && rain.push([rainPetal(spec), spec]));
   contact.classList.add("has-petal-flower");
   contact.append(flower);
@@ -501,7 +495,6 @@ function buildFlower(contact, mobile) {
     stem,
     leaves,
     hand,
-    fingers,
     gather,
     bloom,
     loose,
@@ -600,7 +593,6 @@ function animateFlower(parts) {
     stem,
     leaves,
     hand,
-    fingers,
     gather,
     bloom,
     loose,
@@ -722,56 +714,54 @@ function animateFlower(parts) {
       2.0 + index * 0.12,
     );
   });
-  // Então a mão vem de baixo, pela direita, aberta, numa curva até a haste...
-  const reach = 2.25;
+  // Então a mão vem de baixo, pela direita, desacelerando até a haste: cada eixo
+  // com sua própria curva, para o caminho sair em arco e não em linha reta.
+  const reach = 2.2;
   intro.fromTo(
     hand,
-    { xPercent: 48, yPercent: 62, rotation: 34, autoAlpha: 0 },
-    {
-      keyframes: {
-        xPercent: [48, 30, 10, 0],
-        yPercent: [62, 30, 6, 0],
-        rotation: [34, 22, 6, 0],
-        autoAlpha: [0, 1, 1, 1],
-        easeEach: "sine.out",
-      },
-      ease: "none",
-      duration: 1.15,
-    },
+    { autoAlpha: 0 },
+    { autoAlpha: 1, duration: 0.35, ease: "none" },
     reach,
   );
   intro.fromTo(
-    fingers,
-    { rotation: 26 },
-    { rotation: 30, ease: "sine.inOut", duration: 0.9 },
+    hand,
+    { xPercent: 42 },
+    { xPercent: 0, duration: 1.5, ease: "power2.out" },
     reach,
   );
-  // ...fecha os dedos em volta dela...
-  intro.to(
-    fingers,
-    { rotation: 0, ease: "back.out(2.2)", duration: 0.42 },
-    reach + 1.0,
+  intro.fromTo(
+    hand,
+    { yPercent: 70 },
+    { yPercent: 0, duration: 1.5, ease: "power4.out" },
+    reach,
   );
-  // ...e a flor sente o puxão do aperto.
-  intro.to(
-    top,
-    { rotation: -3.5, x: 3, duration: 0.16, ease: "power2.out" },
-    reach + 1.12,
+  intro.fromTo(
+    hand,
+    { rotation: 24 },
+    { rotation: 0, duration: 1.6, ease: "power3.out" },
+    reach,
   );
+  // Ao segurar, um aperto leve: a mão encolhe um pouco e a flor balança.
+  const grip = reach + 1.15;
   intro.to(
-    top,
-    { rotation: -1.6, x: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" },
-    reach + 1.28,
+    hand,
+    { scale: 0.975, rotation: -1.2, duration: 0.25, ease: "sine.out" },
+    grip,
   );
   intro.to(
     hand,
-    { y: 4, rotation: 1.4, duration: 0.18, ease: "sine.out" },
-    reach + 1.12,
+    { scale: 1, rotation: 0.9, duration: 0.9, ease: "sine.inOut" },
+    grip + 0.25,
   );
   intro.to(
-    hand,
-    { y: 0, rotation: 0.9, duration: 0.7, ease: "elastic.out(1, 0.5)" },
-    reach + 1.3,
+    top,
+    { rotation: -3, x: 2, duration: 0.3, ease: "sine.out" },
+    grip + 0.05,
+  );
+  intro.to(
+    top,
+    { rotation: -1.6, x: 0, duration: 1.1, ease: "sine.inOut" },
+    grip + 0.35,
   );
   intro.progress(0);
   // Entra quando o contato aparece, volta se a página sobe, e só se mexe à vista.
