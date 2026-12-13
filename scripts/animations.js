@@ -3,16 +3,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import { anchorTop, scrollToPosition, setSmoothScroll } from "./scroll.js";
-import { projectCount, setProjectIndex } from "./projects.js";
+import { anchorTop, setSmoothScroll } from "./scroll.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 let media;
-const viewport = document.querySelector(".project-viewport");
-const projects = document.querySelector(".projects-section");
-const projectPin = document.querySelector(".project-pin");
 let disposed = false;
 
 const refresh = () => {
@@ -648,75 +644,43 @@ function initializeMotion() {
     },
   );
 
-  media.add(
-    "(min-width: 1000px) and (min-height: 560px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-    () => {
-      if (!viewport || !projects || !projectPin) return;
-      // CSS sticky owns the pin. No spacer insertion or scroll-position correction.
-      // Each project gets a stretch of page scroll; crossing it slides the next
-      // project into the notebook screen.
-      const travel = () =>
-        Math.max(0, projectCount() - 1) * Math.round(innerHeight * 0.65);
-      const measure = () => {
-        // Centred in the space under the header when there is room to spare.
-        const headerSpace =
-          (document.querySelector(".site-header")?.offsetHeight || 76) + 16;
-        const offset = Math.max(
-          headerSpace,
-          Math.min(
-            (innerHeight + headerSpace - projectPin.offsetHeight) / 2,
-            innerHeight - projectPin.offsetHeight - 20,
-          ),
-        );
-        projects.style.setProperty("--project-offset", `${offset}px`);
-        projects.style.setProperty(
-          "--project-height",
-          `${projectPin.offsetHeight}px`,
-        );
-        projects.style.setProperty("--project-travel", `${travel()}px`);
-      };
-      projects.classList.add("is-pinned");
-      measure();
-      const trigger = ScrollTrigger.create({
-        trigger: projects,
-        start: () =>
-          `top ${parseFloat(projects.style.getPropertyValue("--project-offset")) - parseFloat(getComputedStyle(projects).paddingTop)}px`,
-        end: () => "+=" + travel(),
-        invalidateOnRefresh: true,
-        onRefreshInit: measure,
-        onUpdate: (self) =>
-          setProjectIndex(Math.round(self.progress * (projectCount() - 1))),
-      });
-      setProjectIndex(
-        Math.round(trigger.progress * Math.max(0, projectCount() - 1)),
+  // The notebook comes up from below and turns to face the reader while the
+  // page scrolls. Projects change only with the arrows, keys or a swipe.
+  media.add("(prefers-reduced-motion: no-preference)", () => {
+    const laptop = document.querySelector(".project-laptop");
+    const body = laptop?.querySelector(".laptop-body");
+    const lid = laptop?.querySelector(".laptop-lid");
+    if (!body || !lid) return;
+    const timeline = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: laptop,
+        start: "top bottom",
+        end: "center 55%",
+        scrub: 0.6,
+      },
+    });
+    timeline
+      .fromTo(
+        body,
+        {
+          yPercent: 38,
+          scale: 0.68,
+          rotationX: 24,
+          rotationY: -26,
+          rotationZ: 5,
+        },
+        { yPercent: 0, scale: 1, rotationX: 0, rotationY: 0, rotationZ: 0 },
+        0,
+      )
+      .fromTo(lid, { rotationX: 62 }, { rotationX: 0, ease: "power1.out" }, 0)
+      .fromTo(
+        laptop.querySelector(".laptop-shadow"),
+        { opacity: 0, scaleX: 0.5 },
+        { opacity: 1, scaleX: 1 },
+        0,
       );
-      const navigate = (event) => {
-        const bounds = projectPin.getBoundingClientRect();
-        if (bounds.top >= innerHeight || bounds.bottom <= 0 || !travel())
-          return;
-        event.preventDefault();
-        const ratio = event.detail.index / Math.max(1, projectCount() - 1);
-        scrollToPosition(
-          trigger.start + ratio * (trigger.end - trigger.start),
-          event.detail.behavior,
-        );
-        if (event.detail.behavior === "instant") ScrollTrigger.update();
-      };
-      document.addEventListener("portfolio:project-navigate", navigate);
-      document.dispatchEvent(new Event("portfolio:projects-ready"));
-      return () => {
-        document.removeEventListener("portfolio:project-navigate", navigate);
-        projects.classList.remove("is-pinned");
-        for (const property of [
-          "--project-offset",
-          "--project-height",
-          "--project-travel",
-        ])
-          projects.style.removeProperty(property);
-        document.dispatchEvent(new Event("portfolio:projects-ready"));
-      };
-    },
-  );
+  });
 }
 await document.fonts?.ready;
 initializeMotion();

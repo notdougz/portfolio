@@ -4086,10 +4086,21 @@ body {
   width: min(100%, calc((100svh - 300px) * 1.5));
   margin-inline: auto;
   padding-inline: 5%;
-  filter: drop-shadow(0 34px 38px rgb(0 0 0 / 0.45));
+  perspective: 2000px;
+  perspective-origin: 50% 20%;
+}
+.laptop-body {
+  position: relative;
+  transform-style: preserve-3d;
+  margin-bottom: 11%;
+  transform-origin: 50% 85%;
+  will-change: transform;
 }
 .laptop-lid {
   position: relative;
+  z-index: 1;
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
   padding: 3.2% 3% 3.6%;
   border-radius: 18px 18px 8px 8px;
   background: linear-gradient(180deg, #23272f, #111318);
@@ -4160,25 +4171,56 @@ body {
 .has-laptop .laptop-slide:hover img {
   transform: scale(1.03);
 }
-.laptop-base {
-  position: relative;
-  height: clamp(10px, 1.6vw, 18px);
-  margin-inline: -5.5%;
-  border-radius: 2px 2px 40% 40% / 2px 2px 100% 100%;
-  background: linear-gradient(180deg, #4a505c 0, #2a2e36 35%, #15171c 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
-}
-.laptop-base::before {
-  /* Opening notch. */
-  content: "";
+.laptop-deck {
+  /* Keyboard half, hinged under the screen and tilted towards the reader. */
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 15%;
-  height: 45%;
-  border-radius: 0 0 10px 10px;
-  background: #1a1d23;
-  transform: translateX(-50%);
+  top: 100%;
+  left: -5.5%;
+  right: -5.5%;
+  aspect-ratio: 1 / 0.62;
+  padding: 4% 6% 0;
+  border-radius: 6px 6px 18px 18px;
+  background: linear-gradient(180deg, #2e323b, #1a1d23 70%, #121419);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.12),
+    inset 0 -6px 0 #0c0d11;
+  transform-origin: 50% 0;
+  transform: rotateX(81deg);
+  backface-visibility: hidden;
+}
+.laptop-keys {
+  display: block;
+  height: 46%;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 1.2%, #0b0c10 1.2% 1.8%),
+    repeating-linear-gradient(180deg, #24272e 0 14%, #0b0c10 14% 16.6%);
+  box-shadow: 0 0 0 4px #0f1115;
+}
+.laptop-pad {
+  display: block;
+  width: 36%;
+  height: 30%;
+  margin: 5% auto 0;
+  border-radius: 8px;
+  background: #24272e;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.laptop-shadow {
+  /* Soft floor light under the notebook. */
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 100%;
+  height: 42px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+:root[data-theme="light"] .laptop-shadow {
+  background: radial-gradient(closest-side, rgb(16 24 40 / 0.28), transparent);
 }
 .has-laptop .project-grid {
   display: grid;
@@ -4237,9 +4279,9 @@ body {
     width: 4px;
     height: 4px;
   }
-  .laptop-base {
-    height: clamp(8px, 2.4vw, 14px);
-    margin-inline: -4.5%;
+  .laptop-deck {
+    left: -4.5%;
+    right: -4.5%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

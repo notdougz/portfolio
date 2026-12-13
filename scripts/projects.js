@@ -18,7 +18,7 @@ stage.className = "project-stage";
 const laptop = document.createElement("div");
 laptop.className = "project-laptop";
 laptop.innerHTML =
-  '<div class="laptop-lid"><div class="laptop-screen"><div class="laptop-track"></div></div></div><div class="laptop-base" aria-hidden="true"></div>';
+  '<div class="laptop-body"><div class="laptop-lid"><div class="laptop-screen"><div class="laptop-track"></div></div></div><div class="laptop-deck" aria-hidden="true"><span class="laptop-keys"></span><span class="laptop-pad"></span></div></div><span class="laptop-shadow" aria-hidden="true"></span>';
 const screen = laptop.querySelector(".laptop-screen");
 const track = laptop.querySelector(".laptop-track");
 const slides = cards.map((card) => {
@@ -35,10 +35,7 @@ section.classList.add("has-laptop");
 
 let index = 0;
 
-export const projectCount = () => cards.length;
-export const projectIndex = () => index;
-
-export function setProjectIndex(value) {
+function setProjectIndex(value) {
   const target = Math.max(0, Math.min(cards.length - 1, value));
   const changed = target !== index;
   index = target;
@@ -59,19 +56,8 @@ export function setProjectIndex(value) {
   return changed;
 }
 
-function goTo(value, source = "control") {
-  const target = Math.max(0, Math.min(cards.length - 1, value));
-  const behavior =
-    document.documentElement.dataset.motion === "reduced"
-      ? "instant"
-      : "smooth";
-  // While the section is pinned, the page scroll owns the slide: animations.js
-  // cancels this event and scrolls to the slide instead.
-  const event = new CustomEvent("portfolio:project-navigate", {
-    cancelable: true,
-    detail: { index: target, source, behavior },
-  });
-  if (document.dispatchEvent(event)) setProjectIndex(target);
+function goTo(value) {
+  setProjectIndex(value);
 }
 
 previous.addEventListener("click", () => goTo(index - 1), { signal });
@@ -117,7 +103,7 @@ screen.addEventListener(
     const dy = event.clientY - swipe.y;
     swipe = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2)
-      goTo(index + (dx < 0 ? 1 : -1), "swipe");
+      goTo(index + (dx < 0 ? 1 : -1));
   },
   { signal },
 );
@@ -144,7 +130,7 @@ screen.addEventListener("pointerdown", () => delete screen.dataset.swiped, {
   signal,
 });
 
-document.addEventListener("portfolio:layout", () => goTo(0, "layout"), {
+document.addEventListener("portfolio:layout", () => goTo(0), {
   signal,
 });
 setProjectIndex(0);
