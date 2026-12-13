@@ -4,6 +4,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "../styles/petals.css";
+import ornamentArt from "./flor-ornamento.svg?raw";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,9 +30,9 @@ const SHAPES = {
 
 // Vermelho profundo, bordô e vinho.
 const TONES = {
-  rubro: ["#c0283a", "#8e1426", "#4a0812"],
-  bordo: ["#a51d31", "#74101f", "#3c060f"],
-  vinho: ["#8f1f35", "#5e0e22", "#2c040c"],
+  rubro: ["#e02a3c", "#a8101f", "#4e040f"],
+  bordo: ["#c41a2e", "#8a0c1d", "#3e030c"],
+  vinho: ["#a8172c", "#6e0a1a", "#30020a"],
 };
 
 let defsReady = false;
@@ -92,7 +93,7 @@ const vh = (value) => () => (innerHeight * value) / 100;
 const vw = (value) => () => (innerWidth * value) / 100;
 
 // As pétalas que viajam com a leitura. Cada uma só existe no seu trecho do scroll,
-// então nunca há mais de duas ou três na tela ao mesmo tempo.
+// então nunca há mais de três na tela ao mesmo tempo.
 function wanderingPetals(layer, mobile) {
   const scale = mobile ? 0.62 : 1;
   const animations = [];
@@ -359,180 +360,192 @@ function wanderingPetals(layer, mobile) {
     );
   }
 
+  // 6 a 8. Mais algumas pétalas que descem devagar pelas margens, com parallax.
+  const drifters = [
+    {
+      selector: ".ai-section",
+      shape: "open",
+      tone: "rubro",
+      size: 48,
+      left: "94%",
+      from: -10,
+      to: 70,
+      spin: 160,
+    },
+    {
+      selector: ".experience-section",
+      shape: "open",
+      tone: "bordo",
+      size: 38,
+      left: "90%",
+      from: 30,
+      to: 90,
+      spin: -140,
+      desktop: true,
+    },
+    {
+      selector: ".education-section",
+      shape: "cupped",
+      tone: "rubro",
+      size: 42,
+      left: "4%",
+      from: -20,
+      to: 60,
+      spin: 200,
+    },
+  ];
+  drifters.forEach(
+    ({ selector, shape, tone, size, left, from, to, spin, desktop }) => {
+      const section = document.querySelector(selector);
+      if (!section || (desktop && mobile)) return;
+      const petal = createPetal(layer, {
+        shape,
+        tone,
+        size: `${size * scale}px`,
+        left: mobile ? (parseFloat(left) > 50 ? "86%" : "2%") : left,
+        top: "0%",
+      });
+      animations.push(
+        gsap.fromTo(
+          petal,
+          { y: vh(from), x: 0, rotation: 0, rotationY: 0, autoAlpha: 0 },
+          {
+            keyframes: {
+              y: [vh(from), vh((from + to) / 2), vh(to)],
+              x: [0, vw(-1.6), vw(0.8)],
+              rotation: [0, spin * 0.55, spin],
+              rotationY: [0, 55, -20],
+              autoAlpha: [0, 0.8 * peak, 0],
+              easeEach: "sine.inOut",
+            },
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              end: "bottom 20%",
+              scrub,
+              invalidateOnRefresh: true,
+            },
+          },
+        ),
+      );
+    },
+  );
+
   return animations;
 }
 
-// A flor final, vista de lado: pétalas que se juntam no alto de uma haste com
-// espinhos, segurada por uma mão estilizada. Tudo vetorial, na paleta das pétalas.
-// Cada pétala parte da base da flor; x e y estão em frações do tamanho da pétala.
-// prettier-ignore
-const BLOOM = [
-  { shape: "open", tone: "vinho", rotation: -58, sx: 0.8, sy: 0.78, x: -0.04, y: 0.06 },
-  { shape: "open", tone: "vinho", rotation: 60, sx: 0.8, sy: 0.76, x: 0.04, y: 0.06 },
-  { shape: "open", tone: "vinho", rotation: -28, sx: 0.95, sy: 1, x: -0.05, y: -0.02 },
-  { shape: "open", tone: "vinho", rotation: 30, sx: 0.95, sy: 0.98, x: 0.05, y: -0.02 },
-  { shape: "open", tone: "bordo", rotation: 2, sx: 1, sy: 1.08, x: 0, y: -0.06 },
-  { shape: "cupped", tone: "bordo", rotation: -14, sx: 0.78, sy: 0.9, x: -0.03, y: -0.04 },
-  { shape: "cupped", tone: "bordo", rotation: 16, sx: 0.78, sy: 0.88, x: 0.04, y: -0.04 },
-  { shape: "cupped", tone: "rubro", rotation: -4, sx: 0.55, sy: 0.72, x: -0.02, y: -0.24 },
-  { shape: "cupped", tone: "rubro", rotation: 8, sx: 0.45, sy: 0.6, x: 0.04, y: -0.3 },
-  { shape: "open", tone: "bordo", rotation: -24, sx: 0.95, sy: 0.78, x: -0.06, y: 0.08 },
-  { shape: "open", tone: "rubro", rotation: 24, sx: 0.95, sy: 0.76, x: 0.06, y: 0.08 },
-  { shape: "open", tone: "rubro", rotation: -4, sx: 1, sy: 0.7, x: -0.02, y: 0.12 },
-];
-
-// Desenho da haste e da mão, em viewBox 0 0 200 340.
-// A base da flor fica em (70, 92), o mesmo ponto usado no CSS.
-const STEM = "M70 92C76 150 96 240 126 340";
-// prettier-ignore
-const THORNS = [
-  [74, 128, -1], [79, 158, 1], [84, 186, -1], [96, 246, 1], [104, 272, -1], [112, 300, 1],
-];
-// Cada dedo: pontos das juntas, da articulação da mão até a ponta.
-// prettier-ignore
-const FINGERS = [
-  { joints: [[146, 214], [114, 196], [102, 174], [95, 160], [91, 150]], open: 12 },
-  { joints: [[149, 224], [118, 210], [96, 200], [81, 204], [77, 215]], open: 24 },
-  { joints: [[150, 234], [120, 224], [100, 217], [86, 223], [83, 233]], open: 28 },
-  { joints: [[149, 244], [121, 238], [105, 234], [94, 240], [92, 248]], open: 30 },
-];
-// prettier-ignore
-const THUMB = [[154, 252], [132, 257], [114, 254], [102, 248]];
-const WIDTHS = [5.4, 4.8, 4.1, 3.4];
-
-const line = ([x1, y1], [x2, y2], width) =>
-  `<path d="M${x1} ${y1}L${x2} ${y2}" stroke-width="${width}"/>`;
-const bones = (joints) =>
-  joints
-    .slice(1)
-    .map((point, index) => line(joints[index], point, WIDTHS[index] ?? 3.4))
-    .join("");
-const knuckles = (joints, from = 1) =>
-  joints
-    .slice(from, -1)
-    .map(
-      ([x, y], index) =>
-        `<circle cx="${x}" cy="${y}" r="${(WIDTHS[index + from] ?? 3.4) * 0.62}"/>`,
-    )
-    .join("");
-// Osso com contorno: um traço escuro por baixo e o claro por cima.
-const thicker = (inner) =>
-  inner
-    .replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${+w + 2}"`)
-    .replace(/ r="([\d.]+)"/g, (_, r) => ` r="${+r + 1}"`);
-const drawn = (inner) =>
-  `<g class="ornament-outline">${thicker(inner)}</g><g class="ornament-bone">${inner}</g>`;
-
-function ornamentSVG() {
-  const thorns = THORNS.map(
-    ([x, y, side]) =>
-      `<path d="M${x} ${y - 3}L${x + side * 7} ${y - 6}L${x} ${y + 2}Z"/>`,
-  ).join("");
-  const fingers = FINGERS.map(
-    ({ joints }) =>
-      `<g class="ornament-finger">${drawn(bones(joints.slice(1)) + knuckles(joints.slice(1), 0))}</g>`,
-  ).join("");
-  const palm =
-    FINGERS.map(({ joints }) => line(joints[0], joints[1], 5.8)).join("") +
-    bones(THUMB) +
-    knuckles(THUMB) +
-    `<circle cx="156" cy="218" r="5.6"/><circle cx="158" cy="229" r="6"/><circle cx="157" cy="240" r="5.8"/><circle cx="167" cy="224" r="5.4"/><circle cx="168" cy="236" r="6"/><circle cx="164" cy="248" r="6.2"/>` +
-    line([158, 256], [148, 340], 7.4) +
-    line([170, 252], [166, 340], 6.4);
-  return `<svg class="flower-ornament" viewBox="0 0 200 340" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="ornament-bone" gradientUnits="userSpaceOnUse" x1="90" y1="160" x2="170" y2="330">
-        <stop offset="0" stop-color="#f3e2d9"/>
-        <stop offset=".6" stop-color="#d9bcb1"/>
-        <stop offset="1" stop-color="#9c7b74"/>
-      </linearGradient>
-      <linearGradient id="ornament-leaf" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#74101f"/>
-        <stop offset="1" stop-color="#2c040c"/>
-      </linearGradient>
-    </defs>
-    <g class="ornament-palm">${drawn(palm)}</g>
-    <path class="ornament-stem" d="${STEM}" pathLength="1"/>
-    <g class="ornament-thorns">${thorns}</g>
-    <g class="ornament-leaves">
-      <path d="M70 94c-7 1-15 7-19 15 8-1 15-6 19-15Z"/>
-      <path d="M70 94c7 2 13 8 16 16-7-2-13-7-16-16Z"/>
-      <path d="M77 140C62 128 44 128 32 136c12 10 30 13 45 4Z"/>
-      <path d="M77 140C60 136 46 134 33 136" fill="none" stroke="#c0283a" stroke-opacity=".35" stroke-width=".8"/>
-      <path d="M112 292c-14-9-30-9-42-2 12 9 29 10 42 2Z"/>
-      <path d="M112 292c-14-3-28-3-41-2" fill="none" stroke="#c0283a" stroke-opacity=".35" stroke-width=".8"/>
-    </g>
-    ${fingers}
-  </svg>`;
+// As pétalas reagem à velocidade da rolagem: giram e balançam mais quando a
+// página corre rápido e voltam ao normal quando ela para.
+function reactToSpeed(mobile) {
+  const inner = [
+    ...document.querySelectorAll(".petal-layer .petal svg, .flower-loose svg"),
+  ];
+  if (!inner.length) return;
+  const limit = mobile ? 18 : 32;
+  const turn = inner.map((el) =>
+    gsap.quickTo(el, "rotation", { duration: 0.9, ease: "power3.out" }),
+  );
+  const lift = inner.map((el) =>
+    gsap.quickTo(el, "yPercent", { duration: 0.9, ease: "power3.out" }),
+  );
+  const settle = gsap.delayedCall(0.18, () => {
+    turn.forEach((to) => to(0));
+    lift.forEach((to) => to(0));
+  });
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate(self) {
+      const speed = gsap.utils.clamp(-1, 1, self.getVelocity() / 2600);
+      turn.forEach((to, index) => to(speed * limit * (index % 2 ? 1 : -1)));
+      lift.forEach((to) => to(-speed * 40));
+      settle.restart(true);
+    },
+  });
 }
+
+// A flor final: uma ilustração vetorial (scripts/flor-ornamento.svg) com a flor no
+// alto de uma haste com espinhos, segurada por uma mão. As pétalas da flor chegam
+// caindo e se encaixam com o scroll; a mão sobe e os dedos se fecham na haste.
+// Base da flor e articulações dos dedos, no viewBox 0 0 400 680 do desenho.
+const BLOOM_BASE = "168 222";
+const KNUCKLES = ["262 352", "272 384", "280 414", "286 444"];
+// Pétalas soltas que caem da flor enquanto a página chega ao fim.
+const LOOSE = [
+  {
+    shape: "open",
+    tone: "rubro",
+    left: "34%",
+    top: "30%",
+    size: 0.2,
+    drift: [-60, 210],
+    spin: 220,
+  },
+  {
+    shape: "cupped",
+    tone: "bordo",
+    left: "52%",
+    top: "26%",
+    size: 0.16,
+    drift: [-18, 300],
+    spin: -260,
+  },
+  {
+    shape: "open",
+    tone: "vinho",
+    left: "24%",
+    top: "36%",
+    size: 0.14,
+    drift: [-90, 380],
+    spin: 300,
+  },
+];
 
 function buildFlower(contact, mobile) {
   const flower = document.createElement("div");
   flower.className = "petal-flower";
   flower.setAttribute("aria-hidden", "true");
-  flower.innerHTML = ornamentSVG();
-  const bloom = document.createElement("div");
-  bloom.className = "flower-bloom";
-  flower.append(bloom);
-  const petals = BLOOM.map((spec) =>
-    createPetal(bloom, {
+  flower.innerHTML = ornamentArt;
+  const ornament = flower.querySelector("svg");
+  ornament.classList.add("flower-ornament");
+  const loose = LOOSE.map((spec) =>
+    createPetal(flower, {
       shape: spec.shape,
       tone: spec.tone,
-      size: "var(--flower-petal)",
-      className: "flower-petal",
+      size: `calc(var(--flower-size) * ${spec.size})`,
+      left: spec.left,
+      top: spec.top,
+      className: "flower-loose",
     }),
   );
   contact.classList.add("has-petal-flower");
   contact.append(flower);
-  // Posição final de cada pétala, em pixels a partir do tamanho atual.
-  const placed = () => {
-    const size = petals[0].offsetWidth;
-    return BLOOM.map((spec) => ({
-      x: spec.x * size,
-      y: spec.y * size,
-      rotation: spec.rotation,
-      scaleX: spec.sx,
-      scaleY: spec.sy,
-    }));
-  };
-  const ornament = flower.querySelector(".flower-ornament");
   return {
     flower,
-    petals,
-    placed,
     mobile,
-    stem: ornament.querySelector(".ornament-stem"),
+    loose,
+    petals: [...ornament.querySelectorAll(".bloom-petal")],
+    stem: ornament.querySelectorAll(".ornament-stem"),
     hand: ornament.querySelectorAll(".ornament-palm, .ornament-finger"),
-    fingers: ornament.querySelectorAll(".ornament-finger"),
-    details: ornament.querySelectorAll(".ornament-thorns, .ornament-leaves"),
+    fingers: [...ornament.querySelectorAll(".ornament-finger")],
+    details: ornament.querySelectorAll(
+      ".ornament-thorns, .ornament-leaves, .ornament-sepals, .bloom-shade",
+    ),
   };
 }
 
 function animateFlower({
   flower,
   petals,
-  placed,
   mobile,
   stem,
   hand,
   fingers,
   details,
+  loose,
 }) {
-  const spread = mobile ? 0.55 : 1;
-  const target = placed();
-  const scattered = (index) => {
-    // Pontos de partida fixos (sem aleatoriedade): as pétalas chegam de cima,
-    // como se caíssem das seções anteriores.
-    const side = index % 2 ? 1 : -1;
-    return {
-      x: side * (60 + ((index * 37) % 140)) * spread,
-      y: (-220 - ((index * 53) % 180)) * spread,
-      rotation: target[index].rotation + side * (120 + ((index * 29) % 90)),
-      scaleX: target[index].scaleX * 0.8,
-      scaleY: target[index].scaleY * 0.8,
-      autoAlpha: 0,
-    };
-  };
+  const spread = mobile ? 0.6 : 1;
   const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: flower.parentElement,
@@ -541,64 +554,102 @@ function animateFlower({
       scrub: mobile ? 0.6 : 1.2,
     },
   });
-  // Primeiro a mão sobe e a haste se desenha; depois as pétalas formam a flor.
+  // Primeiro a mão sobe e a haste se desenha.
   timeline.fromTo(
     hand,
-    { y: 26, autoAlpha: 0 },
+    { y: 40, autoAlpha: 0 },
     { y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.35 },
     0,
   );
   timeline.fromTo(
     stem,
-    { strokeDashoffset: 1 },
+    { strokeDasharray: 1, strokeDashoffset: -1 },
     { strokeDashoffset: 0, ease: "sine.inOut", duration: 0.45 },
     0.05,
   );
   timeline.fromTo(
     details,
     { autoAlpha: 0 },
-    { autoAlpha: 1, ease: "sine.out", duration: 0.2, stagger: 0.08 },
+    { autoAlpha: 1, ease: "sine.out", duration: 0.2, stagger: 0.06 },
     0.3,
+  );
+  // Giros a partir da base da flor e das articulações dos dedos.
+  gsap.set(petals, { svgOrigin: BLOOM_BASE });
+  fingers.forEach((finger, index) =>
+    gsap.set(finger, { svgOrigin: KNUCKLES[index] }),
   );
   // Os dedos se fecham em volta da haste.
   fingers.forEach((finger, index) => {
-    const [x, y] = FINGERS[index].joints[1];
     timeline.fromTo(
       finger,
-      { rotation: FINGERS[index].open, svgOrigin: `${x} ${y}` },
+      { rotation: 18 + index * 5 },
       {
         rotation: 0,
-        svgOrigin: `${x} ${y}`,
         ease: "power2.out",
         duration: 0.35,
       },
       0.25 + index * 0.04,
     );
   });
+  // As pétalas chegam de cima, de pontos fixos, e se encaixam na flor.
   petals.forEach((petal, index) => {
+    const side = index % 2 ? 1 : -1;
     timeline.fromTo(
       petal,
-      scattered(index),
-      { ...target[index], autoAlpha: 1, ease: "power2.out", duration: 0.5 },
-      0.35 + index * 0.045,
+      {
+        x: side * (90 + ((index * 37) % 160)) * spread,
+        y: (-260 - ((index * 53) % 200)) * spread,
+        rotation: side * (90 + ((index * 29) % 120)),
+        scale: 0.7,
+        autoAlpha: 0,
+      },
+      {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1,
+        autoAlpha: 1,
+        ease: "power2.out",
+        duration: 0.5,
+      },
+      0.35 + index * 0.04,
+    );
+  });
+  // Já formada, a flor solta algumas pétalas que descem girando.
+  const done = timeline.duration();
+  loose.forEach((petal, index) => {
+    const { drift, spin } = LOOSE[index];
+    timeline.fromTo(
+      petal,
+      { x: 0, y: 0, rotation: 0, rotationX: 0, autoAlpha: 0 },
+      {
+        keyframes: {
+          x: [0, drift[0] * 0.4 * spread, drift[0] * spread],
+          y: [0, drift[1] * 0.45 * spread, drift[1] * spread],
+          rotation: [0, spin * 0.5, spin],
+          rotationX: [0, 50, 10],
+          autoAlpha: [0, 0.95, 0],
+          easeEach: "sine.inOut",
+        },
+        ease: "none",
+        duration: 0.6,
+      },
+      done - 0.45 + index * 0.12,
     );
   });
   // A composição inteira se endireita um pouco: um último respiro.
   timeline.fromTo(
     flower,
-    { rotation: -5 },
+    { rotation: -4 },
     { rotation: 0, ease: "sine.out", duration: timeline.duration() },
     0,
   );
   return timeline;
 }
 
-function showFlowerStill({ petals, placed, stem, hand, details }) {
+function showFlowerStill({ petals, stem, hand, details }) {
   // Movimento reduzido: só a flor pronta, sem trajetórias.
-  const target = placed();
-  petals.forEach((petal, index) =>
-    gsap.set(petal, { ...target[index], autoAlpha: 1 }),
-  );
+  gsap.set(petals, { autoAlpha: 1 });
   gsap.set(stem, { strokeDashoffset: 0 });
   gsap.set([...hand, ...details], { autoAlpha: 1 });
 }
@@ -631,6 +682,7 @@ function init() {
         created.push(layer);
         wanderingPetals(layer, mobile);
         if (flowerParts) animateFlower(flowerParts);
+        reactToSpeed(mobile);
       } else if (flowerParts) {
         showFlowerStill(flowerParts);
       }

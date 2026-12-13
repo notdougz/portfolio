@@ -47,16 +47,16 @@
 }
 
 .petal-flower {
-  /* Proporção do desenho da haste: viewBox 0 0 200 340. */
-  --flower-size: clamp(130px, 11.5vw, 175px);
-  --flower-petal: calc(var(--flower-size) * 0.32);
+  /* Proporção da ilustração: viewBox 0 0 400 680 (scripts/flor-ornamento.svg). */
+  --flower-size: clamp(160px, 14.5vw, 212px);
   position: absolute;
-  top: clamp(36px, 4.6vw, 70px);
-  right: calc(var(--gutter) * 0.9);
+  top: clamp(10px, 1.8vw, 26px);
+  right: calc(var(--gutter) * 0.75);
   width: var(--flower-size);
-  aspect-ratio: 200 / 340;
+  aspect-ratio: 400 / 680;
   pointer-events: none;
   transform-origin: 70% 90%;
+  perspective: 600px;
 }
 
 .flower-ornament {
@@ -65,67 +65,35 @@
   height: 100%;
   overflow: visible;
   /* O braço some no fundo, sem corte seco. */
-  mask-image: linear-gradient(to bottom, #000 78%, transparent 99%);
-  filter: drop-shadow(0 8px 14px rgba(20, 0, 4, 0.4));
-}
-
-.flower-ornament .ornament-outline {
-  fill: #3c1418;
-  stroke: #3c1418;
-  stroke-linecap: round;
-}
-
-.flower-ornament .ornament-bone {
-  fill: url(#ornament-bone);
-  stroke: url(#ornament-bone);
-  stroke-linecap: round;
+  mask-image: linear-gradient(to bottom, #000 74%, transparent 98%);
+  filter: drop-shadow(0 12px 22px rgba(20, 0, 4, 0.45));
 }
 
 .ornament-stem {
-  fill: none;
-  stroke: #4a0812;
-  stroke-width: 2.6;
-  stroke-linecap: round;
   stroke-dasharray: 1;
-}
-
-.ornament-thorns {
-  fill: #5e0e22;
-}
-
-.ornament-leaves {
-  fill: url(#ornament-leaf);
+  stroke-dashoffset: 1;
 }
 
 .ornament-palm,
 .ornament-finger,
 .ornament-thorns,
-.ornament-leaves {
+.ornament-leaves,
+.ornament-sepals,
+.bloom-shade,
+.bloom-petal {
   visibility: hidden;
   opacity: 0;
 }
 
-/* A base da flor fica no ponto (70, 92) do desenho. */
-.flower-bloom {
-  position: absolute;
-  left: 35%;
-  top: 27%;
-  filter: drop-shadow(0 10px 18px rgba(20, 0, 4, 0.35));
-}
-
-.petal-flower .flower-petal {
-  left: calc(var(--flower-petal) / -2);
-  top: calc(var(--flower-petal) * -1.18);
-  transform-origin: 50% 98%;
-  filter: none;
-  will-change: auto;
+.petal-flower .flower-loose {
+  z-index: 1;
 }
 
 @media (max-width: 759px) {
   .petal-flower {
-    --flower-size: 80px;
-    top: 26px;
-    right: 14px;
+    --flower-size: 92px;
+    top: 16px;
+    right: 12px;
   }
 }
 
