@@ -852,7 +852,7 @@ h2 {
   box-shadow: 0 2px 14px #0003;
 }
 .image-action::after {
-  content: "↗";
+  content: "↗︎";
   font-size: 23px;
 }
 .project-detail {
@@ -4327,4 +4327,40 @@ body {
 }
 .has-3d .laptop-body {
   margin-bottom: 15%;
+}
+
+/* Phones: the résumé button keeps only its icon so the logo has room. */
+@media (max-width: 560px) {
+  .site-header .resume-link {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+  .site-header .resume-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .site-header .resume-link svg {
+    display: block;
+  }
+  .site-header .menu-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+}
+
+/* Arrows stay as text, never as colored emoji (iOS). */
+body {
+  font-variant-emoji: text;
+}
+
+/* The project stage handles horizontal swipes itself; vertical scroll stays. */
+.has-laptop .project-stage,
+.has-laptop .laptop-canvas {
+  touch-action: pan-y;
 }

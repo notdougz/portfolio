@@ -6,7 +6,7 @@ const messages = {
   "Imagem anterior": "Previous image",
   "Próxima imagem": "Next image",
   "Não foi possível carregar a imagem.": "The image could not be loaded.",
-  "Ver código no GitHub ↗": "View source on GitHub ↗",
+  "Ver código no GitHub ↗︎": "View source on GitHub ↗︎",
   "Abrir menu": "Open menu",
   "Fechar menu": "Close menu",
   "Ativar tema claro": "Switch to light theme",

@@ -87,50 +87,65 @@ viewport.addEventListener(
   { signal },
 );
 
-// A horizontal swipe on the screen changes the slide on touch screens.
+// A horizontal swipe anywhere on the notebook or the details changes the slide on
+// touch screens. The stage only lets the browser pan vertically (touch-action),
+// so the gesture is not taken over by the page scroll.
 let swipe = null;
-screen.addEventListener(
+const endSwipe = (x, y) => {
+  if (!swipe) return;
+  const dx = x - swipe.x;
+  const dy = y - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    stage.dataset.swiped = "true";
+    goTo(index + (dx < 0 ? 1 : -1));
+  }
+};
+stage.addEventListener(
   "pointerdown",
   (event) => {
+    delete stage.dataset.swiped;
     if (event.pointerType === "mouse") return;
-    swipe = { x: event.clientX, y: event.clientY };
+    swipe = {
+      x: event.clientX,
+      y: event.clientY,
+      lastX: event.clientX,
+      lastY: event.clientY,
+    };
   },
   { signal },
 );
-screen.addEventListener(
-  "pointerup",
+stage.addEventListener(
+  "pointermove",
   (event) => {
     if (!swipe) return;
-    const dx = event.clientX - swipe.x;
-    const dy = event.clientY - swipe.y;
-    swipe = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2)
-      goTo(index + (dx < 0 ? 1 : -1));
+    swipe.lastX = event.clientX;
+    swipe.lastY = event.clientY;
   },
   { signal },
 );
-screen.addEventListener("pointercancel", () => (swipe = null), { signal });
-// A swipe that started on a link must not also open it.
-screen.addEventListener(
+stage.addEventListener(
+  "pointerup",
+  (event) => endSwipe(event.clientX, event.clientY),
+  { signal },
+);
+// If the browser still cancels the pointer, judge the gesture by its last position.
+stage.addEventListener(
+  "pointercancel",
+  () => swipe && endSwipe(swipe.lastX, swipe.lastY),
+  { signal },
+);
+// A swipe must not also open the project or follow a link.
+stage.addEventListener(
   "click",
   (event) => {
-    if (event.detail === 0 || !screen.dataset.swiped) return;
+    if (!stage.dataset.swiped) return;
+    delete stage.dataset.swiped;
     event.preventDefault();
     event.stopPropagation();
   },
   { capture: true, signal },
 );
-screen.addEventListener(
-  "pointermove",
-  (event) => {
-    if (swipe && Math.abs(event.clientX - swipe.x) > 12)
-      screen.dataset.swiped = "true";
-  },
-  { signal },
-);
-screen.addEventListener("pointerdown", () => delete screen.dataset.swiped, {
-  signal,
-});
 
 document.addEventListener("portfolio:layout", () => goTo(0), {
   signal,

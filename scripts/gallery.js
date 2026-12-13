@@ -66,7 +66,7 @@ export function openGallery(gallery, opener) {
         code.href = gallery.code;
         code.target = "_blank";
         code.rel = "noopener noreferrer";
-        code.textContent = t("Ver código no GitHub ↗");
+        code.textContent = t("Ver código no GitHub ↗︎");
         element.append(title, caption, code);
         viewer.on("change", () => {
           caption.textContent = `${viewer.currIndex + 1} / ${dataSource.length} — ${viewer.currSlide.data.alt}`;

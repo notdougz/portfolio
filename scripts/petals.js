@@ -38,11 +38,11 @@ const vw = (value) => () => (innerWidth * value) / 100;
 // As pétalas que viajam com a leitura. Cada uma só existe no seu trecho do scroll,
 // então nunca há mais de três na tela ao mesmo tempo.
 function wanderingPetals(layer, mobile) {
-  const scale = mobile ? 0.62 : 1;
+  const scale = mobile ? 0.5 : 1;
   const animations = [];
   const scrub = mobile ? 0.6 : 1.4;
   // No celular não há margem livre: as pétalas ficam mais translúcidas.
-  const peak = mobile ? 0.6 : 1;
+  const peak = mobile ? 0.5 : 1;
 
   // 1. Sobre: entra pela margem direita e sobe mais devagar que o texto (parallax).
   const about = document.querySelector(".about-section");
@@ -51,7 +51,7 @@ function wanderingPetals(layer, mobile) {
       shape: "open",
       tone: "bordo",
       size: `${64 * scale}px`,
-      left: mobile ? "88%" : "92.5%",
+      left: mobile ? "94%" : "92.5%",
       top: "62%",
     });
     animations.push(
@@ -97,7 +97,8 @@ function wanderingPetals(layer, mobile) {
       shape: "cupped",
       tone: "vinho",
       size: `${46 * scale}px`,
-      left: mobile ? "3%" : "3.2%",
+      // No celular a trilha da experiência ocupa a margem esquerda.
+      left: mobile ? "93%" : "3.2%",
       top: "16%",
     });
     animations.push(
@@ -242,7 +243,7 @@ function wanderingPetals(layer, mobile) {
       shape: "open",
       tone: "vinho",
       size: `${50 * scale}px`,
-      left: mobile ? "78%" : "86%",
+      left: mobile ? "90%" : "86%",
       top: "48%",
       className: "petal-approach",
     });
@@ -323,7 +324,8 @@ function wanderingPetals(layer, mobile) {
         shape,
         tone,
         size: `${size * scale}px`,
-        left: mobile ? (parseFloat(left) > 50 ? "86%" : "2%") : left,
+        // No celular as pétalas ficam rentes à borda, quase fora da tela, sem cobrir o texto.
+        left: mobile ? (parseFloat(left) > 50 ? "95%" : "-3%") : left,
         top: "0%",
       });
       animations.push(
@@ -769,11 +771,9 @@ function animateFlower(parts) {
     trigger: flower.parentElement,
     start: "top 72%",
     end: "bottom top",
+    // Monta uma vez só: subir um pouco a página não desmonta a flor.
+    once: true,
     onEnter: () => intro.play(),
-    onLeaveBack: () => {
-      life.pause();
-      intro.reverse();
-    },
   });
   ScrollTrigger.create({
     trigger: flower.parentElement,
@@ -784,7 +784,9 @@ function animateFlower(parts) {
       else if (intro.progress() === 1) life.play();
     },
   });
-  // A flor inteira se inclina um pouco com a velocidade da rolagem.
+  // A flor inteira se inclina um pouco com a velocidade da rolagem. No celular,
+  // a rolagem por inércia dá picos de velocidade e a flor tombava de uma vez.
+  if (mobile) return;
   const lean = gsap.quickTo(flower, "rotation", {
     duration: 0.8,
     ease: "power3.out",
