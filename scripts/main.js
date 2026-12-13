@@ -29,10 +29,10 @@ function setTheme(theme) {
 }
 try {
   setTheme(
-    localStorage.getItem("douglas-theme") === "light" ? "light" : "dark",
+    localStorage.getItem("douglas-theme") === "dark" ? "dark" : "light",
   );
 } catch {
-  setTheme("dark");
+  setTheme("light");
 }
 for (const button of themeButtons)
   button.addEventListener("click", () => {

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080b10" />
+    <meta name="theme-color" content="#f4f6fa" />
     <style>
       @view-transition {
         navigation: auto;
@@ -13,11 +13,12 @@
       try {
         var root = document.documentElement;
         // Apply the saved theme before the first paint (no dark flash on PT/EN switch).
-        if (localStorage.getItem("douglas-theme") === "light") {
-          root.dataset.theme = "light";
+        // Light is the default; dark only when the visitor chose it.
+        if (localStorage.getItem("douglas-theme") === "dark") {
+          root.dataset.theme = "dark";
           document
             .querySelector('meta[name="theme-color"]')
-            .setAttribute("content", "#f4f6fa");
+            .setAttribute("content", "#080b10");
         }
         if (sessionStorage.getItem("lang-curtain"))
           root.classList.add("curtain-in", "curtain-lang");
