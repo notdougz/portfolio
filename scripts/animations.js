@@ -4,6 +4,7 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { anchorTop, scrollToPosition, setSmoothScroll } from "./scroll.js";
+import { projectCount, setProjectIndex } from "./projects.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -14,8 +15,6 @@ const projects = document.querySelector(".projects-section");
 const projectPin = document.querySelector(".project-pin");
 let disposed = false;
 
-const maxProjectScroll = () =>
-  viewport ? Math.max(0, viewport.scrollWidth - viewport.clientWidth) : 0;
 const refresh = () => {
   if (!disposed) ScrollTrigger.refresh();
 };
@@ -654,6 +653,10 @@ function initializeMotion() {
     () => {
       if (!viewport || !projects || !projectPin) return;
       // CSS sticky owns the pin. No spacer insertion or scroll-position correction.
+      // Each project gets a stretch of page scroll; crossing it slides the next
+      // project into the notebook screen.
+      const travel = () =>
+        Math.max(0, projectCount() - 1) * Math.round(innerHeight * 0.65);
       const measure = () => {
         // Centred in the space under the header when there is room to spare.
         const headerSpace =
@@ -670,54 +673,34 @@ function initializeMotion() {
           "--project-height",
           `${projectPin.offsetHeight}px`,
         );
-        projects.style.setProperty(
-          "--project-travel",
-          `${maxProjectScroll()}px`,
-        );
+        projects.style.setProperty("--project-travel", `${travel()}px`);
       };
       projects.classList.add("is-pinned");
       measure();
-      const tween = gsap.fromTo(
-        viewport,
-        { scrollLeft: 0 },
-        {
-          scrollLeft: maxProjectScroll,
-          ease: "none",
-          scrollTrigger: {
-            trigger: projects,
-            start: () =>
-              `top ${parseFloat(projects.style.getPropertyValue("--project-offset")) - parseFloat(getComputedStyle(projects).paddingTop)}px`,
-            end: () => "+=" + maxProjectScroll(),
-            scrub: 0.18,
-            invalidateOnRefresh: true,
-            onRefreshInit: measure,
-          },
-        },
+      const trigger = ScrollTrigger.create({
+        trigger: projects,
+        start: () =>
+          `top ${parseFloat(projects.style.getPropertyValue("--project-offset")) - parseFloat(getComputedStyle(projects).paddingTop)}px`,
+        end: () => "+=" + travel(),
+        invalidateOnRefresh: true,
+        onRefreshInit: measure,
+        onUpdate: (self) =>
+          setProjectIndex(Math.round(self.progress * (projectCount() - 1))),
+      });
+      setProjectIndex(
+        Math.round(trigger.progress * Math.max(0, projectCount() - 1)),
       );
       const navigate = (event) => {
-        const trigger = tween.scrollTrigger;
         const bounds = projectPin.getBoundingClientRect();
-        if (
-          bounds.top >= innerHeight ||
-          bounds.bottom <= 0 ||
-          !maxProjectScroll()
-        )
+        if (bounds.top >= innerHeight || bounds.bottom <= 0 || !travel())
           return;
-        if (event.detail.source === "focus" && !trigger.isActive) return;
         event.preventDefault();
-        const ratio = gsap.utils.clamp(
-          0,
-          1,
-          event.detail.left / maxProjectScroll(),
-        );
+        const ratio = event.detail.index / Math.max(1, projectCount() - 1);
         scrollToPosition(
           trigger.start + ratio * (trigger.end - trigger.start),
           event.detail.behavior,
         );
-        if (event.detail.behavior === "instant") {
-          ScrollTrigger.update();
-          trigger.getTween()?.progress(1);
-        }
+        if (event.detail.behavior === "instant") ScrollTrigger.update();
       };
       document.addEventListener("portfolio:project-navigate", navigate);
       document.dispatchEvent(new Event("portfolio:projects-ready"));
