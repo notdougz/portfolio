@@ -387,24 +387,24 @@ function reactToSpeed(mobile) {
 }
 
 // A flor final: uma ilustração em camadas (assets/flor) com a flor no alto de uma
-// haste com espinhos, segurada por uma mão. Quando o contato entra na tela, a mão
-// sobe, a haste cresce, as folhas se abrem, pétalas caem até o alto da haste e a
-// flor se abre ali. Depois tudo continua vivo: a flor balança, as folhas tremem e
-// pétalas caem devagar sobre ela.
+// haste com espinhos. Quando o contato entra na tela, a haste cresce, as folhas se
+// abrem, pétalas caem até o alto da haste e a flor se abre ali; então uma mão chega
+// aberta e fecha os dedos na haste. Depois tudo continua vivo: a flor balança, as
+// folhas tremem e pétalas caem devagar sobre ela.
 // Posição de cada camada em % do quadro (proporção 1342 x 2150).
 // prettier-ignore
 const ART = {
-  haste: { left: 35.99, top: 34.23, width: 12.15, height: 63.86 },
-  "folha-1": { left: 44.86, top: 30.33, width: 31.3, height: 22.7 },
-  "folha-2": { left: 10.51, top: 30.79, width: 26.53, height: 21.3 },
+  haste: { left: 32.24, top: 34.23, width: 19.12, height: 63.86 },
+  "folha-1": { left: 40.39, top: 30.33, width: 38.99, height: 22.7 },
+  "folha-2": { left: 6.06, top: 30.79, width: 34.19, height: 21.3 },
   mao: { left: 30.55, top: 52.6, width: 69.0, height: 47.16 },
-  flor: { left: 9.84, top: 0.28, width: 68.85, height: 36.23 },
-  "petala-1": { left: 75.71, top: 22.19, width: 12.74, height: 8.6 },
-  "petala-2": { left: 1.19, top: 25.3, width: 12.82, height: 6.84 },
-  "petala-3": { left: 0.37, top: 11.26, width: 9.61, height: 8.84 },
+  flor: { left: 6.44, top: 0.28, width: 68.85, height: 36.23 },
+  "petala-1": { left: 72.31, top: 22.19, width: 12.74, height: 8.6 },
+  "petala-2": { left: -2.21, top: 25.3, width: 12.82, height: 6.84 },
+  "petala-3": { left: -3.03, top: 11.26, width: 9.61, height: 8.84 },
 };
 // Centro da flor, em % do quadro.
-const BLOOM_CENTER = { x: 44.3, y: 18.4 };
+const BLOOM_CENTER = { x: 40.9, y: 18.4 };
 // Pétalas que caem e se juntam onde a flor vai abrir.
 // prettier-ignore
 const GATHER = [
@@ -426,18 +426,22 @@ const RAIN = [
   { shape: "open", tone: "bordo", x: 96, drift: -24, size: 0.12, time: 6.8, front: true },
 ];
 
+function artImage(file) {
+  const image = new Image();
+  image.src = `assets/flor/${file}.webp`;
+  image.alt = "";
+  image.decoding = "async";
+  image.draggable = false;
+  return image;
+}
+
 function artLayer(parent, name) {
   const box = ART[name];
   const layer = document.createElement("div");
   layer.className = `flower-art flower-art-${name.replace(/-\d$/, "")}`;
   for (const side of ["left", "top", "width", "height"])
     layer.style[side] = `${box[side]}%`;
-  const image = new Image();
-  image.src = `assets/flor/${name}.webp`;
-  image.alt = "";
-  image.decoding = "async";
-  image.draggable = false;
-  layer.append(image);
+  if (name !== "mao") layer.append(artImage(name));
   parent.append(layer);
   return layer;
 }
@@ -480,7 +484,13 @@ function buildFlower(contact, mobile) {
   const loose = ["petala-1", "petala-2", "petala-3"].map((name) =>
     artLayer(top, name),
   );
+  // A mão: palma e dedos em camadas, para os dedos abrirem e fecharem na haste.
   const hand = artLayer(flower, "mao");
+  hand.append(artImage("mao-palma"));
+  const fingers = document.createElement("div");
+  fingers.className = "flower-fingers";
+  fingers.append(artImage("mao-dedos"));
+  hand.append(fingers);
   rainSpecs.forEach((spec) => spec.front && rain.push([rainPetal(spec), spec]));
   contact.classList.add("has-petal-flower");
   contact.append(flower);
@@ -491,6 +501,7 @@ function buildFlower(contact, mobile) {
     stem,
     leaves,
     hand,
+    fingers,
     gather,
     bloom,
     loose,
@@ -582,8 +593,19 @@ function keepAlive({ flower, top, leaves, hand, bloom, loose, rain }) {
 }
 
 function animateFlower(parts) {
-  const { flower, mobile, stem, leaves, hand, gather, bloom, loose, rain } =
-    parts;
+  const {
+    flower,
+    mobile,
+    top,
+    stem,
+    leaves,
+    hand,
+    fingers,
+    gather,
+    bloom,
+    loose,
+    rain,
+  } = parts;
   const spread = mobile ? 0.5 : 1;
   gsap.set(
     rain.map(([petal]) => petal),
@@ -594,25 +616,18 @@ function animateFlower(parts) {
     paused: true,
     onComplete: () => life.play(),
   });
-  // Primeiro a mão sobe e se firma; a haste cresce de baixo para cima.
-  intro.fromTo(
-    hand,
-    { yPercent: 38, xPercent: 10, rotation: 12, autoAlpha: 0 },
-    {
-      yPercent: 0,
-      xPercent: 0,
-      rotation: 0,
-      autoAlpha: 1,
-      ease: "power3.out",
-      duration: 1,
-    },
-    0,
-  );
+  // A haste cresce de baixo para cima, balançando um pouco enquanto sobe.
   intro.fromTo(
     stem,
     { clipPath: "inset(100% 0% 0% 0%)" },
     { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 0.9 },
-    0.45,
+    0,
+  );
+  intro.fromTo(
+    top,
+    { rotation: -6 },
+    { rotation: 2.5, ease: "sine.inOut", duration: 1.6 },
+    0,
   );
   // As folhas se abrem a partir da haste.
   leaves.forEach((leaf, index) =>
@@ -626,7 +641,7 @@ function animateFlower(parts) {
         ease: "back.out(1.8)",
         duration: 0.7,
       },
-      1.05 + index * 0.14,
+      0.55 + index * 0.14,
     ),
   );
   // As pétalas chegam de cima, de pontos fixos, e se juntam no alto da haste.
@@ -658,10 +673,10 @@ function animateFlower(parts) {
         ease: "none",
         duration: 1.1,
       },
-      1.1 + index * 0.07,
+      0.6 + index * 0.07,
     );
   });
-  // A flor se abre do miolo para fora, girando até o lugar; a mão sente o peso.
+  // A flor se abre do miolo para fora, girando até o lugar.
   intro.fromTo(
     bloom,
     {
@@ -678,17 +693,7 @@ function animateFlower(parts) {
       ease: "back.out(1.5)",
       duration: 1,
     },
-    1.95,
-  );
-  intro.to(
-    hand,
-    { y: 5, rotation: 1.6, duration: 0.22, ease: "sine.out" },
-    2.5,
-  );
-  intro.to(
-    hand,
-    { y: 0, rotation: 0.9, duration: 0.6, ease: "elastic.out(1, 0.5)" },
-    2.72,
+    1.45,
   );
   // Já aberta, a flor solta três pétalas, que param ao lado dela.
   loose.forEach((petal, index) => {
@@ -714,9 +719,60 @@ function animateFlower(parts) {
         ease: "power2.out",
         duration: 0.7,
       },
-      2.6 + index * 0.12,
+      2.0 + index * 0.12,
     );
   });
+  // Então a mão vem de baixo, pela direita, aberta, numa curva até a haste...
+  const reach = 2.25;
+  intro.fromTo(
+    hand,
+    { xPercent: 48, yPercent: 62, rotation: 34, autoAlpha: 0 },
+    {
+      keyframes: {
+        xPercent: [48, 30, 10, 0],
+        yPercent: [62, 30, 6, 0],
+        rotation: [34, 22, 6, 0],
+        autoAlpha: [0, 1, 1, 1],
+        easeEach: "sine.out",
+      },
+      ease: "none",
+      duration: 1.15,
+    },
+    reach,
+  );
+  intro.fromTo(
+    fingers,
+    { rotation: 26 },
+    { rotation: 30, ease: "sine.inOut", duration: 0.9 },
+    reach,
+  );
+  // ...fecha os dedos em volta dela...
+  intro.to(
+    fingers,
+    { rotation: 0, ease: "back.out(2.2)", duration: 0.42 },
+    reach + 1.0,
+  );
+  // ...e a flor sente o puxão do aperto.
+  intro.to(
+    top,
+    { rotation: -3.5, x: 3, duration: 0.16, ease: "power2.out" },
+    reach + 1.12,
+  );
+  intro.to(
+    top,
+    { rotation: -1.6, x: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" },
+    reach + 1.28,
+  );
+  intro.to(
+    hand,
+    { y: 4, rotation: 1.4, duration: 0.18, ease: "sine.out" },
+    reach + 1.12,
+  );
+  intro.to(
+    hand,
+    { y: 0, rotation: 0.9, duration: 0.7, ease: "elastic.out(1, 0.5)" },
+    reach + 1.3,
+  );
   intro.progress(0);
   // Entra quando o contato aparece, volta se a página sobe, e só se mexe à vista.
   ScrollTrigger.create({
