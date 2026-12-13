@@ -11,35 +11,39 @@ const updateMotionPreference = () => {
 };
 updateMotionPreference();
 motionPreference.addEventListener("change", updateMotionPreference);
-const themeButton = document.querySelector(".theme-toggle");
+// One theme button sits in the header, another inside the phone menu.
+const themeButtons = document.querySelectorAll(".theme-toggle");
 function setTheme(theme) {
   root.dataset.theme = theme;
   const light = theme === "light";
-  themeButton.setAttribute(
-    "aria-label",
-    t(`Ativar tema ${light ? "escuro" : "claro"}`),
-  );
-  themeButton.setAttribute("aria-pressed", String(light));
+  for (const button of themeButtons) {
+    button.setAttribute(
+      "aria-label",
+      t(`Ativar tema ${light ? "escuro" : "claro"}`),
+    );
+    button.setAttribute("aria-pressed", String(light));
+  }
   document.querySelector('meta[name="theme-color"]').content = light
     ? "#f4f6fa"
     : "#080b10";
 }
 try {
   setTheme(
-    localStorage.getItem("douglas-theme") === "light" ? "light" : "dark",
+    localStorage.getItem("douglas-theme") === "dark" ? "dark" : "light",
   );
 } catch {
-  setTheme("dark");
+  setTheme("light");
 }
-themeButton.addEventListener("click", () => {
-  const theme = root.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(theme);
-  try {
-    localStorage.setItem("douglas-theme", theme);
-  } catch {
-    /* Storage may be disabled. */
-  }
-});
+for (const button of themeButtons)
+  button.addEventListener("click", () => {
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(theme);
+    try {
+      localStorage.setItem("douglas-theme", theme);
+    } catch {
+      /* Storage may be disabled. */
+    }
+  });
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navigation");
 function closeMenu() {
@@ -69,7 +73,7 @@ matchMedia("(min-width: 1000px)").addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
 const header = document.querySelector(".site-header");
-const navLinks = [...navigation.querySelectorAll("a")];
+const navLinks = [...navigation.querySelectorAll(":scope > a")];
 const sections = [...document.querySelectorAll("main section[id]")];
 let scrollQueued = false;
 function updateScroll() {

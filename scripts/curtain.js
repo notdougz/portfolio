@@ -58,37 +58,40 @@ function currentSection() {
   return current;
 }
 
-const languageLink = document.querySelector(".language-switch");
-languageLink?.addEventListener("click", (event) => {
-  if (
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey
-  )
-    return;
-  // Land on the same section in the other language.
-  const section = currentSection();
-  languageLink.hash = section ? `#${section}` : "";
-  if (reduced.matches) return;
-  event.preventDefault();
-  const target = languageLink.hreflang.startsWith("en") ? "en" : "pt";
-  const { code, note } = LABELS[target];
-  const panel = document.querySelector(".curtain-panel");
-  panel
-    .querySelector(".curtain-code")
-    .replaceChildren(
-      ...[...code].map((letter) =>
-        Object.assign(document.createElement("span"), { textContent: letter }),
-      ),
-    );
-  panel.querySelector("[data-curtain-lang]").textContent = note;
-  root.classList.remove("curtain-in", "curtain-out", "curtain-intro");
-  root.classList.add("curtain-lang", "curtain-leave");
-  remember("lang-curtain", target);
-  setTimeout(() => location.assign(languageLink.href), 820);
-});
+// The language link is in the header and, on phones, inside the menu.
+for (const languageLink of document.querySelectorAll(".language-switch"))
+  languageLink.addEventListener("click", (event) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    // Land on the same section in the other language.
+    const section = currentSection();
+    languageLink.hash = section ? `#${section}` : "";
+    if (reduced.matches) return;
+    event.preventDefault();
+    const target = languageLink.hreflang.startsWith("en") ? "en" : "pt";
+    const { code, note } = LABELS[target];
+    const panel = document.querySelector(".curtain-panel");
+    panel
+      .querySelector(".curtain-code")
+      .replaceChildren(
+        ...[...code].map((letter) =>
+          Object.assign(document.createElement("span"), {
+            textContent: letter,
+          }),
+        ),
+      );
+    panel.querySelector("[data-curtain-lang]").textContent = note;
+    root.classList.remove("curtain-in", "curtain-out", "curtain-intro");
+    root.classList.add("curtain-lang", "curtain-leave");
+    remember("lang-curtain", target);
+    setTimeout(() => location.assign(languageLink.href), 820);
+  });
 
 // Coming back through the history cache must not leave the page covered.
 addEventListener("pageshow", (event) => {

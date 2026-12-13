@@ -852,7 +852,7 @@ h2 {
   box-shadow: 0 2px 14px #0003;
 }
 .image-action::after {
-  content: "↗";
+  content: "↗︎";
   font-size: 23px;
 }
 .project-detail {
@@ -4327,4 +4327,85 @@ body {
 }
 .has-3d .laptop-body {
   margin-bottom: 15%;
+}
+
+/* Phones: the bar keeps only the logo and the menu button; résumé, language
+   and theme move into the open menu, as one row under the links. */
+.nav-actions {
+  display: none;
+}
+@media (max-width: 760px) {
+  .site-header .header-actions > .resume-link,
+  .site-header .header-actions > .language-switch,
+  .site-header .header-actions > .theme-toggle {
+    display: none;
+  }
+  .site-header .menu-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .site-header .navigation.open .nav-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .site-header .navigation .nav-actions > a,
+  .site-header .navigation .nav-actions > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-width: 0;
+    min-height: 46px;
+    height: 46px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .site-header .navigation .nav-actions > .resume-link {
+    background: color-mix(in srgb, var(--blue) 15%, transparent);
+  }
+  .site-header .navigation .nav-actions svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .site-header .navigation .nav-actions .theme-toggle > span {
+    width: auto;
+    height: auto;
+  }
+  .site-header .navigation .nav-actions .theme-toggle > .theme-label {
+    display: inline;
+  }
+}
+@media (max-width: 359px) {
+  .site-header .navigation.open .nav-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .site-header .navigation .nav-actions > .resume-link {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Arrows stay as text, never as colored emoji (iOS). */
+body {
+  font-variant-emoji: text;
+}
+
+/* The project stage handles horizontal swipes itself; vertical scroll stays. */
+.has-laptop .project-stage,
+.has-laptop .laptop-canvas {
+  touch-action: pan-y;
 }

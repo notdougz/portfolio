@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080b10" />
+    <meta name="theme-color" content="#f4f6fa" />
     <style>
       @view-transition {
         navigation: auto;
@@ -13,11 +13,12 @@
       try {
         var root = document.documentElement;
         // Apply the saved theme before the first paint (no dark flash on PT/EN switch).
-        if (localStorage.getItem("douglas-theme") === "light") {
-          root.dataset.theme = "light";
+        // Light is the default; dark only when the visitor chose it.
+        if (localStorage.getItem("douglas-theme") === "dark") {
+          root.dataset.theme = "dark";
           document
             .querySelector('meta[name="theme-color"]')
-            .setAttribute("content", "#f4f6fa");
+            .setAttribute("content", "#080b10");
         }
         if (sessionStorage.getItem("lang-curtain"))
           root.classList.add("curtain-in", "curtain-lang");
@@ -106,6 +107,11 @@
         <a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a
         ><a href="#ia">IA aplicada</a><a href="#projetos">Projetos</a
         ><a href="#contato">Contato</a>
+        <div class="nav-actions">
+          <a class="resume-link" href="assets/Douglas_Oliveira.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"></path></svg><span>Currículo</span></a>
+          <a class="language-switch" href="en.html" lang="en" hreflang="en" aria-label="View this site in English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"></path></svg><span>English</span></a>
+          <button class="theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false"><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"></path></svg></span><span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg></span><span class="theme-label">Tema</span></button>
+        </div>
       </nav>
       <div class="header-actions">
         <a class="resume-link" href="assets/Douglas_Oliveira.pdf" download
@@ -300,7 +306,7 @@
                 href="https://www.linkedin.com/in/douglas-oliveira-627088188/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Conheça meu LinkedIn <span aria-hidden="true">↗</span></a
+                >Conheça meu LinkedIn <span aria-hidden="true">↗︎</span></a
               >
               <button
                 class="life-teaser"
@@ -505,7 +511,7 @@
             de quem usa a aplicação.
           </p>
           <a class="text-link" href="#contato"
-            >Vamos falar sobre IA <span aria-hidden="true">↗</span></a
+            >Vamos falar sobre IA <span aria-hidden="true">↗︎</span></a
           >
         </div>
         <div class="ai-capabilities">
@@ -688,7 +694,7 @@
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
-                    >Explorar projeto ↗</span
+                    >Explorar projeto ↗︎</span
                   >
                 </button>
                 <div class="project-detail">
@@ -782,7 +788,7 @@
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
-                    >Explorar projeto ↗</span
+                    >Explorar projeto ↗︎</span
                   >
                 </button>
                 <div class="project-detail">
@@ -874,7 +880,7 @@
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
-                    >Jogar agora ↗</span
+                    >Jogar agora ↗︎</span
                   ></a
                 >
                 <div class="project-detail">
@@ -965,7 +971,7 @@
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
-                    >Experimentar ↗</span
+                    >Experimentar ↗︎</span
                   ></a
                 >
                 <div class="project-detail">
@@ -1397,7 +1403,7 @@
                 href="https://www.linkedin.com/in/douglas-oliveira-627088188/details/certifications/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Ver certificações <span aria-hidden="true">↗</span></a
+                >Ver certificações <span aria-hidden="true">↗︎</span></a
               >
             </div>
           </article>
@@ -1411,7 +1417,7 @@
         <h2 id="contact-title">
           Vamos
           <a href="mailto:doug.dev@hotmail.com"
-            >conversar<span aria-hidden="true">↗</span></a
+            >conversar<span aria-hidden="true">↗︎</span></a
           >
         </h2>
         <p class="contact-intro">
@@ -1621,7 +1627,7 @@
         href="https://github.com/notdougz/projeto-barbearia"
         target="_blank"
         rel="noopener noreferrer"
-        >Ver código no GitHub ↗</a
+        >Ver código no GitHub ↗︎</a
       >
     </dialog>
   </body>
