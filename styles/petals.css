@@ -1,0 +1,121 @@
+/* Pétalas decorativas (scripts/petals.js). Só decoração: */
+/* nada aqui muda o layout, e nada recebe clique ou foco. */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  /* Abaixo do cabeçalho (50) e da barra de progresso (60). */
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  perspective: 900px;
+}
+
+.petal {
+  position: absolute;
+  width: var(--petal-size, 56px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 10px rgba(20, 0, 4, 0.28));
+}
+
+.petal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.petal-crossing {
+  filter: none;
+}
+
+/* A flor final mora no canto livre da seção de contato. */
+.has-petal-flower {
+  position: relative;
+}
+
+.petal-flower {
+  /* Proporção da ilustração em camadas (assets/flor): 1342 x 2150. */
+  --flower-size: clamp(170px, 15.4vw, 222px);
+  position: absolute;
+  top: clamp(8px, 1vw, 14px);
+  right: calc(var(--gutter) * 0.6);
+  width: var(--flower-size);
+  aspect-ratio: 1342 / 2150;
+  pointer-events: none;
+  transform-origin: 60% 95%;
+  perspective: 600px;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+}
+
+.flower-top {
+  position: absolute;
+  inset: 0;
+  transform-origin: 42% 66%;
+}
+
+.flower-art {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.flower-art img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* O braço some no fundo, sem corte seco. */
+.flower-art-mao {
+  transform-origin: 70% 100%;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
+
+.flower-art-haste {
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+}
+
+.flower-art-flor {
+  transform-origin: 50% 80%;
+}
+
+.flower-art-folha:nth-of-type(2) {
+  transform-origin: 2% 68%;
+}
+
+.flower-art-folha:nth-of-type(3) {
+  transform-origin: 98% 68%;
+}
+
+.petal-flower .flower-gather,
+.petal-flower .flower-rain {
+  filter: none;
+}
+
+/* No tema claro, um contorno fino segura o desenho sobre o fundo. */
+[data-theme="light"] .petal-flower {
+  filter: drop-shadow(0 0 0.6px #0b0e14)
+    drop-shadow(0 10px 18px rgba(20, 30, 50, 0.25));
+}
+
+@media (max-width: 759px) {
+  .petal-flower {
+    --flower-size: 104px;
+    top: 8px;
+    right: 6px;
+  }
+}
+
+@media print {
+  .petal-layer,
+  .petal-flower {
+    display: none;
+  }
+}

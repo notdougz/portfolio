@@ -269,6 +269,12 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
 const motionReady = import("./animations.js").catch(() => {
   /* All content remains usable if motion cannot load. */
 });
+// Decorative petals load after the main motion, so they never delay the page.
+motionReady.then(() =>
+  import("./petals.js").catch(() => {
+    /* The page is complete without them. */
+  }),
+);
 // Decorative flower bloom; optional, so a failure never affects the page.
 motionReady.then(() => import("./flower.js")).catch(() => {});
 // Pin spacing and font metrics must settle before restoring a section on PT/EN navigation.
