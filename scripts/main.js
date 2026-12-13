@@ -269,6 +269,12 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
 const motionReady = import("./animations.js").catch(() => {
   /* All content remains usable if motion cannot load. */
 });
+// Decorative petals load after the main motion, so they never delay the page.
+motionReady.then(() =>
+  import("./petals.js").catch(() => {
+    /* The page is complete without them. */
+  }),
+);
 // The flower ornament loads after the main motion, so its scroll track measures last.
 motionReady.then(() =>
   import("./flower.js").catch(() => {
