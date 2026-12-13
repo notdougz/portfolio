@@ -4,7 +4,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "../styles/petals.css";
-import ornamentArt from "./flor-ornamento.svg?raw";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -439,7 +438,9 @@ function wanderingPetals(layer, mobile) {
 // página corre rápido e voltam ao normal quando ela para.
 function reactToSpeed(mobile) {
   const inner = [
-    ...document.querySelectorAll(".petal-layer .petal svg, .flower-loose svg"),
+    ...document.querySelectorAll(
+      ".petal-layer .petal svg, .flower-art-petala img",
+    ),
   ];
   if (!inner.length) return;
   const limit = mobile ? 18 : 32;
@@ -465,87 +466,71 @@ function reactToSpeed(mobile) {
   });
 }
 
-// A flor final: uma ilustração vetorial (scripts/flor-ornamento.svg) com a flor no
-// alto de uma haste com espinhos, segurada por uma mão. As pétalas da flor chegam
-// caindo e se encaixam com o scroll; a mão sobe e os dedos se fecham na haste.
-// Base da flor e articulações dos dedos, no viewBox 0 0 400 680 do desenho.
-const BLOOM_BASE = "168 222";
-const KNUCKLES = ["262 352", "272 384", "280 414", "286 444"];
-// Pétalas soltas que caem da flor enquanto a página chega ao fim.
-const LOOSE = [
-  {
-    shape: "open",
-    tone: "rubro",
-    left: "34%",
-    top: "30%",
-    size: 0.2,
-    drift: [-60, 210],
-    spin: 220,
-  },
-  {
-    shape: "cupped",
-    tone: "bordo",
-    left: "52%",
-    top: "26%",
-    size: 0.16,
-    drift: [-18, 300],
-    spin: -260,
-  },
-  {
-    shape: "open",
-    tone: "vinho",
-    left: "24%",
-    top: "36%",
-    size: 0.14,
-    drift: [-90, 380],
-    spin: 300,
-  },
+// A flor final: uma ilustração em camadas (assets/flor) com a flor no alto de uma
+// haste com espinhos, segurada por uma mão. Com o scroll a mão sobe, a haste cresce,
+// pétalas caem até o alto da haste e a flor se abre ali.
+// Posição de cada camada em % do quadro (proporção 1342 x 2150).
+// prettier-ignore
+const ART = {
+  haste: { left: 10.51, top: 30.33, width: 65.65, height: 67.77 },
+  mao: { left: 30.55, top: 52.6, width: 69.0, height: 47.16 },
+  flor: { left: 9.84, top: 0.28, width: 68.85, height: 36.23 },
+  "petala-1": { left: 75.71, top: 22.19, width: 12.74, height: 8.6 },
+  "petala-2": { left: 1.19, top: 25.3, width: 12.82, height: 6.84 },
+  "petala-3": { left: 0.37, top: 11.26, width: 9.61, height: 8.84 },
+};
+// Centro da flor, em % do quadro.
+const BLOOM_CENTER = { x: 44.3, y: 18.4 };
+// Pétalas que caem e se juntam onde a flor vai abrir.
+// prettier-ignore
+const GATHER = [
+  ["open", "rubro"], ["cupped", "bordo"], ["open", "vinho"], ["open", "bordo"],
+  ["cupped", "rubro"], ["open", "rubro"], ["cupped", "vinho"], ["open", "bordo"],
 ];
+
+function artLayer(parent, name) {
+  const box = ART[name];
+  const layer = document.createElement("div");
+  layer.className = `flower-art flower-art-${name.replace(/-\d$/, "")}`;
+  for (const side of ["left", "top", "width", "height"])
+    layer.style[side] = `${box[side]}%`;
+  const image = new Image();
+  image.src = `assets/flor/${name}.webp`;
+  image.alt = "";
+  image.decoding = "async";
+  image.draggable = false;
+  layer.append(image);
+  parent.append(layer);
+  return layer;
+}
 
 function buildFlower(contact, mobile) {
   const flower = document.createElement("div");
   flower.className = "petal-flower";
   flower.setAttribute("aria-hidden", "true");
-  flower.innerHTML = ornamentArt;
-  const ornament = flower.querySelector("svg");
-  ornament.classList.add("flower-ornament");
-  const loose = LOOSE.map((spec) =>
+  const stem = artLayer(flower, "haste");
+  const hand = artLayer(flower, "mao");
+  const gather = GATHER.map(([shape, tone]) =>
     createPetal(flower, {
-      shape: spec.shape,
-      tone: spec.tone,
-      size: `calc(var(--flower-size) * ${spec.size})`,
-      left: spec.left,
-      top: spec.top,
-      className: "flower-loose",
+      shape,
+      tone,
+      size: "calc(var(--flower-size) * 0.2)",
+      left: `${BLOOM_CENTER.x - 10}%`,
+      top: `${BLOOM_CENTER.y - 7.5}%`,
+      className: "flower-gather",
     }),
+  );
+  const bloom = artLayer(flower, "flor");
+  const loose = ["petala-1", "petala-2", "petala-3"].map((name) =>
+    artLayer(flower, name),
   );
   contact.classList.add("has-petal-flower");
   contact.append(flower);
-  return {
-    flower,
-    mobile,
-    loose,
-    petals: [...ornament.querySelectorAll(".bloom-petal")],
-    stem: ornament.querySelectorAll(".ornament-stem"),
-    hand: ornament.querySelectorAll(".ornament-palm, .ornament-finger"),
-    fingers: [...ornament.querySelectorAll(".ornament-finger")],
-    details: ornament.querySelectorAll(
-      ".ornament-thorns, .ornament-leaves, .ornament-sepals, .bloom-shade",
-    ),
-  };
+  return { flower, mobile, stem, hand, gather, bloom, loose };
 }
 
-function animateFlower({
-  flower,
-  petals,
-  mobile,
-  stem,
-  hand,
-  fingers,
-  details,
-  loose,
-}) {
-  const spread = mobile ? 0.6 : 1;
+function animateFlower({ flower, mobile, stem, hand, gather, bloom, loose }) {
+  const spread = mobile ? 0.5 : 1;
   const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: flower.parentElement,
@@ -554,53 +539,89 @@ function animateFlower({
       scrub: mobile ? 0.6 : 1.2,
     },
   });
-  // Primeiro a mão sobe e a haste se desenha.
+  // Primeiro a mão sobe; depois a haste cresce de baixo para cima.
   timeline.fromTo(
     hand,
-    { y: 40, autoAlpha: 0 },
-    { y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.35 },
+    { yPercent: 22, rotation: 7, autoAlpha: 0 },
+    {
+      yPercent: 0,
+      rotation: 0,
+      autoAlpha: 1,
+      ease: "power2.out",
+      duration: 0.3,
+    },
     0,
   );
   timeline.fromTo(
     stem,
-    { strokeDasharray: 1, strokeDashoffset: -1 },
-    { strokeDashoffset: 0, ease: "sine.inOut", duration: 0.45 },
-    0.05,
+    { clipPath: "inset(100% 0% 0% 0%)" },
+    { clipPath: "inset(0% 0% 0% 0%)", ease: "sine.inOut", duration: 0.4 },
+    0.22,
   );
-  timeline.fromTo(
-    details,
-    { autoAlpha: 0 },
-    { autoAlpha: 1, ease: "sine.out", duration: 0.2, stagger: 0.06 },
-    0.3,
-  );
-  // Giros a partir da base da flor e das articulações dos dedos.
-  gsap.set(petals, { svgOrigin: BLOOM_BASE });
-  fingers.forEach((finger, index) =>
-    gsap.set(finger, { svgOrigin: KNUCKLES[index] }),
-  );
-  // Os dedos se fecham em volta da haste.
-  fingers.forEach((finger, index) => {
-    timeline.fromTo(
-      finger,
-      { rotation: 18 + index * 5 },
-      {
-        rotation: 0,
-        ease: "power2.out",
-        duration: 0.35,
-      },
-      0.25 + index * 0.04,
-    );
-  });
-  // As pétalas chegam de cima, de pontos fixos, e se encaixam na flor.
-  petals.forEach((petal, index) => {
+  // As pétalas chegam de cima, de pontos fixos, e se juntam no alto da haste.
+  gather.forEach((petal, index) => {
     const side = index % 2 ? 1 : -1;
+    const fromX = side * (70 + ((index * 37) % 150)) * spread;
+    const fromY = (-240 - ((index * 53) % 190)) * spread;
+    const fromTurn = side * (120 + ((index * 29) % 100));
     timeline.fromTo(
       petal,
       {
-        x: side * (90 + ((index * 37) % 160)) * spread,
-        y: (-260 - ((index * 53) % 200)) * spread,
-        rotation: side * (90 + ((index * 29) % 120)),
-        scale: 0.7,
+        x: fromX,
+        y: fromY,
+        rotation: fromTurn,
+        rotationY: 0,
+        scale: 1,
+        autoAlpha: 0,
+      },
+      {
+        keyframes: {
+          x: [fromX, side * 14 * spread, 0],
+          y: [fromY, -40 * spread, 0],
+          rotation: [fromTurn, side * 40, index * 45],
+          rotationY: [0, 50, 0],
+          scale: [1, 0.9, 0.35],
+          autoAlpha: [0, 1, 0],
+          easeEach: "sine.inOut",
+        },
+        ease: "none",
+        duration: 0.5,
+      },
+      0.4 + index * 0.035,
+    );
+  });
+  // A flor se abre do miolo para fora, girando até o lugar.
+  timeline.fromTo(
+    bloom,
+    {
+      scale: 0.2,
+      rotation: -70,
+      autoAlpha: 0,
+      clipPath: "circle(12% at 50% 52%)",
+    },
+    {
+      scale: 1,
+      rotation: 0,
+      autoAlpha: 1,
+      clipPath: "circle(80% at 50% 52%)",
+      ease: "power2.out",
+      duration: 0.45,
+    },
+    0.72,
+  );
+  // Já aberta, a flor solta três pétalas, que param ao lado dela.
+  loose.forEach((petal, index) => {
+    const box = ART[`petala-${index + 1}`];
+    const toCenter = (axis, size, start) => () =>
+      ((BLOOM_CENTER[axis] - start - size / 2) / 100) *
+      (axis === "x" ? flower.offsetWidth : flower.offsetHeight);
+    timeline.fromTo(
+      petal,
+      {
+        x: toCenter("x", box.width, box.left),
+        y: toCenter("y", box.height, box.top),
+        rotation: index % 2 ? 160 : -160,
+        scale: 0.3,
         autoAlpha: 0,
       },
       {
@@ -610,31 +631,9 @@ function animateFlower({
         scale: 1,
         autoAlpha: 1,
         ease: "power2.out",
-        duration: 0.5,
+        duration: 0.3,
       },
-      0.35 + index * 0.04,
-    );
-  });
-  // Já formada, a flor solta algumas pétalas que descem girando.
-  const done = timeline.duration();
-  loose.forEach((petal, index) => {
-    const { drift, spin } = LOOSE[index];
-    timeline.fromTo(
-      petal,
-      { x: 0, y: 0, rotation: 0, rotationX: 0, autoAlpha: 0 },
-      {
-        keyframes: {
-          x: [0, drift[0] * 0.4 * spread, drift[0] * spread],
-          y: [0, drift[1] * 0.45 * spread, drift[1] * spread],
-          rotation: [0, spin * 0.5, spin],
-          rotationX: [0, 50, 10],
-          autoAlpha: [0, 0.95, 0],
-          easeEach: "sine.inOut",
-        },
-        ease: "none",
-        duration: 0.6,
-      },
-      done - 0.45 + index * 0.12,
+      1.0 + index * 0.06,
     );
   });
   // A composição inteira se endireita um pouco: um último respiro.
@@ -645,13 +644,6 @@ function animateFlower({
     0,
   );
   return timeline;
-}
-
-function showFlowerStill({ petals, stem, hand, details }) {
-  // Movimento reduzido: só a flor pronta, sem trajetórias.
-  gsap.set(petals, { autoAlpha: 1 });
-  gsap.set(stem, { strokeDashoffset: 0 });
-  gsap.set([...hand, ...details], { autoAlpha: 1 });
 }
 
 let media;
@@ -683,9 +675,8 @@ function init() {
         wanderingPetals(layer, mobile);
         if (flowerParts) animateFlower(flowerParts);
         reactToSpeed(mobile);
-      } else if (flowerParts) {
-        showFlowerStill(flowerParts);
       }
+      // Movimento reduzido: a flor já aparece pronta, sem trajetórias.
       return () => {
         // gsap.matchMedia reverte tweens e ScrollTriggers; aqui sai o DOM.
         created.forEach((node) => node.remove());

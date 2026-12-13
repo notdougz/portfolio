@@ -47,53 +47,60 @@
 }
 
 .petal-flower {
-  /* Proporção da ilustração: viewBox 0 0 400 680 (scripts/flor-ornamento.svg). */
-  --flower-size: clamp(160px, 14.5vw, 212px);
+  /* Proporção da ilustração em camadas (assets/flor): 1342 x 2150. */
+  --flower-size: clamp(170px, 15.4vw, 222px);
   position: absolute;
-  top: clamp(10px, 1.8vw, 26px);
-  right: calc(var(--gutter) * 0.75);
+  top: clamp(8px, 1vw, 14px);
+  right: calc(var(--gutter) * 0.6);
   width: var(--flower-size);
-  aspect-ratio: 400 / 680;
+  aspect-ratio: 1342 / 2150;
   pointer-events: none;
-  transform-origin: 70% 90%;
+  transform-origin: 60% 95%;
   perspective: 600px;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
 }
 
-.flower-ornament {
+.flower-art {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.flower-art img {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  /* O braço some no fundo, sem corte seco. */
-  mask-image: linear-gradient(to bottom, #000 74%, transparent 98%);
-  filter: drop-shadow(0 12px 22px rgba(20, 0, 4, 0.45));
+  user-select: none;
 }
 
-.ornament-stem {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+/* O braço some no fundo, sem corte seco. */
+.flower-art-mao {
+  transform-origin: 70% 100%;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
 }
 
-.ornament-palm,
-.ornament-finger,
-.ornament-thorns,
-.ornament-leaves,
-.ornament-sepals,
-.bloom-shade,
-.bloom-petal {
-  visibility: hidden;
-  opacity: 0;
+.flower-art-haste {
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
 }
 
-.petal-flower .flower-loose {
-  z-index: 1;
+.flower-art-flor {
+  transform-origin: 50% 80%;
+}
+
+.petal-flower .flower-gather {
+  filter: none;
+}
+
+/* No tema claro, um contorno fino segura o desenho sobre o fundo. */
+[data-theme="light"] .petal-flower {
+  filter: drop-shadow(0 0 0.6px #0b0e14)
+    drop-shadow(0 10px 18px rgba(20, 30, 50, 0.25));
 }
 
 @media (max-width: 759px) {
   .petal-flower {
-    --flower-size: 92px;
-    top: 16px;
-    right: 12px;
+    --flower-size: 104px;
+    top: 8px;
+    right: 6px;
   }
 }
 
