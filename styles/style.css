@@ -4293,3 +4293,38 @@ body {
     transition: none;
   }
 }
+
+/* WebGL notebook: the canvas is larger than the notebook box so the turn has
+   room; the CSS notebook keeps the layout and stays for the screen readers. */
+.laptop-canvas {
+  position: absolute;
+  top: -32%;
+  left: -24%;
+  width: 148%;
+  height: 158%;
+  z-index: 2;
+  pointer-events: none;
+}
+.has-3d .laptop-body,
+.has-3d .laptop-shadow {
+  visibility: hidden;
+}
+.has-3d.is-over-screen {
+  cursor: pointer;
+}
+@media (max-width: 999px) {
+  .laptop-canvas {
+    top: -24%;
+    left: -8%;
+    width: 116%;
+    height: 140%;
+  }
+}
+/* The turn may cross the section edges vertically. */
+.projects-section.has-laptop {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.has-3d .laptop-body {
+  margin-bottom: 15%;
+}

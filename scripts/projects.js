@@ -34,10 +34,12 @@ stage.append(laptop, grid);
 section.classList.add("has-laptop");
 
 let index = 0;
+let laptop3d = null;
 
 function setProjectIndex(value) {
   const target = Math.max(0, Math.min(cards.length - 1, value));
   const changed = target !== index;
+  laptop3d?.setIndex(target, index);
   index = target;
   track.style.setProperty("--slide", index);
   cards.forEach((card, i) => {
@@ -135,7 +137,33 @@ document.addEventListener("portfolio:layout", () => goTo(0), {
 });
 setProjectIndex(0);
 
+// The WebGL notebook loads only as the section gets close. Without WebGL, or
+// with reduced motion, the CSS notebook above stays.
+const nearby = new IntersectionObserver(
+  async ([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      const { mountLaptop3D } = await import("./laptop3d.js");
+      laptop3d = mountLaptop3D({
+        container: laptop,
+        images: slides.map((slide) => slide.querySelector("img")),
+        index,
+        onScreenClick: () => slides[index].click(),
+      });
+      if (laptop3d) laptop.classList.add("has-3d");
+    } catch {
+      laptop3d = null;
+    }
+  },
+  { rootMargin: "1400px 0px" },
+);
+nearby.observe(laptop);
+
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
     listeners.abort();
+    nearby.disconnect();
+    laptop3d?.destroy();
   });
