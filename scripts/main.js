@@ -269,6 +269,12 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
 const motionReady = import("./animations.js").catch(() => {
   /* All content remains usable if motion cannot load. */
 });
+// Decorative petals load after the main motion, so they never delay the page.
+motionReady.then(() =>
+  import("./petals.js").catch(() => {
+    /* The page is complete without them. */
+  }),
+);
 // The floral illustration shares GSAP with the motion bundle and loads after it.
 if (document.querySelector("[data-flower]"))
   motionReady.then(() => import("./flower.js")).catch(() => {});
