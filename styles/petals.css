@@ -119,3 +119,10 @@
     display: none;
   }
 }
+
+/* As pétalas que caem com a leitura ficam suaves, sem competir com o texto. */
+.petal-falling {
+  left: 0;
+  top: 0;
+  filter: blur(0.4px);
+}

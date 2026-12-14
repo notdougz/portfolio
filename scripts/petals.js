@@ -38,11 +38,11 @@ const vw = (value) => () => (innerWidth * value) / 100;
 // As pétalas que viajam com a leitura. Cada uma só existe no seu trecho do scroll,
 // então nunca há mais de três na tela ao mesmo tempo.
 function wanderingPetals(layer, mobile) {
-  const scale = mobile ? 0.5 : 1;
+  const scale = mobile ? 0.6 : 1;
   const animations = [];
   const scrub = mobile ? 0.6 : 1.4;
   // No celular não há margem livre: as pétalas ficam mais translúcidas.
-  const peak = mobile ? 0.5 : 1;
+  const peak = mobile ? 0.7 : 1;
 
   // 1. Sobre: entra pela margem direita e sobe mais devagar que o texto (parallax).
   const about = document.querySelector(".about-section");
@@ -356,6 +356,123 @@ function wanderingPetals(layer, mobile) {
   );
 
   return animations;
+}
+
+// Pétalas que caem conforme a leitura avança: cada trecho rolado solta uma pétala
+// no alto da tela, num ponto sorteado. Parada, a página não solta nenhuma. Ao
+// cair, a pétala desvia dos textos: quando passa sobre uma letra, é empurrada com
+// suavidade para a margem mais próxima, e fica mais clara enquanto não sai dali.
+const TEXT_SELECTOR =
+  "h1, h2, h3, h4, p, li, a, button, figcaption, summary, dt, dd, label, .project-card, .laptop-screen";
+
+function fallingPetals(layer, mobile) {
+  const max = mobile ? 3 : 4;
+  const every = mobile ? 650 : 520;
+  const tones = ["rubro", "bordo", "vinho"];
+  const random = gsap.utils.random;
+  const active = [];
+  let travelled = 0;
+  let lastScroll = scrollY;
+  let stopped = false;
+  let count = 0;
+
+  function textBoxAt(x, y) {
+    const hit = document.elementFromPoint(x, y)?.closest(TEXT_SELECTOR);
+    if (!hit || hit.closest(".petal-layer, .site-header")) return null;
+    return hit.getBoundingClientRect();
+  }
+
+  function spawn() {
+    const size = random(mobile ? 20 : 26, mobile ? 30 : 40);
+    const petal = createPetal(layer, {
+      shape: count % 2 ? "open" : "cupped",
+      tone: tones[count++ % 3],
+      size: `${size}px`,
+      left: "0%",
+      top: "0%",
+      className: "petal-falling",
+    });
+    active.push({
+      petal,
+      size,
+      x: random(0.05, 0.95) * innerWidth,
+      y: -size * 1.5,
+      push: 0,
+      fall: random(42, 70),
+      sway: random(14, 30),
+      phase: random(0, Math.PI * 2),
+      turn: random(30, 80) * (Math.random() < 0.5 ? -1 : 1),
+      angle: random(0, 360),
+      alpha: 0,
+      age: 0,
+    });
+  }
+
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate() {
+      travelled += Math.abs(scrollY - lastScroll);
+      lastScroll = scrollY;
+      if (travelled < every) return;
+      travelled = 0;
+      if (active.length < max) spawn();
+    },
+  });
+
+  const peak = mobile ? 0.5 : 0.6;
+  const tick = (time, deltaMs) => {
+    if (stopped) return;
+    const dt = Math.min(deltaMs, 50) / 1000;
+    for (let i = active.length - 1; i >= 0; i--) {
+      const p = active[i];
+      p.age += dt;
+      p.y += p.fall * dt;
+      const sway = Math.sin(p.age * 1.3 + p.phase) * p.sway;
+      // Desvio dos textos: procura a letra sob a pétala e empurra para fora dela.
+      let over = false;
+      p.frame = (p.frame ?? 0) + 1;
+      if (p.frame % 4 === 0 || p.overText) {
+        const box = textBoxAt(p.x + sway, p.y);
+        over = !!box;
+        p.overText = over;
+        if (box) {
+          const toLeft = p.x + sway - box.left;
+          const toRight = box.right - (p.x + sway);
+          const target = toLeft < toRight ? -1 : 1;
+          p.push += target * 160 * dt;
+          p.push = gsap.utils.clamp(-90, 90, p.push);
+        }
+      }
+      if (!p.overText) p.push *= 0.97;
+      p.x = gsap.utils.clamp(
+        -p.size * 0.4,
+        innerWidth - p.size * 0.6,
+        p.x + p.push * dt,
+      );
+      p.angle += p.turn * dt;
+      const goal = p.overText ? peak * 0.35 : peak;
+      p.alpha += (goal - p.alpha) * Math.min(1, dt * 3);
+      gsap.set(p.petal, {
+        x: p.x + sway,
+        y: p.y,
+        rotation: p.angle,
+        rotationY: Math.sin(p.age * 1.7 + p.phase) * 55,
+        autoAlpha: p.alpha,
+      });
+      if (p.y > innerHeight + p.size * 2) {
+        p.petal.remove();
+        active.splice(i, 1);
+      }
+    }
+  };
+  gsap.ticker.add(tick);
+  // A queda roda fora do gsap.matchMedia, então para aqui à mão.
+  return () => {
+    stopped = true;
+    gsap.ticker.remove(tick);
+    active.forEach((p) => p.petal.remove());
+  };
 }
 
 // As pétalas reagem à velocidade da rolagem: giram e balançam mais quando a
@@ -815,6 +932,7 @@ function init() {
     (context) => {
       const { motion, mobile } = context.conditions;
       const created = [];
+      let stopFalling;
       const contact = document.querySelector(".contact-section");
       let flowerParts;
       if (contact) {
@@ -828,11 +946,13 @@ function init() {
         document.body.append(layer);
         created.push(layer);
         wanderingPetals(layer, mobile);
+        stopFalling = fallingPetals(layer, mobile);
         if (flowerParts) animateFlower(flowerParts);
         reactToSpeed(mobile);
       }
       // Movimento reduzido: a flor já aparece pronta, sem trajetórias.
       return () => {
+        stopFalling?.();
         // gsap.matchMedia reverte tweens e ScrollTriggers; aqui sai o DOM.
         created.forEach((node) => node.remove());
         contact?.classList.remove("has-petal-flower");
