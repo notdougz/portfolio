@@ -422,29 +422,31 @@ function fallingPetals(layer, mobile) {
 
   const peak = mobile ? 0.5 : 0.6;
   const tick = (time, deltaMs) => {
-    if (stopped) return;
+    if (stopped || !active.length) return;
     const dt = Math.min(deltaMs, 50) / 1000;
-    for (let i = active.length - 1; i >= 0; i--) {
-      const p = active[i];
+    // Primeiro todas as leituras (onde há texto sob cada pétala), depois todas
+    // as escritas: misturar as duas obrigava o navegador a recalcular o estilo
+    // da página a cada pétala, em todo quadro.
+    for (const p of active) {
       p.age += dt;
       p.y += p.fall * dt;
-      const sway = Math.sin(p.age * 1.3 + p.phase) * p.sway;
-      // Desvio dos textos: procura a letra sob a pétala e empurra para fora dela.
-      let over = false;
+      p.swayX = Math.sin(p.age * 1.3 + p.phase) * p.sway;
       p.frame = (p.frame ?? 0) + 1;
-      if (p.frame % 4 === 0 || p.overText) {
-        const box = textBoxAt(p.x + sway, p.y);
-        over = !!box;
-        p.overText = over;
-        if (box) {
-          const toLeft = p.x + sway - box.left;
-          const toRight = box.right - (p.x + sway);
-          const target = toLeft < toRight ? -1 : 1;
-          p.push += target * 160 * dt;
-          p.push = gsap.utils.clamp(-90, 90, p.push);
-        }
-      }
-      if (!p.overText) p.push *= 0.97;
+      if (p.frame % 4 === 0 || (p.overText && p.frame % 2 === 0))
+        p.box = textBoxAt(p.x + p.swayX, p.y);
+      else if (!p.overText) p.box = null;
+      p.overText = !!p.box;
+    }
+    for (let i = active.length - 1; i >= 0; i--) {
+      const p = active[i];
+      // Desvio dos textos: empurra a pétala para fora da letra sob ela.
+      if (p.box) {
+        const toLeft = p.x + p.swayX - p.box.left;
+        const toRight = p.box.right - (p.x + p.swayX);
+        const target = toLeft < toRight ? -1 : 1;
+        p.push += target * 160 * dt;
+        p.push = gsap.utils.clamp(-90, 90, p.push);
+      } else p.push *= 0.97;
       p.x = gsap.utils.clamp(
         -p.size * 0.4,
         innerWidth - p.size * 0.6,
@@ -453,13 +455,18 @@ function fallingPetals(layer, mobile) {
       p.angle += p.turn * dt;
       const goal = p.overText ? peak * 0.35 : peak;
       p.alpha += (goal - p.alpha) * Math.min(1, dt * 3);
-      gsap.set(p.petal, {
-        x: p.x + sway,
-        y: p.y,
-        rotation: p.angle,
-        rotationY: Math.sin(p.age * 1.7 + p.phase) * 55,
-        autoAlpha: p.alpha,
-      });
+      p.set ??= {
+        x: gsap.quickSetter(p.petal, "x", "px"),
+        y: gsap.quickSetter(p.petal, "y", "px"),
+        rotation: gsap.quickSetter(p.petal, "rotation", "deg"),
+        rotationY: gsap.quickSetter(p.petal, "rotationY", "deg"),
+        autoAlpha: gsap.quickSetter(p.petal, "autoAlpha"),
+      };
+      p.set.x(p.x + p.swayX);
+      p.set.y(p.y);
+      p.set.rotation(p.angle);
+      p.set.rotationY(Math.sin(p.age * 1.7 + p.phase) * 55);
+      p.set.autoAlpha(p.alpha);
       if (p.y > innerHeight + p.size * 2) {
         p.petal.remove();
         active.splice(i, 1);

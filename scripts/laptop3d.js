@@ -116,6 +116,10 @@ function buildKeyboard(material) {
 
 export function mountLaptop3D({ container, images, index, onScreenClick }) {
   if (!webglAvailable()) return null;
+  let ready = false;
+  let disposed = false;
+  let frame = 0;
+  let visible = false;
 
   const canvas = document.createElement("canvas");
   canvas.className = "laptop-canvas";
@@ -128,7 +132,9 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
     alpha: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // Above 1.5x the extra pixels are invisible on a moving model but cost the
+  // GPU almost twice the work per frame (retina screens and phones).
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -172,16 +178,56 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
     roughness: 0.85,
   });
 
-  const loader = new THREE.TextureLoader();
+  // The screenshots are already in the page: decode them off the main thread
+  // and send them to the GPU one per idle moment, the current one first, so a
+  // big upload never lands in the middle of a scroll frame.
   const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
-  const textures = images.map((image) => {
-    const texture = loader.load(image.currentSrc || image.src, () => {
-      needsRender = true;
-    });
+  const textures = images.map(() => {
+    const texture = new THREE.Texture();
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = maxAnisotropy;
     return texture;
   });
+  const idle = (callback) =>
+    window.requestIdleCallback
+      ? requestIdleCallback(callback, { timeout: 500 })
+      : setTimeout(callback, 16);
+  async function bitmapFor(image) {
+    try {
+      await image.decode();
+      return await createImageBitmap(image, {
+        imageOrientation: "flipY",
+        premultiplyAlpha: "none",
+      });
+    } catch {
+      return new Promise((resolve, reject) =>
+        new THREE.ImageLoader().load(
+          image.currentSrc || image.src,
+          resolve,
+          undefined,
+          reject,
+        ),
+      );
+    }
+  }
+  const uploadOrder = images
+    .map((_, i) => i)
+    .sort((a, b) => Math.abs(a - index) - Math.abs(b - index));
+  (async () => {
+    for (const i of uploadOrder) {
+      const source = await bitmapFor(images[i]).catch(() => null);
+      if (!source || disposed) continue;
+      const texture = textures[i];
+      texture.image = source;
+      // ImageBitmaps arrive already flipped; plain images flip on upload.
+      texture.flipY = !(source instanceof ImageBitmap);
+      texture.needsUpdate = true;
+      await new Promise((resolve) => idle(resolve));
+      if (disposed) return;
+      renderer.initTexture(texture);
+      requestRender();
+    }
+  })();
 
   const screenMaterial = new THREE.ShaderMaterial({
     ...screenShader,
@@ -280,7 +326,7 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
 
   const timeline = gsap.timeline({
     defaults: { ease: "none" },
-    onUpdate: () => (needsRender = true),
+    onUpdate: requestRender,
     scrollTrigger: {
       trigger: container,
       start: "top bottom",
@@ -323,7 +369,7 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
     camera.position.set(0, distance * 0.06 + 0.7, distance);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
-    needsRender = true;
+    requestRender();
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
@@ -349,6 +395,7 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
       const rect = container.getBoundingClientRect();
       pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
       pointer.ty = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      requestRender();
       container.classList.toggle(
         "is-over-screen",
         progress > 0.95 && hitsScreen(event),
@@ -360,6 +407,7 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
     "pointerleave",
     () => {
       pointer.tx = pointer.ty = 0;
+      requestRender();
       container.classList.remove("is-over-screen");
     },
     { signal },
@@ -373,10 +421,15 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
     { signal },
   );
 
-  let frame;
-  let visible = false;
+  // Frames are drawn only when something changed (scroll, pointer, slide), and
+  // only while the notebook is on screen: no loop runs while it sits still.
+  function requestRender() {
+    needsRender = true;
+    if (!frame && visible && ready && !disposed)
+      frame = requestAnimationFrame(render);
+  }
   function render() {
-    frame = requestAnimationFrame(render);
+    frame = 0;
     // Once open, the notebook leans a little towards the pointer.
     const settle = gsap.utils.clamp(0, 1, (progress - 0.9) * 10);
     pointer.x += (pointer.tx * settle - pointer.x) * 0.08;
@@ -386,6 +439,7 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
       Math.abs(pointer.ty * settle - pointer.y) > 0.001;
     if (!needsRender && !moving) return;
     needsRender = false;
+    if (moving) frame = requestAnimationFrame(render);
     laptop.rotation.set(
       state.rotX + pointer.y * 0.05,
       state.rotY + pointer.x * 0.09,
@@ -401,10 +455,8 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
     ([entry]) => {
       visible = entry.isIntersecting;
       cancelAnimationFrame(frame);
-      if (visible) {
-        needsRender = true;
-        render();
-      }
+      frame = 0;
+      if (visible) requestRender();
     },
     { rootMargin: "200px 0px" },
   );
@@ -423,18 +475,41 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
       value: 1,
       duration: 0.9,
       ease: "power3.inOut",
-      onUpdate: () => (needsRender = true),
+      onUpdate: requestRender,
       onComplete: () => {
         uniforms.tFrom.value = textures[next];
         uniforms.uMix.value = 0;
-        needsRender = true;
+        requestRender();
       },
     });
   }
 
+  // Shaders compile in the background (parallel compile where the browser has
+  // it) before the first frame, instead of freezing the scroll on first draw.
+  const compiled = renderer
+    .compileAsync(scene, camera)
+    .catch(() => {})
+    .then(() => {
+      if (disposed) return;
+      ready = true;
+      requestRender();
+    });
+
   return {
     setIndex,
+    // Resolves once the notebook can draw; the CSS notebook stays until then.
+    ready: Promise.race([
+      compiled,
+      new Promise((resolve) => setTimeout(resolve, 4000)),
+    ]).then(() => {
+      if (!ready && !disposed) {
+        ready = true;
+        requestRender();
+      }
+      return !disposed;
+    }),
     destroy() {
+      disposed = true;
       listeners.abort();
       observer.disconnect();
       visibility.disconnect();

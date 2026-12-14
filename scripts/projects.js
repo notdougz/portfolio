@@ -152,29 +152,39 @@ document.addEventListener("portfolio:layout", () => goTo(0), {
 });
 setProjectIndex(0);
 
-// The WebGL notebook loads only as the section gets close. Without WebGL, or
-// with reduced motion, the CSS notebook above stays.
+// The WebGL notebook loads in a quiet moment after the page has loaded, or as
+// the section gets close, whichever comes first, so its setup never competes
+// with the scroll. Without WebGL, or with reduced motion, the CSS notebook stays.
+let mounting = false;
+async function mountNotebook() {
+  if (mounting) return;
+  mounting = true;
+  nearby.disconnect();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try {
+    const { mountLaptop3D } = await import("./laptop3d.js");
+    laptop3d = mountLaptop3D({
+      container: laptop,
+      images: slides.map((slide) => slide.querySelector("img")),
+      index,
+      onScreenClick: () => slides[index].click(),
+    });
+    if (await laptop3d?.ready) laptop.classList.add("has-3d");
+  } catch {
+    laptop3d = null;
+  }
+}
 const nearby = new IntersectionObserver(
-  async ([entry]) => {
-    if (!entry.isIntersecting) return;
-    nearby.disconnect();
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    try {
-      const { mountLaptop3D } = await import("./laptop3d.js");
-      laptop3d = mountLaptop3D({
-        container: laptop,
-        images: slides.map((slide) => slide.querySelector("img")),
-        index,
-        onScreenClick: () => slides[index].click(),
-      });
-      if (laptop3d) laptop.classList.add("has-3d");
-    } catch {
-      laptop3d = null;
-    }
-  },
+  ([entry]) => entry.isIntersecting && mountNotebook(),
   { rootMargin: "1400px 0px" },
 );
 nearby.observe(laptop);
+const whenIdle = (callback) =>
+  window.requestIdleCallback
+    ? requestIdleCallback(callback, { timeout: 3000 })
+    : setTimeout(callback, 1200);
+if (document.readyState === "complete") whenIdle(mountNotebook);
+else addEventListener("load", () => whenIdle(mountNotebook), { once: true });
 
 if (import.meta.hot)
   import.meta.hot.dispose(() => {

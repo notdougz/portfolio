@@ -82,35 +82,52 @@ function initializeMotion() {
       const milestones = document.querySelectorAll(
         ".timeline .experience, .timeline .previous-experience summary",
       );
+      // The marker sizes come from CSS and only change with the layout, so they
+      // are read on refresh. Each scroll frame reads every position first and
+      // writes afterwards, so the browser never recalculates styles midway.
+      let markers = new Map();
+      const measureMarkers = () => {
+        markers = new Map(
+          [...milestones].map((milestone) => {
+            const marker = getComputedStyle(milestone, "::before");
+            return [
+              milestone,
+              parseFloat(marker.top) + parseFloat(marker.height) / 2,
+            ];
+          }),
+        );
+      };
       const drawTimeline = () => {
         // The line follows a fixed viewport position, including as details grow.
+        if (!markers.size) measureMarkers();
         const railTop = rail.getBoundingClientRect().top;
         const position = gsap.utils.clamp(
           0,
           rail.offsetHeight,
           innerHeight * 0.58 - railTop,
         );
-        gsap.set(progress, { height: position });
-        for (const milestone of milestones) {
-          if (!milestone.getClientRects().length) {
-            milestone.classList.remove("is-reached");
-            continue;
-          }
-          const marker = getComputedStyle(milestone, "::before");
+        const reached = [...milestones].map((milestone) => {
+          if (!milestone.getClientRects().length) return false;
           const markerCenter =
             milestone.getBoundingClientRect().top -
             railTop +
-            parseFloat(marker.top) +
-            parseFloat(marker.height) / 2;
-          milestone.classList.toggle("is-reached", position >= markerCenter);
-        }
+            (markers.get(milestone) || 0);
+          return position >= markerCenter;
+        });
+        gsap.set(progress, { height: position });
+        milestones.forEach((milestone, i) =>
+          milestone.classList.toggle("is-reached", reached[i]),
+        );
       };
       ScrollTrigger.create({
         trigger: ".timeline",
         start: "top 58%",
         end: "bottom 58%",
         onUpdate: drawTimeline,
-        onRefresh: drawTimeline,
+        onRefresh: () => {
+          measureMarkers();
+          drawTimeline();
+        },
         onEnter: drawTimeline,
         onEnterBack: drawTimeline,
         onLeave: drawTimeline,
@@ -383,10 +400,14 @@ function initializeMotion() {
         },
       });
       if (!band.isActive) loop.pause();
+      let skewed = 0;
       const drift = () => {
-        boost *= 0.93;
+        // Off screen and settled, the band costs nothing: no write per frame.
+        if (boost < 0.001 && !skewed) return;
+        boost = boost < 0.001 ? 0 : boost * 0.93;
         loop.timeScale(1 + boost);
-        skew(-direction * Math.min(boost * 1.3, 8));
+        skewed = -direction * Math.min(boost * 1.3, 8);
+        skew(skewed);
       };
       gsap.ticker.add(drift);
       cleanups.push(() => gsap.ticker.remove(drift));
