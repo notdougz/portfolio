@@ -38,11 +38,11 @@ const vw = (value) => () => (innerWidth * value) / 100;
 // As pétalas que viajam com a leitura. Cada uma só existe no seu trecho do scroll,
 // então nunca há mais de três na tela ao mesmo tempo.
 function wanderingPetals(layer, mobile) {
-  const scale = mobile ? 0.5 : 1;
+  const scale = mobile ? 0.7 : 1;
   const animations = [];
   const scrub = mobile ? 0.6 : 1.4;
   // No celular não há margem livre: as pétalas ficam mais translúcidas.
-  const peak = mobile ? 0.5 : 1;
+  const peak = mobile ? 0.9 : 1;
 
   // 1. Sobre: entra pela margem direita e sobe mais devagar que o texto (parallax).
   const about = document.querySelector(".about-section");
@@ -356,6 +356,94 @@ function wanderingPetals(layer, mobile) {
   );
 
   return animations;
+}
+
+// Pétalas que caem do alto da tela por toda a largura, em ordem aleatória, o tempo
+// todo. Cada queda sorteia de novo onde começa, o tamanho, o desvio e o giro.
+// A rolagem acelera a queda um pouco, e tudo para quando a aba não está à vista.
+function fallingPetals(layer, mobile) {
+  const count = mobile ? 9 : 12;
+  const tones = ["rubro", "bordo", "vinho"];
+  const random = gsap.utils.random;
+  const falls = [];
+  let stopped = false;
+  for (let index = 0; index < count; index++) {
+    const petal = createPetal(layer, {
+      shape: index % 2 ? "open" : "cupped",
+      tone: tones[index % 3],
+      size: `${mobile ? 30 : 40}px`,
+      left: "0%",
+      top: "0%",
+      className: "petal-falling",
+    });
+    const fall = () => {
+      if (stopped) return;
+      const size = random(mobile ? 22 : 28, mobile ? 40 : 54);
+      petal.style.setProperty("--petal-size", `${size}px`);
+      const startX = random(-0.04, 0.96) * innerWidth;
+      const drift = random(-0.22, 0.22) * innerWidth;
+      const spin = random(160, 420) * (Math.random() < 0.5 ? -1 : 1);
+      const time = random(mobile ? 7 : 9, mobile ? 12 : 15);
+      const tween = gsap.timeline({ onComplete: fall });
+      tween.set(petal, {
+        x: startX,
+        y: -size * 2,
+        rotation: random(0, 360),
+        rotationY: 0,
+        autoAlpha: 0,
+      });
+      tween.to(
+        petal,
+        {
+          keyframes: {
+            x: [
+              startX,
+              startX + drift * 0.6,
+              startX + drift * 0.2,
+              startX + drift,
+            ],
+            rotationY: [0, 70, -50, 30],
+            easeEach: "sine.inOut",
+          },
+          y: innerHeight + size * 2,
+          rotation: `+=${spin}`,
+          ease: "none",
+          duration: time,
+        },
+        0,
+      );
+      tween.to(petal, { autoAlpha: random(0.75, 0.95), duration: 0.6 }, 0);
+      falls[index] = tween;
+    };
+    // As primeiras saem espalhadas no tempo, para nunca caírem todas juntas.
+    gsap.delayedCall(random(0, mobile ? 9 : 11), fall);
+  }
+  // Rolar a página faz as pétalas caírem mais depressa por um instante.
+  const speed = { value: 1 };
+  const apply = () => falls.forEach((tween) => tween?.timeScale(speed.value));
+  const settle = gsap.delayedCall(0.25, () =>
+    gsap.to(speed, {
+      value: 1,
+      duration: 1.2,
+      ease: "power2.out",
+      onUpdate: apply,
+    }),
+  );
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate(self) {
+      const boost = Math.min(Math.abs(self.getVelocity()) / 1800, 1.6);
+      speed.value = Math.max(speed.value, 1 + boost);
+      apply();
+      settle.restart(true);
+    },
+  });
+  // Cada queda nova nasce fora do gsap.matchMedia, então para aqui à mão.
+  return () => {
+    stopped = true;
+    falls.forEach((tween) => tween?.kill());
+  };
 }
 
 // As pétalas reagem à velocidade da rolagem: giram e balançam mais quando a
@@ -815,6 +903,7 @@ function init() {
     (context) => {
       const { motion, mobile } = context.conditions;
       const created = [];
+      let stopFalling;
       const contact = document.querySelector(".contact-section");
       let flowerParts;
       if (contact) {
@@ -828,11 +917,13 @@ function init() {
         document.body.append(layer);
         created.push(layer);
         wanderingPetals(layer, mobile);
+        stopFalling = fallingPetals(layer, mobile);
         if (flowerParts) animateFlower(flowerParts);
         reactToSpeed(mobile);
       }
       // Movimento reduzido: a flor já aparece pronta, sem trajetórias.
       return () => {
+        stopFalling?.();
         // gsap.matchMedia reverte tweens e ScrollTriggers; aqui sai o DOM.
         created.forEach((node) => node.remove());
         contact?.classList.remove("has-petal-flower");

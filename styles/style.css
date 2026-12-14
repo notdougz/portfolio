@@ -4409,3 +4409,10 @@ body {
 .has-laptop .laptop-canvas {
   touch-action: pan-y;
 }
+
+/* Phones: the contact title fits beside the flower, without the arrow. */
+@media (max-width: 760px) {
+  .contact-section h2 a span[aria-hidden="true"] {
+    display: none;
+  }
+}

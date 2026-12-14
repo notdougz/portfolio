@@ -119,3 +119,10 @@
     display: none;
   }
 }
+
+/* As pétalas que caem pela tela ficam nítidas, sem sombra pesada. */
+.petal-falling {
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 3px 4px rgba(20, 0, 4, 0.18));
+}
