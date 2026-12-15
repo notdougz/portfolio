@@ -8,6 +8,7 @@ export default defineConfig({
       closeBundle() {
         cpSync("assets", "dist/assets", { recursive: true });
         for (const file of [
+          "404.html",
           "about.html",
           "projects.html",
           "curriculo.html",

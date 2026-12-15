@@ -13,9 +13,22 @@ export function openGallery(gallery, opener) {
   const viewer = new PhotoSwipe({
     dataSource,
     bgOpacity: 0.98,
-    showHideAnimationType: "fade",
-    showAnimationDuration: 220,
-    hideAnimationDuration: 180,
+    showHideAnimationType: matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "none"
+      : "zoom",
+    getThumbBoundsFn: () => {
+      const laptop = document.querySelector(".project-laptop");
+      if (!laptop) return undefined;
+      const box = laptop.getBoundingClientRect();
+      return {
+        x: box.x + box.width * 0.13,
+        y: box.y + box.height * 0.06,
+        w: box.width * 0.74,
+      };
+    },
+    showAnimationDuration: 520,
+    hideAnimationDuration: 420,
     paddingFn: (size) => ({
       top: 70,
       bottom: size.x < 600 ? 160 : 140,

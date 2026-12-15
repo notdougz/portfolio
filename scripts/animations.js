@@ -52,7 +52,7 @@ function initializeMotion() {
       });
     }
     heroIntro.from(
-      ".hero-intro > :not(h1), .hero-role > *",
+      ".hero-intro > :not(h1)",
       {
         y: 24,
         opacity: 0,
@@ -74,6 +74,27 @@ function initializeMotion() {
         clearProps: "all",
       },
       covered ? 0.25 : 0,
+    );
+
+    heroIntro.from(
+      ".pixel-arch",
+      {
+        clipPath: "inset(100% 0 0)",
+        duration: 0.85,
+        ease: "steps(12)",
+        clearProps: "clipPath",
+      },
+      covered ? 0.18 : 0,
+    );
+    heroIntro.from(
+      ".portrait-halo i",
+      {
+        scale: 0,
+        stagger: 0.14,
+        duration: 0.48,
+        ease: "back.out(1.7)",
+      },
+      covered ? 0.7 : 0.45,
     );
 
     const rail = document.querySelector(".timeline-rail");
@@ -179,7 +200,7 @@ function initializeMotion() {
         );
     }
     for (const title of document.querySelectorAll(
-      ".experience-section h2, .projects-section h2, .tech-section h2, .ai-section h2, .education-section h2",
+      ".experience-section h2, .projects-section h2, .tech-section h2, .education-section h2",
     )) {
       SplitText.create(title, {
         type: "lines",
@@ -254,10 +275,6 @@ function initializeMotion() {
         ".about-copy > :not(h2)",
         ".section-heading > .section-kicker",
         ".ai-heading > :not(h2):not(.text-link)",
-        ".ai-capabilities > *",
-        ".ai-case > *",
-        ".ai-workflow > *",
-        ".ai-knowledge li",
         ".tech-group > h3",
         ".education-heading > :not(h2)",
         ".education-cards > article",
@@ -277,10 +294,11 @@ function initializeMotion() {
           const box = block.getBoundingClientRect();
           return box.top < innerHeight && box.bottom > 0;
         });
-        gsap.set(
-          batch.filter((block) => !onScreen.includes(block)),
-          { autoAlpha: 1, y: 0, overwrite: true },
-        );
+        const skipped = batch.filter((block) => !onScreen.includes(block));
+        if (skipped.length) {
+          gsap.set(skipped, { autoAlpha: 1, y: 0, overwrite: true });
+        }
+        if (!onScreen.length) return;
         gsap.to(onScreen, {
           autoAlpha: 1,
           y: 0,
@@ -300,13 +318,13 @@ function initializeMotion() {
           overwrite: true,
         }),
     });
-    gsap.from(".project-card", {
-      y: 48,
+    // Reveal the group without overriding individual slide visibility.
+    gsap.from(".project-grid", {
+      y: 28,
       opacity: 0,
-      duration: 0.9,
-      stagger: 0.1,
+      duration: 0.65,
       ease: "power3.out",
-      scrollTrigger: { trigger: ".project-grid", start: "top 85%", once: true },
+      scrollTrigger: { trigger: ".project-grid", start: "top 95%", once: true },
       clearProps: "opacity,transform",
     });
 
@@ -627,7 +645,7 @@ function initializeMotion() {
         .to(
           ".hero-portrait",
           {
-            x: () => -innerWidth * 0.27,
+            x: () => -innerWidth * 0.44,
             y: () => -innerHeight * 0.04,
             scale: 0.9,
             rotation: 0,
@@ -641,12 +659,7 @@ function initializeMotion() {
           { x: -80, opacity: 0, ease: "power1.in", duration: 0.45 },
           0,
         )
-        .to(
-          ".hero-role",
-          { x: 80, opacity: 0, ease: "power1.in", duration: 0.45 },
-          0,
-        )
-        .to(".hero-bottom", { opacity: 0, duration: 0.2 }, 0);
+        .to(".pixel-arch, .portrait-halo", { opacity: 0, duration: 0.38 }, 0);
 
       gsap.fromTo(
         ".avatar-track",
