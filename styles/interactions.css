@@ -341,24 +341,24 @@ dialog.cv {
   display: none;
   pointer-events: none;
 }
-.retro {
+:root {
   --display: var(--mono);
   --font: var(--mono);
   --blue: #00765e;
 }
-:root.retro[data-theme="dark"] {
+:root[data-theme="dark"] {
   --blue: #5dffcc;
 }
-.retro .hero-intro h1 {
+:root .hero-intro h1 {
   font-family: var(--mono);
   font-size: min(8vw, 12svh);
 }
-.retro .hero-links a,
-.retro .site-header button,
-.retro .navigation {
+:root .hero-links a,
+:root .site-header button,
+:root .navigation {
   border-radius: 0;
 }
-.retro .pixel-arch {
+:root .pixel-arch {
   background:
     repeating-linear-gradient(0deg, transparent 0 3px, #00765e22 3px 5px),
     linear-gradient(var(--blue), transparent);
@@ -395,7 +395,7 @@ dialog.cv {
   .use-case button {
     margin-left: 0;
   }
-  .retro .hero-intro h1 {
+  :root .hero-intro h1 {
     font-size: 14vw;
   }
   .greeting-pop {
@@ -690,5 +690,19 @@ html:has(.palette[open]) {
   .iris::view-transition-new(root),
   .iris::view-transition-old(root) {
     animation: none;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1300px) {
+  .site-header .navigation > a {
+    padding-inline: clamp(5px, 2vw - 15px, 11px);
+    font-size: 13px;
+  }
+  .hero-intro .hero-summary {
+    max-width: min(41ch, 91%);
+  }
+}
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .site-header .navigation {
+    left: calc(34vw - 374px);
   }
 }

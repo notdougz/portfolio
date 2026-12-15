@@ -402,10 +402,6 @@ layer.addEventListener("click", (e) => {
     go("inicio");
   }
 });
-const retro = () => {
-  root.classList.toggle("retro");
-  burst($(".logo"));
-};
 const commands = [
   [t("Ver projetos", "View projects"), () => go("projetos"), "01"],
   [t("Experimentar IA", "Try AI"), () => go("ia"), "02"],
@@ -423,7 +419,6 @@ const commands = [
     () => window.open("https://github.com/notdougz", "_blank", "noopener"),
     "↗",
   ],
-  [t("Modo retrô", "Retro mode"), retro, "+"],
   [t("Testar página 404", "Preview 404"), lost, "?"],
   [t("Voltar ao início", "Back to top"), () => go("inicio"), "↑"],
 ];
@@ -484,17 +479,7 @@ function search() {
 }
 launch.onclick = search;
 launch.setAttribute("aria-keyshortcuts", "Control+k Meta+k");
-let typed = "",
-  count = 0,
-  reset;
-$(".site-header .logo").addEventListener("click", () => {
-  clearTimeout(reset);
-  if (++count === 5) {
-    retro();
-    count = 0;
-  }
-  reset = setTimeout(() => (count = 0), 2200);
-});
+let typed = "";
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
