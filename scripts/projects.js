@@ -33,6 +33,24 @@ viewport.insertBefore(stage, grid);
 stage.append(laptop, grid);
 section.classList.add("has-laptop");
 
+const english = document.documentElement.lang === "en";
+const picker = document.createElement("div");
+picker.className = "project-picker";
+picker.setAttribute("role", "group");
+picker.setAttribute(
+  "aria-label",
+  english ? "Choose a project" : "Escolha um projeto",
+);
+const shortcuts = cards.map((card, i) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = card.querySelector("h3").textContent;
+  button.addEventListener("click", () => goTo(i), { signal });
+  picker.append(button);
+  return button;
+});
+section.querySelector(".section-heading").append(picker);
+
 let index = 0;
 let laptop3d = null;
 
@@ -45,6 +63,7 @@ function setProjectIndex(value) {
   cards.forEach((card, i) => {
     const active = i === index;
     card.classList.toggle("is-active", active);
+    shortcuts[i].setAttribute("aria-pressed", String(active));
     card.inert = !active;
     card.setAttribute("aria-hidden", String(!active));
     slides[i].inert = !active;

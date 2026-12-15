@@ -64,6 +64,7 @@
       fetchpriority="high"
     />
     <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/pixel.css" />
     <script type="module" src="scripts/main.js"></script>
     <link rel="alternate" hreflang="pt-BR" href="https://techdoug.com/" />
     <link
@@ -233,7 +234,8 @@
         <div class="avatar-track">
           <div class="avatar-stage">
             <figure class="hero-portrait">
-              <div class="portrait-halo" aria-hidden="true"></div>
+              <div class="pixel-arch" aria-hidden="true"></div>
+              <div class="portrait-halo" aria-hidden="true"><i></i><i></i></div>
               <div class="avatar-float">
                 <img
                   src="assets/avatar-douglas.webp"
@@ -250,26 +252,14 @@
           <div class="hero-grid">
             <div class="hero-intro">
               <p class="hero-greeting">Hi, I'm</p>
-              <h1 id="hero-title">Douglas<br /><span>Oliveira</span></h1>
-              <p class="hero-summary">
-                I build APIs, interfaces and experiences with applied AI.
-                Currently at <strong>Humana AI.</strong>
-              </p>
+              <h1 id="hero-title">Douglas<br />Oliveira</h1>
+              <p class="hero-position">Full-stack developer</p>
+              <p class="hero-summary">At <strong>Humana AI</strong>, I connect language models to web products using Node.js, React and TypeScript.</p>
+              <div class="hero-links">
+                <a href="#projetos">View projects <span aria-hidden="true">↓</span></a>
+                <a href="https://www.linkedin.com/in/douglas-oliveira-627088188/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗︎</span></a>
+              </div>
             </div>
-            <div class="hero-role">
-              <p class="role-context">
-                APIs, products and artificial intelligence
-              </p>
-              <p class="role-title">
-                <span>Full-stack</span><br /><span>developer</span>
-              </p>
-            </div>
-          </div>
-          <div class="hero-bottom hero-bottom-minimal">
-            <a href="#sobre" class="scroll-cue"
-              ><span class="scroll-line" aria-hidden="true"></span> Scroll to
-              explore</a
-            >
           </div>
         </section>
         <section
@@ -500,19 +490,24 @@
       </section>
       <section class="section ai-section" id="ia" aria-labelledby="ai-title">
         <div class="ai-heading">
-          <p class="section-kicker">Hands-on work at Humana AI</p>
-          <h2 id="ai-title">
-            AI built<br />into the <span class="muted">product.</span>
-          </h2>
-          <p class="section-intro">
-            My work connects models, agents and tools to the experience of the
-            people using the application.
-          </p>
+          <p class="section-kicker">My work at Humana AI</p>
+          <h2 id="ai-title">From conversation to document</h2>
+          <p class="section-intro">I integrate language models with platform tools while preserving the conversation context and respecting each user’s permissions.</p>
           <a class="text-link" href="#contato"
             >Let's talk about AI <span aria-hidden="true">↗︎</span></a
           >
         </div>
-        <div class="ai-capabilities">
+        <figure class="ai-example">
+          <div class="demo-chat">
+            <p>Can you summarize this as a PDF?</p>
+            <ol><li><strong>Conversation context</strong><span>The system retrieves the history the user can access.</span></li><li><strong>Tool selection</strong><span>The agent selects a tool to create the document.</span></li><li><strong>Isolated execution</strong><span>Code runs in a separate environment.</span></li></ol>
+            <div class="demo-result"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h5"/></svg><strong>Summary.pdf</strong><span>File created</span></div>
+          </div>
+          <figcaption>Illustrative example with fictional data</figcaption>
+        </figure>
+        <details class="ai-more">
+          <summary>Explore technical details</summary>
+          <div class="ai-capabilities">
           <article>
             <span class="capability-icon" aria-hidden="true"
               ><svg
@@ -635,6 +630,7 @@
             </ul>
           </div>
         </div>
+        </details>
       </section>
       <div class="stack-marquee" aria-hidden="true">
         <div class="marquee-track">
@@ -693,13 +689,9 @@
                 </button>
                 <div class="project-detail">
                   <span class="project-index" aria-hidden="true">01 / 04</span>
-                  <h3>Barbershop scheduling system</h3>
-                  <p class="project-category">Client project · Full-Stack</p>
-                  <p>
-                    Built for a real client: appointments, customers, services,
-                    finances and SMS notifications. From implementation to
-                    deployment and maintenance.
-                  </p>
+                  <h3>Barbershop management</h3>
+                  <p class="project-category">Client project</p>
+                  <p>I built and deployed a system for bookings, customer records and finances. The barbershop can also send SMS reminders.</p>
                   <dl class="project-metrics">
                     <div>
                       <dt data-count="250">250</dt>
@@ -708,10 +700,6 @@
                     <div>
                       <dt>CI/CD</dt>
                       <dd>GitHub Actions</dd>
-                    </div>
-                    <div>
-                      <dt>Real</dt>
-                      <dd>client in production</dd>
                     </div>
                   </dl>
                   <div class="tags">
@@ -761,7 +749,7 @@
                       aria-label="View scheduling system source code"
                       >Source code</a
                     ><button type="button" data-gallery="barbearia">
-                      View screens
+                      Enlarge screenshots
                     </button>
                   </div>
                 </div>
@@ -853,7 +841,7 @@
                       aria-label="View First API source code"
                       >Source code</a
                     ><button type="button" data-gallery="tarefas">
-                      View screens
+                      Enlarge screenshots
                     </button>
                   </div>
                 </div>

@@ -1,5 +1,6 @@
 import "./projects.js";
 import "./life.js";
+import "./interactions.js";
 import { openCurtain } from "./curtain.js";
 import { t } from "./i18n.js";
 import { anchorTop, scrollToPosition } from "./scroll.js";
@@ -37,7 +38,11 @@ try {
 for (const button of themeButtons)
   button.addEventListener("click", () => {
     const theme = root.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(theme);
+    if (document.startViewTransition && !motionPreference.matches) {
+      document.startViewTransition(() => setTheme(theme));
+    } else {
+      setTheme(theme);
+    }
     try {
       localStorage.setItem("douglas-theme", theme);
     } catch {
