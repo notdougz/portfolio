@@ -1,0 +1,61 @@
+:root .pswp {
+  --pswp-bg: #080b10;
+  --pswp-icon-color: #f1f4f8;
+  --pswp-icon-color-secondary: #080b10;
+  --pswp-icon-stroke-color: #080b10;
+  --pswp-root-z-index: 2000;
+  color: #f1f4f8;
+  font-family: var(--font);
+}
+.pswp .pswp__button {
+  min-width: 48px;
+  min-height: 48px;
+}
+.pswp .pswp__icn {
+  width: 32px;
+  height: 32px;
+  max-width: none;
+}
+.pswp .pswp__button--arrow .pswp__icn {
+  width: 60px;
+  height: 60px;
+}
+.pswp :focus-visible {
+  outline: 2px solid #70bdff;
+  outline-offset: -4px;
+}
+.pswp__project-details {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 24px max(18px, env(safe-area-inset-bottom));
+  text-align: center;
+  background: linear-gradient(transparent, #080b10 16%);
+  pointer-events: none;
+  font-size: 14px;
+}
+.pswp__project-details strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 18px;
+}
+.pswp__project-details p {
+  color: #a8b3c2;
+}
+.pswp__project-details a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  color: #70bdff;
+  pointer-events: auto;
+}
+@media (max-width: 599px) {
+  .pswp__project-details {
+    padding-inline: 20px;
+    font-size: 12px;
+  }
+  .pswp__project-details strong {
+    font-size: 16px;
+  }
+}

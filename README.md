@@ -35,7 +35,7 @@ O build fica em `dist/`. A Vercel publica a `main` e gera uma prévia para cada 
 | Caminho                                                            | Conteúdo                                                                        |
 | :----------------------------------------------------------------- | :------------------------------------------------------------------------------ |
 | `index.html`                                                       | Conteúdo e estrutura nos dois idiomas (`en.html` é só o ponto de partida)       |
-| `styles/`                                                          | `style.css` é a base; `interactions.css`, `pixel.css` e `petals.css` vêm depois |
+| `styles/`                                                          | Um arquivo por parte da página (`header.css`, `projects.css`…), reunidos em `style.css` |
 | `scripts/main.js`                                                  | Tema, menu, galerias e cópia do e-mail                                          |
 | `scripts/animations.js`, `scripts/scroll.js`                       | Entradas, linha do tempo e rolagem                                              |
 | `scripts/projects.js`, `scripts/laptop3d.js`, `scripts/gallery.js` | Notebook dos projetos e telas ampliadas                                         |

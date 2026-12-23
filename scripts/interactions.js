@@ -1,4 +1,3 @@
-import "../styles/interactions.css";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)],
   root = document.documentElement,

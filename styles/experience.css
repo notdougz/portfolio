@@ -1,0 +1,343 @@
+/* Career: open rows and a continuous progress rail. */
+.experience-section .section-heading {
+  margin-bottom: 85px;
+  text-align: left;
+}
+.timeline {
+  position: relative;
+}
+/* The rail draws with scrolling; each role keeps the same editorial grid. */
+.timeline-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  background: var(--line);
+  pointer-events: none;
+  width: 2px;
+  margin-left: -1px;
+}
+.timeline-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--blue),
+    color-mix(in srgb, var(--blue) 65%, white)
+  );
+  box-shadow: 0 0 10px color-mix(in srgb, var(--blue) 58%, transparent);
+}
+:root[data-motion="reduced"] .timeline-progress {
+  height: 100% !important;
+}
+.experience {
+  display: grid;
+  grid-template-columns: 24% 19% 42%;
+  justify-content: space-between;
+  padding: 36px 0 62px;
+  min-height: 290px;
+  border-top: 0;
+  border-bottom: 0;
+}
+.experience-company h3 {
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.1;
+}
+.experience-date {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.experience-year {
+  font: 500 clamp(28px, 2.9vw, 45px)/1.05 var(--mono);
+  margin-bottom: 16px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(27px, 2.5vw, 38px);
+  letter-spacing: -0.04em;
+}
+.experience-description {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.experience-points {
+  padding-left: 19px;
+  margin: 16px 0 0;
+}
+.experience-points li {
+  margin-top: 10px;
+  padding-left: 4px;
+}
+.experience-points li::marker {
+  color: var(--blue);
+}
+.previous-experience summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.previous-experience summary::-webkit-details-marker {
+  display: none;
+}
+.previous-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.experience-company .company-name {
+  color: var(--blue);
+  font: 600 clamp(18px, 1.7vw, 24px)/1.3 var(--font);
+  margin-top: 15px;
+}
+.experience-date > span,
+.experience-date > span:first-of-type {
+  font: 500 14px/1.5 var(--font);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.previous-experience {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+.timeline .experience {
+  position: relative;
+}
+.timeline .experience::before,
+.timeline .previous-experience summary::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: calc(50% - 4px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blue) 30%, var(--line));
+  box-shadow: 0 0 0 4px var(--bg);
+  transition:
+    background 260ms ease,
+    box-shadow 320ms ease,
+    transform 320ms var(--ease-ui);
+}
+:root[data-motion="reduced"] .timeline .experience::before,
+:root[data-motion="reduced"] .timeline .previous-experience summary::before {
+  background: var(--blue);
+  box-shadow: 0 0 0 4px var(--bg);
+  transform: none;
+}
+.timeline .experience.is-reached::before,
+.timeline .previous-experience summary.is-reached::before {
+  background: var(--blue);
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 7px color-mix(in srgb, var(--blue) 20%, transparent),
+    0 0 22px 5px color-mix(in srgb, var(--blue) 44%, transparent);
+  transform: scale(1.12);
+}
+.timeline .previous-experience {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+}
+.timeline .previous-experience summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42% 42%;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 124px;
+  gap: 0;
+  padding: 22px 0 34px;
+}
+.previous-summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.previous-title {
+  font: 700 clamp(22px, 1.8vw, 28px)/1.15 var(--display);
+}
+.previous-years {
+  font: 500 14px/1.4 var(--font);
+  color: var(--muted);
+}
+.timeline .previous-experience summary > .previous-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  color: var(--blue);
+  font: 650 14px/1.3 var(--font);
+  transition: color var(--duration-ui);
+}
+.timeline .previous-experience summary:hover > .previous-toggle {
+  color: var(--text);
+}
+.previous-toggle svg {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--duration-ui) var(--ease-ui);
+}
+.previous-open-label {
+  display: none;
+}
+.timeline .previous-experience[open] .previous-closed-label {
+  display: none;
+}
+.timeline .previous-experience[open] .previous-open-label {
+  display: inline;
+}
+.timeline .previous-experience[open] .previous-toggle svg {
+  transform: rotate(180deg);
+}
+.timeline .previous-grid {
+  display: block;
+  padding: 0;
+}
+.timeline .previous-experience:not([open]) > .previous-grid {
+  display: none;
+}
+.mote {
+  position: absolute;
+  top: 0;
+  left: -9px;
+  color: var(--blue);
+}
+.mote svg {
+  width: 20px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline .experience .company-name {
+    transition:
+      color 0.28s,
+      translate 0.35s var(--ease-ui);
+  }
+  .timeline .experience:is(:hover, :focus-within) .company-name {
+    color: var(--blue);
+    translate: 5px 0;
+  }
+  .timeline .experience.is-reached::before {
+    animation: milestone-pop 0.46s var(--ease-ui);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .mote {
+      animation: join-rail linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@media (max-width: 1199px) {
+  .experience {
+    grid-template-columns: 24% 20% 42%;
+  }
+}
+@media (max-width: 999px) {
+  .experience-section .section-heading {
+    margin-bottom: 55px;
+  }
+  .experience {
+    grid-template-columns: 23% 20% 43%;
+    gap: 0;
+  }
+  .experience-company h3 {
+    font-size: 23px;
+  }
+  .experience-description {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .experience-section .section-heading {
+    margin-bottom: 35px;
+  }
+  .timeline-rail {
+    left: 0;
+  }
+  .experience {
+    display: block;
+    padding: 20px 0 40px 24px;
+    min-height: 0;
+  }
+  .experience-company h3 {
+    font-size: 27px;
+    line-height: 1.15;
+  }
+  .experience-date {
+    margin: 18px 0;
+    gap: 5px;
+  }
+  .experience-year {
+    display: none;
+  }
+  .experience-description {
+    font-size: 16px;
+  }
+  .experience-points {
+    padding-left: 17px;
+  }
+  .previous-experience summary {
+    font-size: 16px;
+  }
+  .previous-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .experience-section h2 {
+    font-size: 43px;
+  }
+  .experience-company .company-name {
+    font-size: 19px;
+    margin-top: 10px;
+  }
+  .experience-date > span:first-of-type,
+  .experience-date > span {
+    font-size: 14px;
+  }
+  .timeline .experience::before,
+  .timeline .previous-experience summary::before {
+    left: -4px;
+    top: 27px;
+  }
+  .timeline .previous-experience summary {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    padding: 20px 0 28px 24px;
+  }
+  .previous-title {
+    font-size: 21px;
+  }
+  .previous-years {
+    display: block;
+  }
+  .timeline .previous-experience summary > .previous-toggle {
+    font-size: 14px;
+  }
+}
+
+@keyframes milestone-pop {
+  50% {
+    scale: 1.35;
+  }
+}
+
+@keyframes join-rail {
+  from {
+    opacity: 0;
+    transform: translate(22vw, -160px) rotate(-180deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

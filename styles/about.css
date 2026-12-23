@@ -1,0 +1,181 @@
+.about-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.about-copy {
+  position: relative;
+  z-index: 3;
+  width: 50%;
+  margin-left: auto;
+  max-width: 660px;
+  padding-block: 36px;
+}
+:root[data-motion="reduced"] .about-copy {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+}
+.about-lead {
+  font: 600 clamp(28px, 2.6vw, 40px)/1.25 var(--display);
+  letter-spacing: -0.025em;
+  margin-bottom: 26px;
+  text-wrap: pretty;
+}
+.about-description {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.about-description a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 4px;
+}
+.about-facts {
+  display: flex;
+  gap: 10px 28px;
+  flex-wrap: wrap;
+  padding: 24px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.about-copy h2 {
+  font-size: clamp(43px, 4vw, 66px);
+  margin-bottom: 28px;
+}
+/* "Beyond the code": teaser beside the about links and a drawer from the right. */
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px clamp(28px, 4vw, 56px);
+  margin-top: 8px;
+}
+.life-teaser {
+  display: grid;
+  grid-template-columns: auto 78px auto;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  text-align: left;
+  color: var(--blue);
+}
+.life-teaser:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.life-teaser-note {
+  font-size: 27px;
+  line-height: 0.95;
+  transform: rotate(-4deg);
+  transition: transform 0.4s var(--ease-ui);
+}
+.life-teaser-arrow {
+  width: 78px;
+  height: 46px;
+  margin-top: 18px;
+  stroke: var(--blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease-ui);
+}
+.about-copy .life-teaser .life-teaser-photo {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: auto;
+  flex: none;
+  padding: 5px 5px 20px;
+  background: #f4f1ea;
+  border-radius: 3px;
+  box-shadow:
+    0 14px 30px -12px #000a,
+    0 0 0 1px #0000000f;
+  transform: rotate(6deg);
+  transition:
+    transform 0.45s var(--ease-ui),
+    box-shadow 0.45s var(--ease-ui);
+}
+.life-teaser-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 1px;
+}
+.life-teaser-photo span {
+  position: absolute;
+  inset: auto 0 3px;
+  text-align: center;
+  font:
+    600 11px/1 "Caveat",
+    cursive;
+  font-size: 14px;
+  color: #1c2b40;
+}
+.life-teaser:hover .life-teaser-note,
+.life-teaser:focus-visible .life-teaser-note {
+  transform: rotate(-2deg) translateY(-2px);
+}
+.life-teaser:hover .life-teaser-arrow,
+.life-teaser:focus-visible .life-teaser-arrow {
+  transform: translateX(5px);
+}
+.life-teaser:hover .life-teaser-photo,
+.life-teaser:focus-visible .life-teaser-photo {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow:
+    0 20px 40px -14px color-mix(in srgb, var(--blue) 60%, #000),
+    0 0 0 1px #0000000f;
+}
+@media (min-width: 1000px) {
+  .about-section {
+    padding-block: 120px;
+  }
+}
+@media (max-width: 999px) {
+  .about-section {
+    min-height: 0;
+  }
+  .about-copy {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+  }
+  .about-lead {
+    font-size: 35px;
+  }
+  .intro-journey > .about-section {
+    grid-row: 3;
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
+  .life-teaser-note {
+    font-size: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .about-section {
+    padding-top: 62px !important;
+  }
+  .about-copy {
+    padding-block: 0;
+  }
+  .about-lead {
+    font-size: 29px;
+  }
+  .about-description {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .about-facts {
+    gap: 6px 18px;
+  }
+}
