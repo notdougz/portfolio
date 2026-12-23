@@ -179,8 +179,17 @@ p {
   width: 21px;
   height: 21px;
 }
-:is(.topbar-link, .language-switch, .theme-toggle):hover {
-  color: var(--blue);
+/* Only where there is a pointer: on a touch screen the hover stays after the tap. */
+@media (hover: hover) {
+  :is(
+    .topbar-link,
+    .language-switch,
+    .theme-toggle,
+    .doubts summary,
+    .foot a
+  ):hover {
+    color: var(--blue);
+  }
 }
 .theme-toggle .theme-sun,
 :root[data-theme="dark"] .theme-toggle .theme-moon {
@@ -1027,9 +1036,6 @@ figcaption {
     linear-gradient(var(--blue), var(--blue)) center / 100% 3px no-repeat,
     linear-gradient(var(--blue), var(--blue)) center / 3px 0 no-repeat;
 }
-.doubts summary:hover {
-  color: var(--blue);
-}
 .doubts details p {
   max-width: 60ch;
   padding-bottom: 24px;
@@ -1083,9 +1089,6 @@ figcaption {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-.foot a:hover {
-  color: var(--blue);
 }
 .bar {
   display: none;
