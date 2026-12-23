@@ -5,7 +5,7 @@
   --pswp-icon-stroke-color: #080b10;
   --pswp-root-z-index: 2000;
   color: #f1f4f8;
-  font-family: var(--font);
+  font-family: var(--mono);
 }
 .pswp .pswp__button {
   min-width: 48px;

@@ -1,27 +1,33 @@
-/* Local variable fonts: readable text, expressive titles, quiet metadata. */
+/* JetBrains Mono for titles, labels, buttons and menus, Instrument Sans for the
+   text you read, Caveat for the handwritten notes. The files hold only the
+   letters of Portuguese and English: 61 KB for the three, instead of 143. */
 @font-face {
   font-family: "Instrument Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
-    format("woff2");
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+}
+/* Arial at the width of Instrument Sans, so no line moves when the font arrives. */
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  font-weight: 400 700;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 101.5%;
 }
 @font-face {
   font-family: "Caveat";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  /* Só as letras do português e do inglês: 28 KB em vez de 73. */
   src: url("fonts/caveat.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
-    format("woff2");
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
 }
 
 :root {
@@ -42,8 +48,8 @@
   --panel: #fff;
   --action-text: white;
   --display: var(--mono);
-  --font: var(--mono);
-  --blue: #00765e;
+  --font: "Instrument Sans", "Instrument Sans Fallback", sans-serif;
+  --blue: #70bdff;
 }
 :root[data-theme="light"] {
   --bg: #f3f6fa;
@@ -72,7 +78,6 @@
   --pixel-top: #183f66;
   --panel: var(--bg);
   --action-text: #081423;
-  --blue: #5dffcc;
 }
 * {
   box-sizing: border-box;
@@ -92,7 +97,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 17px/1.65 var(--font);
+  font: 17px/1.65 var(--mono);
   -webkit-font-smoothing: antialiased;
   font-variant-emoji: text;
 }
@@ -126,6 +131,11 @@ h3,
 p,
 figure {
   margin: 0;
+}
+p,
+dd,
+figcaption {
+  font-family: var(--font);
 }
 h2,
 h3 {
@@ -322,11 +332,12 @@ dialog::backdrop {
 }
 .section-kicker {
   color: var(--blue);
-  font: 600 15px/1.4 var(--font);
+  font: 600 15px/1.4 var(--mono);
   letter-spacing: 0;
+  margin-bottom: 18px;
 }
 .eyebrow {
-  font: 500 14px/1.5 var(--font);
+  font: 500 14px/1.5 var(--mono);
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -378,7 +389,7 @@ body {
     font-size: 16px;
   }
   h2 {
-    font-size: 43px;
+    font-size: min(43px, 12.4vw);
   }
   .section {
     padding-block: 68px;

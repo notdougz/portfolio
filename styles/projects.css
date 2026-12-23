@@ -278,7 +278,7 @@
 }
 .project-category {
   color: var(--blue);
-  font: 600 14px/1.5 var(--font);
+  font: 600 14px/1.5 var(--mono);
   margin: 8px 0 15px;
 }
 .projects-section.is-pinned {
@@ -805,5 +805,17 @@
   }
   .project-navigation {
     gap: 18px;
+  }
+}
+/* The narrowest phones, and pages zoomed to 400%: the three facts in two columns. */
+@media (max-width: 370px) {
+  .has-laptop .project-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 12px;
+  }
+  .project-metrics div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
   }
 }

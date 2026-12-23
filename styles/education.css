@@ -25,7 +25,7 @@
 }
 .education-label {
   margin-bottom: 14px;
-  font: 500 14px/1.5 var(--font);
+  font: 500 14px/1.5 var(--mono);
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -36,17 +36,15 @@
   margin-bottom: 12px;
 }
 .education-cards h3 + p {
+  font-family: var(--mono);
   font-size: 16px;
   color: var(--text);
 }
 .education-note {
-  font-size: 16px;
+  font-size: 17px;
   color: var(--muted);
   margin: 16px 0;
-  line-height: 1.7;
-}
-.education-heading > .section-kicker {
-  margin-bottom: 18px;
+  line-height: 1.6;
 }
 .education-cards article + article {
   border-left: 1px solid var(--line);
@@ -71,8 +69,9 @@
   .education-heading {
     margin-bottom: 32px;
   }
+  /* "& certificações" stays on one line down to 320px. */
   .education-heading h2 {
-    font-size: 43px;
+    font-size: min(43px, 9.4vw);
   }
   .education-cards {
     grid-template-columns: 1fr;

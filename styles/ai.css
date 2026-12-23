@@ -51,7 +51,7 @@
   margin-bottom: 10px;
 }
 .ai-workflow p {
-  max-width: 85ch;
+  max-width: 52ch;
   color: var(--muted);
 }
 .ai-workflow > svg {
@@ -60,6 +60,7 @@
   color: var(--blue);
 }
 .ai-knowledge {
+  font-family: var(--font);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px 25px;
@@ -72,9 +73,6 @@
   color: var(--text);
   line-height: 1.55;
   font-size: 14px;
-}
-.ai-heading > .section-kicker {
-  margin-bottom: 18px;
 }
 .ai-case {
   grid-column: 1 / -1;
@@ -92,7 +90,7 @@
   color: var(--muted);
   font-size: 17px;
   line-height: 1.7;
-  max-width: 65ch;
+  max-width: 52ch;
 }
 .ai-section,
 .ai-capabilities article {
@@ -121,6 +119,7 @@
   margin-left: auto;
 }
 .demo-chat ol {
+  font-family: var(--font);
   margin: 34px 0 30px 9px;
   padding: 0;
   list-style: none;

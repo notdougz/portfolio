@@ -21,7 +21,7 @@
   transform: translate(6px, -6px) rotate(8deg);
 }
 .contact-intro {
-  max-width: 62ch;
+  max-width: 48ch;
   color: var(--muted);
   font-size: 18px;
   margin-top: 28px;
@@ -85,6 +85,7 @@
 }
 .site-footer p,
 .back-to-top {
+  font-family: var(--mono);
   font-size: 13px;
   color: var(--muted);
 }

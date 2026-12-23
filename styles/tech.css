@@ -139,7 +139,9 @@
   color: var(--text);
 }
 .use-case button {
+  min-height: 44px;
   margin-left: auto;
+  padding: 0;
   color: var(--blue);
   font-weight: 640;
 }
