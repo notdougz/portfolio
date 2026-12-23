@@ -3760,8 +3760,9 @@ body {
   will-change: transform;
 }
 .laptop-lid {
+  /* No z-index: with one, Chrome cuts the bottom of the screen once its top has
+     scrolled out of view. */
   position: relative;
-  z-index: 1;
   transform-origin: 50% 100%;
   backface-visibility: hidden;
   padding: 3.2% 3% 3.6%;
