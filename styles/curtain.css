@@ -100,7 +100,6 @@ html.curtain-out .curtain-blue {
   width: min(260px, 50vw);
   height: 2px;
   overflow: hidden;
-  border-radius: 2px;
   background: var(--line);
 }
 .curtain-bar i {

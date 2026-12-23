@@ -6,7 +6,6 @@
 .life-photo img {
   height: auto;
   border: 1px solid var(--line);
-  border-radius: 8px;
 }
 .life-photo figcaption {
   margin-top: 13px;
@@ -54,7 +53,6 @@ dialog.life-drawer {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
   overflow: hidden;
 }
@@ -116,7 +114,6 @@ dialog.life-drawer.is-closing .life-drawer-panel {
   min-height: 44px;
   padding: 0 18px 0 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
   background: var(--surface);
   font-size: 15px;
   font-weight: 600;

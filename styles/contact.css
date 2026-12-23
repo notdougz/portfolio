@@ -38,14 +38,19 @@
   align-items: start;
   flex-direction: column;
 }
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
 .contact-email {
-  font-size: clamp(20px, 2.3vw, 34px);
+  font-size: clamp(20px, 1.9vw, 28px);
   letter-spacing: -0.035em;
-  min-height: 44px;
 }
 .copy-email {
   min-height: 44px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 5px 0;
   display: inline-flex;
@@ -56,22 +61,19 @@
   color: var(--blue);
 }
 .contact-social {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  gap: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 36px;
 }
 .contact-social a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 50px;
   font-size: 16px;
-  gap: 13px;
-  min-width: 175px;
-  padding: 13px 18px;
+  gap: 12px;
 }
 .contact-social a:hover {
   color: var(--blue);
-  border-color: var(--blue);
 }
 .site-footer {
   margin-inline: var(--gutter);
@@ -102,28 +104,6 @@
   width: 16px;
   height: 16px;
 }
-:is(
-  .icon-button,
-  .language-switch,
-  .contact-links a,
-  .project-controls button
-) {
-  transition:
-    background var(--duration-ui),
-    border-color var(--duration-ui),
-    color var(--duration-ui),
-    box-shadow var(--duration-ui);
-}
-:is(
-  .icon-button,
-  .language-switch,
-  .contact-links a,
-  .project-controls button
-):focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px;
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 12%, transparent);
-}
 @media (max-width: 999px) {
   .contact-section {
     padding-block: 80px;
@@ -153,35 +133,21 @@
     display: block;
     margin-top: 30px;
   }
+  .contact-actions .button {
+    flex: 1 1 100%;
+  }
   .contact-email {
-    font-size: 25px;
+    font-size: 23px;
   }
   .contact-social {
-    margin-top: 25px;
-    justify-content: start;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    margin-top: 22px;
+    gap: 0 28px;
   }
   .contact-social a {
-    font-size: 14px;
-    padding: 12px;
     gap: 10px;
-    min-width: 0;
   }
 }
 
-.contact-social a {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding-inline: 0;
-}
-.contact-section,
-.site-footer,
-.contact-social a {
-  border-top: 0;
-  border-bottom: 0;
-}
 @media (max-width: 760px) {
   .site-footer {
     flex-wrap: wrap;
@@ -212,10 +178,6 @@
 }
 @media (max-width: 370px) {
   .contact-email {
-    font-size: 23px;
-  }
-  .contact-social a {
-    font-size: 13px;
-    gap: 8px;
+    font-size: 21px;
   }
 }

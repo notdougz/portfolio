@@ -52,7 +52,6 @@
   padding: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
   position: relative;
   isolation: isolate;
   transition:
@@ -98,7 +97,6 @@
   padding: 24px 0 0;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 10px;
 }
 .project-image::before {
   /* Browser window chrome around each screenshot. */
@@ -126,7 +124,6 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
   background: var(--bg);
   color: var(--blue);
   font-size: 0;
@@ -229,22 +226,20 @@
 }
 .project-links {
   display: flex;
-  gap: 24px;
-  margin-top: 18px;
-  border-top: 0;
-  border-bottom: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 22px;
 }
-.project-links > a,
-.project-links > button {
+.project-links a {
   display: inline-flex;
   align-items: center;
-  padding: 8px 0;
   min-height: 44px;
-  font-size: 14px;
+  border-bottom: 1px solid var(--subtle);
+  font-size: 15px;
   font-weight: 600;
 }
-.project-links > a:hover,
-.project-links > button:hover {
+.project-links a:hover {
   color: var(--blue);
 }
 .project-navigation {
@@ -268,7 +263,6 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--line);
-  border-radius: 50%;
   font-size: 22px;
 }
 .project-navigation button:hover:not(:disabled) {
@@ -342,8 +336,8 @@
 }
 .project-metrics dd {
   margin: 5px 0 0;
-  font: 500 10.5px/1.35 var(--mono);
-  letter-spacing: 0.04em;
+  font: 500 12px/1.35 var(--mono);
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--subtle);
 }
@@ -577,27 +571,6 @@
 .has-laptop .laptop-canvas {
   touch-action: pan-y;
 }
-.has-laptop .project-links > :last-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 13px 22px;
-  background: var(--blue);
-  color: var(--action-text);
-  border-radius: 10px;
-  min-height: 44px;
-  transition: filter 0.2s;
-  order: -1;
-  font-size: 16px;
-}
-.has-laptop .project-links > :last-child:hover {
-  filter: brightness(1.12);
-}
-.has-laptop .project-links > :first-child {
-  border-bottom: 1px solid var(--subtle);
-  padding: 4px 0;
-}
 .has-laptop .section-heading h2 {
   font-size: clamp(40px, 4.6vw, 72px);
 }
@@ -640,13 +613,6 @@
   margin: 0;
   padding-top: 16px;
 }
-.has-laptop .project-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 0;
-  margin-top: 22px;
-}
 @media (min-width: 1000px) {
   /* Desktop keeps the pinned horizontal scroll on any window height: cards are
    landscape (screenshot beside the text) so the whole pin fits under the header. */
@@ -686,9 +652,6 @@
   }
   .tags span {
     font-size: 13px;
-  }
-  .project-links {
-    margin-top: 10px;
   }
   .project-category {
     margin: 4px 0 8px;
@@ -737,9 +700,6 @@
   .project-metrics dt {
     font-size: 19px;
   }
-  .project-metrics dd {
-    font-size: 10px;
-  }
   .project-stage {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -769,10 +729,6 @@
     width: 116%;
     height: 140%;
   }
-  .has-laptop .project-links > :last-child {
-    padding: 10px 14px;
-    font-size: 15px;
-  }
   .project-picker {
     width: 100%;
     gap: 2px 24px;
@@ -795,9 +751,6 @@
   }
   .has-laptop .tags {
     margin-top: 0;
-  }
-  .has-laptop .project-links {
-    margin-top: 14px;
   }
   .has-laptop .project-metrics {
     margin-top: 12px;
@@ -850,21 +803,7 @@
   .tags span {
     font-size: 13px;
   }
-  .project-links {
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .project-links > a,
-  .project-links > button {
-    font-size: 14px;
-  }
   .project-navigation {
     gap: 18px;
-  }
-  .project-links a,
-  .project-links button {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
   }
 }

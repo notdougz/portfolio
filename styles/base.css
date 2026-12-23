@@ -175,6 +175,42 @@ h2 {
 .muted {
   color: var(--muted);
 }
+/* The main action of each part: filled, or only outlined when it comes second. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: var(--action-text);
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    filter 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.button:hover {
+  filter: brightness(1.12);
+}
+.button svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.button-outline {
+  border-color: var(--subtle);
+  background: transparent;
+  color: var(--text);
+}
+.button-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  filter: none;
+}
 .text-link {
   display: inline-flex;
   gap: 18px;
@@ -192,10 +228,22 @@ h2 {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
 }
 .icon-button:hover {
   background: var(--surface);
+}
+.icon-button,
+.language-switch {
+  transition:
+    background var(--duration-ui),
+    border-color var(--duration-ui),
+    color var(--duration-ui),
+    box-shadow var(--duration-ui);
+}
+:is(.icon-button, .language-switch):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 12%, transparent);
 }
 .linkedin-icon {
   font:
@@ -215,7 +263,6 @@ dialog {
   max-height: 92svh;
   padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 14px;
   background: var(--bg);
   color: var(--text);
   overflow: auto;
@@ -242,7 +289,6 @@ dialog::backdrop {
 }
 .gallery-stage {
   background: var(--surface);
-  border-radius: 8px;
   overflow: hidden;
 }
 .gallery-stage img {
@@ -261,7 +307,6 @@ dialog::backdrop {
   min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--line);
-  border-radius: 50%;
   font-size: 22px;
 }
 .gallery-controls p {

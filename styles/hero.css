@@ -110,7 +110,6 @@
   object-position: center bottom;
   mask-image: linear-gradient(#000 84%, transparent 100%);
   -webkit-mask-image: linear-gradient(#000 84%, transparent 100%);
-  border-radius: 0;
   box-shadow: none;
 }
 .hero-greeting {
@@ -141,12 +140,6 @@
   align-items: center;
   gap: 26px;
   font-weight: 650;
-}
-.hero-links a:first-child:hover {
-  filter: brightness(1.12);
-}
-:root .hero-links a {
-  border-radius: 0;
 }
 .hero-links a + a {
   border-bottom: 1px solid var(--subtle);
@@ -405,24 +398,6 @@
     font-size: 18px;
     padding: 4px 10px;
     background: var(--bg);
-    border-radius: 9px;
-  }
-}
-
-.hero-links a:first-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 13px 22px;
-  background: var(--blue);
-  color: var(--action-text);
-  min-height: 44px;
-  transition: filter 0.2s;
-}
-@media (max-width: 999px) {
-  .hero-links a:first-child {
-    padding: 12px 16px;
   }
 }
 

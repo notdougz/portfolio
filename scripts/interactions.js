@@ -329,11 +329,16 @@ keys[0].click();
 // Shortcuts dialog.
 const layer = add(document.body, "dialog", "palette");
 layer.dataset.lenisPrevent = "";
+const mac = /mac/i.test(
+  navigator.userAgentData?.platform ?? navigator.platform,
+);
 const launch = add(
   $(".header-actions"),
   "button",
   "launcher",
-  "<span>⌘</span><kbd>Ctrl K</kbd>",
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0m-1.9 4.6L20 20"/></svg><kbd>' +
+    (mac ? "⌘" : "Ctrl") +
+    " K</kbd>",
 );
 $(".header-actions").prepend(launch);
 launch.ariaLabel = t("Abrir atalhos", "Open shortcuts");
@@ -445,7 +450,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 console.info(
-  "%c✦ techdoug.  Ctrl + K  ·  digite doug",
+  t(
+    "%c✦ techdoug.  Ctrl + K  ·  digite doug",
+    "%c✦ techdoug.  Ctrl + K  ·  type doug",
+  ),
   "color:#086bbb;font-size:18px",
 );
 const favicon = $('link[rel="icon"]'),

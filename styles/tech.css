@@ -48,7 +48,6 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 50%;
   background: var(--surface);
   transition:
     border-color 0.3s var(--ease-ui),
@@ -146,7 +145,6 @@
 }
 .tech-item .key {
   position: relative;
-  border-radius: 15px;
   box-shadow:
     0 7px 0 var(--line),
     0 13px 16px -8px #0a23343b,
@@ -159,15 +157,11 @@
   margin-bottom: 17px;
   transform: perspective(360px) rotateX(14deg);
 }
-.tech-item:hover .key {
-  border-radius: 15px;
-}
 .tech-item .key:before {
   content: "";
   position: absolute;
   inset: 5px;
   border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  border-radius: 10px;
 }
 .tech-item .key[aria-pressed="true"],
 .tech-item .key:active {

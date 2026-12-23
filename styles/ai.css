@@ -44,7 +44,6 @@
   gap: 24px;
   background: transparent;
   border: 0;
-  border-radius: 0;
   padding: 12px 0 0;
 }
 .ai-workflow h3 {
@@ -84,7 +83,6 @@
   gap: 7%;
   background: var(--bg);
   border: 0;
-  border-radius: 10px;
   padding: 34px;
 }
 .ai-case h3 {
@@ -112,14 +110,12 @@
 .demo-chat {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 22px;
   box-shadow: 0 24px 60px -28px #264a8038;
   line-height: 1.5;
   font-size: 18px;
 }
 .demo-chat p {
   background: color-mix(in srgb, var(--blue) 14%, var(--panel));
-  border-radius: 20px 20px 4px 20px;
   padding: 14px 21px;
   width: fit-content;
   margin-left: auto;
@@ -156,7 +152,6 @@
 .demo-result {
   padding: 15px 20px;
   background: var(--surface);
-  border-radius: 10px;
   display: flex;
   align-items: center;
   gap: 16px;
