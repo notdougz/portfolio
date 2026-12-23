@@ -224,8 +224,14 @@ function initializeMotion() {
           "<0.08",
         );
     }
+    // On wide screens the text of "about" waits for the portrait to cross its column.
+    const about = document.querySelector(".about-section");
+    const enterAt = (element, start) =>
+      about?.contains(element) && innerWidth >= 1000
+        ? about.offsetTop * 0.52
+        : start;
     for (const title of document.querySelectorAll(
-      ".experience-section h2, .projects-section h2, .tech-section h2, .education-section h2",
+      ".about-section h2, .experience-section h2, .projects-section h2, .tech-section h2, .education-section h2",
     )) {
       SplitText.create(title, {
         type: "lines",
@@ -240,7 +246,7 @@ function initializeMotion() {
             ease: "expo.out",
             scrollTrigger: {
               trigger: title,
-              start: "top 88%",
+              start: () => enterAt(title, "top 88%"),
               toggleActions: replay,
             },
           }),
@@ -312,7 +318,6 @@ function initializeMotion() {
     // Magnetic controls (x/y driven by the pointer) are revealed through their parents.
     const blockSelector = [
       ".about-copy > :not(h2)",
-      ".section-heading > .section-kicker",
       ".ai-heading > :not(h2):not(.text-link)",
       ".tech-group > h3",
       ".education-heading > :not(h2)",
@@ -332,7 +337,7 @@ function initializeMotion() {
     document.addEventListener("focusin", revealFocused);
     cleanups.push(() => document.removeEventListener("focusin", revealFocused));
     ScrollTrigger.batch(blocks, {
-      start: "top 92%",
+      start: (self) => enterAt(self.trigger, "top 92%"),
       onEnter: (batch) => {
         // A jump (menu link, "back to top") fires every block it skipped at once:
         // those already off screen appear immediately so the stagger only
@@ -677,27 +682,37 @@ function initializeMotion() {
           0,
         )
         .to(".pixel-arch, .portrait-halo", { opacity: 0, duration: 0.38 }, 0)
-        // Hidden at the end, so it never covers the photo's click.
-        .to(".hero-portrait", { autoAlpha: 0, duration: 0.18 }, 0.66)
         // The photo holds still on screen while its section finishes arriving.
         .fromTo(
           ".life-teaser",
           { y: () => -0.42 * about.offsetTop },
           { y: 0, ease: "none", duration: 0.42 },
           0.58,
-        )
+        );
+      // The swap runs on its own clock: tied to the scroll, a reader who stopped
+      // halfway would see both faces at once. The portrait ends hidden, so it
+      // never covers the photo's click.
+      const swap = gsap
+        .timeline({ paused: true })
+        .to(".hero-portrait", { autoAlpha: 0, duration: 0.2, ease: "none" }, 0)
         .fromTo(
           ".life-teaser",
-          { opacity: 0, scale: 0.74, rotation: 9 },
+          { opacity: 0, scale: 0.84, rotation: 8 },
           {
             opacity: 1,
             scale: 1,
             rotation: 0,
-            ease: "power2.out",
-            duration: 0.34,
+            ease: "back.out(1.6)",
+            duration: 0.5,
           },
-          0.62,
+          0.12,
         );
+      ScrollTrigger.create({
+        start: () => about.offsetTop * 0.68,
+        end: "max",
+        onEnter: () => swap.play(),
+        onLeaveBack: () => swap.reverse(),
+      });
       drawArrow({ trigger: about, start: "top 12%" });
     },
   );

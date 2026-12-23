@@ -1,6 +1,6 @@
 /* Contact and utilities */
 .contact-section {
-  padding: 100px var(--gutter) 75px;
+  padding: 100px var(--gutter) 50px;
   background: var(--surface);
 }
 .contact-section h2 {

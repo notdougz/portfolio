@@ -11,9 +11,6 @@
   gap: 25px;
   margin-bottom: 30px;
 }
-.projects-section h2 {
-  font-size: clamp(48px, 4.9vw, 72px);
-}
 .project-viewport {
   overscroll-behavior-x: contain;
   scroll-behavior: auto;
@@ -225,6 +222,7 @@
 .project-links a {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
   border-bottom: 1px solid var(--subtle);
   font-size: 15px;
@@ -520,7 +518,6 @@
   padding: 0;
   transform: translateX(28px);
   transition: transform 0.45s var(--ease-ui);
-  justify-content: center;
 }
 .has-laptop .project-card.is-active .project-detail {
   transform: none;
@@ -560,9 +557,6 @@
 .has-laptop .laptop-canvas {
   touch-action: pan-y;
 }
-.has-laptop .section-heading h2 {
-  font-size: clamp(40px, 4.6vw, 72px);
-}
 .project-picker {
   display: flex;
   gap: clamp(15px, 2vw, 34px);
@@ -577,6 +571,8 @@
 }
 .project-picker button:is(:hover, [aria-pressed="true"]) {
   color: var(--blue);
+}
+.project-picker button[aria-pressed="true"] {
   border-color: currentColor;
 }
 .has-laptop .project-card::before,
@@ -590,7 +586,7 @@
   font-size: 16px;
 }
 .has-laptop .project-card h3 {
-  font: 700 clamp(33px, 3.2vw, 58px)/1.05 var(--display);
+  font: 700 clamp(30px, 2.78vw, 50px)/1.05 var(--display);
   letter-spacing: -0.05em;
   margin: 0 0 16px;
 }
@@ -608,9 +604,6 @@
   }
   .projects-section .section-heading {
     margin-bottom: 14px;
-  }
-  .projects-section h2 {
-    font-size: clamp(34px, 3.6vw, 50px);
   }
   .project-card {
     display: grid;
@@ -712,9 +705,6 @@
     left: -4.5%;
     right: -4.5%;
   }
-  .has-laptop .project-detail {
-    justify-content: flex-start;
-  }
   .laptop-canvas {
     top: -24%;
     left: -8%;
@@ -773,9 +763,6 @@
   }
 }
 @media (max-width: 760px) {
-  .projects-section h2 {
-    font-size: 43px;
-  }
   .project-grid {
     gap: 14px;
   }

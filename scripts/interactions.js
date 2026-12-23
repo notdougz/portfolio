@@ -315,8 +315,8 @@ const keys = all(".tech-item").map((li) => {
         "button",
         "",
         work >= 0
-          ? t("Ver projeto ↗", "View project ↗")
-          : t("Ver experiência ↗", "Experience ↗"),
+          ? t("Ver projeto ↑", "View project ↑")
+          : t("Ver experiência ↑", "Experience ↑"),
       ).onclick = () => {
         if (work >= 0) all(".project-picker button")[work].click();
         go(work >= 0 ? "projetos" : "experiencia");

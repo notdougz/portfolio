@@ -71,7 +71,11 @@
   margin-top: 16px;
 }
 .stack-marquee {
+  /* Above the social icons, which would sit on its letters. */
+  position: relative;
+  z-index: 11;
   overflow: hidden;
+  background: var(--bg);
   padding-block: clamp(26px, 3.6vw, 46px);
   border-block: 1px solid var(--line);
   user-select: none;
@@ -91,7 +95,7 @@
   font: 800 clamp(42px, 6.2vw, 92px) / 1 var(--display);
   letter-spacing: -0.045em;
   color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 34%, transparent);
+  -webkit-text-stroke: 1px var(--subtle);
   transition:
     color 0.35s var(--ease-ui),
     -webkit-text-stroke-color 0.35s var(--ease-ui);
@@ -192,7 +196,19 @@
 }
 @media (max-width: 999px) {
   .tech-group {
-    grid-template-columns: 150px 1fr;
+    grid-template-columns: 110px 1fr;
+  }
+  /* Seven keys to a row: the longest group fits whole. */
+  .tech-list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 25px 6px;
+  }
+  .tech-item {
+    width: auto;
+  }
+  .tech-item > span {
+    font-size: 12px;
   }
   .use-case {
     font-size: 15px;
@@ -223,19 +239,12 @@
     font-size: 18px;
   }
   .tech-list {
-    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 25px 7px;
-  }
-  .tech-item {
-    width: auto;
+    column-gap: 7px;
   }
   .tech-orb {
     width: 61px;
     height: 61px;
-  }
-  .tech-section h2 {
-    font-size: 40px;
   }
 }
 @media (max-width: 370px) {

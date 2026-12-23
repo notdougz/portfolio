@@ -2,9 +2,6 @@
   max-width: 800px;
   margin-bottom: 48px;
 }
-.education-heading h2 {
-  font-size: clamp(44px, 4.8vw, 70px);
-}
 .education-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -69,10 +66,6 @@
 @media (max-width: 760px) {
   .education-heading {
     margin-bottom: 32px;
-  }
-  /* "& certificações" stays on one line down to 320px. */
-  .education-heading h2 {
-    font-size: min(43px, 9.4vw);
   }
   .education-cards {
     grid-template-columns: 1fr;

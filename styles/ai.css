@@ -5,12 +5,6 @@
   justify-content: space-between;
   background: var(--surface);
 }
-.ai-heading h2 {
-  font-size: clamp(48px, 5vw, 76px);
-  letter-spacing: -0.052em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
 .ai-capabilities article {
   display: grid;
   grid-template-columns: 36px 1fr;
@@ -213,8 +207,7 @@
   font-size: 17px;
 }
 .simulation li b {
-  font: 500 13px var(--mono);
-  margin-right: 14px;
+  font: 500 13px/1.8 var(--mono);
   color: var(--blue);
 }
 .simulation li:before {
@@ -230,9 +223,6 @@
   .ai-section {
     grid-template-columns: 1fr;
     gap: 42px;
-  }
-  .ai-heading h2 {
-    font-size: clamp(38px, 10.5vw, 52px);
   }
   .ai-capabilities article {
     padding-top: 0;
@@ -265,6 +255,8 @@
 }
 
 .simulation li {
+  display: flex;
+  gap: 14px;
   padding-bottom: 32px;
 }
 @media (max-width: 999px) {

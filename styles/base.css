@@ -145,7 +145,7 @@ h3 {
 }
 h2 {
   letter-spacing: -0.045em;
-  font-size: clamp(48px, 5.2vw, 80px);
+  font-size: clamp(44px, 4.6vw, 72px);
   text-wrap: balance;
 }
 [hidden] {
@@ -330,12 +330,6 @@ dialog::backdrop {
   animation: none !important;
   transition: none !important;
 }
-.section-kicker {
-  color: var(--blue);
-  font: 600 15px/1.4 var(--mono);
-  letter-spacing: 0;
-  margin-bottom: 18px;
-}
 .eyebrow {
   font: 500 14px/1.5 var(--mono);
   letter-spacing: 0;
@@ -389,7 +383,8 @@ body {
     font-size: 16px;
   }
   h2 {
-    font-size: min(43px, 12.4vw);
+    /* "& certifications" stays on one line down to 320px. */
+    font-size: min(43px, 9.8vw);
   }
   .section {
     padding-block: 68px;

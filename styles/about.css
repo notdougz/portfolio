@@ -37,7 +37,6 @@
   color: var(--muted);
 }
 .about-copy h2 {
-  font-size: clamp(43px, 4vw, 66px);
   margin-bottom: 28px;
 }
 .about-actions {
@@ -122,6 +121,23 @@
     0 20px 40px -14px color-mix(in srgb, var(--blue) 60%, #000),
     0 0 0 1px #0000000f;
 }
+/* From tablets up, the note sits over a large photo beside the text. */
+@media (min-width: 761px) {
+  .life-teaser {
+    grid-template-columns: auto 1fr;
+  }
+  .life-teaser .life-teaser-photo {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 10px 46px;
+    transform: rotate(3deg);
+  }
+  .life-teaser-photo span {
+    bottom: 13px;
+    font-size: 24px;
+  }
+}
 @media (min-width: 1000px) {
   .about-section {
     display: grid;
@@ -137,7 +153,6 @@
   .life-teaser {
     grid-area: 1 / 1;
     justify-self: center;
-    grid-template-columns: auto 1fr;
   }
   .life-teaser-note {
     font-size: 34px;
@@ -148,9 +163,7 @@
     margin: 30px 0 0 8px;
   }
   .life-teaser .life-teaser-photo {
-    grid-column: 1 / -1;
     width: min(25vw, 46svh, 400px);
-    margin-top: 10px;
     padding: 14px 14px 62px;
     transform: rotate(-3deg);
   }
@@ -164,21 +177,13 @@
 }
 @media (max-width: 999px) {
   .about-section {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27vw;
+    column-gap: 44px;
     min-height: 0;
   }
-  .about-copy,
-  .life-teaser {
-    max-width: 750px;
-    margin-inline: auto;
-  }
-  .life-teaser {
-    width: 100%;
-    margin-top: 28px;
-    justify-content: start;
-  }
   .about-lead {
-    font-size: 35px;
+    font-size: 30px;
   }
   .intro-journey > .about-section {
     grid-row: 3;
@@ -191,7 +196,11 @@
 }
 @media (max-width: 760px) {
   .about-section {
+    display: block;
     padding-top: 62px !important;
+  }
+  .life-teaser {
+    margin-top: 28px;
   }
   .about-copy {
     padding-block: 0;
