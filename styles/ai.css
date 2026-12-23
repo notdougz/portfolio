@@ -17,9 +17,6 @@
   gap: 24px;
   padding: 26px 0;
 }
-.ai-capabilities article:first-child {
-  padding-top: 4px;
-}
 .capability-icon {
   color: var(--blue);
 }
@@ -182,7 +179,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
-  margin-block: 26px;
+  margin-block: 4px 26px;
 }
 .ai-more .ai-capabilities article {
   margin-top: 0;
