@@ -367,8 +367,7 @@ h2 {
   gap: 30%;
   padding-bottom: 60px;
 }
-.hero-intro,
-.hero-role {
+.hero-intro {
   position: relative;
   z-index: 3;
 }
@@ -395,37 +394,6 @@ h2 {
   color: var(--text);
   font-weight: 600;
 }
-.hero-role {
-  text-align: right;
-}
-.hero-role > .handwritten {
-  font-size: 30px;
-  margin-bottom: 17px;
-  transform: rotate(5deg);
-}
-.role-title {
-  font: 700 clamp(35px, 3.8vw, 65px)/1.02 var(--display);
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-.blue-period {
-  color: var(--blue);
-}
-.hero-bottom {
-  position: absolute;
-  z-index: 4;
-  bottom: 36px;
-  left: var(--gutter);
-  right: var(--gutter);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-}
-.hero-actions {
-  display: flex;
-  gap: 12px;
-}
 .button {
   min-height: 48px;
   display: inline-flex;
@@ -440,34 +408,6 @@ h2 {
   transition:
     background 0.2s,
     border-color 0.2s;
-}
-.button-primary {
-  background: var(--blue);
-  color: var(--bg);
-  border-color: var(--blue);
-}
-.button-primary:hover {
-  background: var(--text);
-  border-color: var(--text);
-}
-.button-secondary {
-  background: var(--bg);
-}
-.button-secondary:hover {
-  border-color: var(--blue);
-}
-.scroll-cue {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--muted);
-  min-height: 44px;
-}
-.scroll-line {
-  width: 1px;
-  height: 38px;
-  background: linear-gradient(transparent, var(--blue));
 }
 .about-section {
   min-height: 100svh;
@@ -678,11 +618,6 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.workflow-mark {
-  font-size: 44px;
-  color: var(--blue);
-  line-height: 1;
-}
 .ai-workflow h3 {
   font-size: 23px;
   margin-bottom: 10px;
@@ -718,26 +653,6 @@ h2 {
 }
 .projects-section h2 .handwritten {
   font-size: 1.25em;
-}
-.project-filters {
-  display: flex;
-  gap: 8px;
-}
-.project-filters button {
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  min-height: 44px;
-  padding: 9px 18px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.project-filters button[aria-pressed="true"] {
-  background: var(--blue);
-  color: var(--bg);
-  border-color: var(--blue);
-}
-.project-filters button:hover {
-  border-color: var(--blue);
 }
 .project-viewport {
   overscroll-behavior-x: contain;
@@ -787,29 +702,6 @@ h2 {
 }
 .project-image-slate {
   background: #293349;
-}
-.browser-bar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 23px;
-  padding: 0 8px;
-  background: #f0f2f5;
-  border-radius: 5px 5px 0 0;
-  color: #526075;
-  font: 9px/1 var(--mono);
-}
-.browser-bar i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #acb6c4;
-}
-.browser-bar span:first-of-type {
-  margin-left: 8px;
-}
-.browser-bar span:last-child {
-  margin-left: auto;
 }
 .project-image img {
   width: 100%;
@@ -865,24 +757,6 @@ h2 {
   font-size: 16px;
   color: var(--muted);
   line-height: 1.6;
-}
-.project-detail > .project-evidence {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  margin-top: 14px;
-  font-size: 13px;
-}
-.project-evidence strong {
-  color: var(--blue);
-  font-weight: 600;
-}
-.project-tech-label {
-  color: var(--subtle);
-  font: 11px/1.5 var(--mono);
-  letter-spacing: 0.08em;
-  margin-top: auto;
-  padding-top: 22px;
 }
 .tags {
   display: flex;
@@ -941,10 +815,6 @@ h2 {
   height: 100%;
   background: var(--blue);
   transform-origin: left;
-}
-.project-arrows {
-  display: flex;
-  gap: 9px;
 }
 .project-navigation button {
   width: 44px;
@@ -1025,34 +895,7 @@ h2 {
   line-height: 1.4;
   color: var(--muted);
 }
-.education-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  padding-top: 36px;
-  margin-top: 35px;
-  border-top: 1px solid var(--line);
-}
-.education-row h3 {
-  font-size: 23px;
-  margin-bottom: 10px;
-}
-.education-row p {
-  color: var(--muted);
-  font-size: 15px;
-}
-.education-row .text-link {
-  flex-shrink: 0;
-}
 /* Beyond code */
-.life-section {
-  display: grid;
-  grid-template-columns: 39% 51%;
-  gap: 10%;
-  align-items: center;
-  border-top: 1px solid var(--line);
-}
 .life-photo {
   position: relative;
 }
@@ -1080,15 +923,6 @@ h2 {
   margin-top: 20px;
   font-size: 18px;
   line-height: 1.75;
-}
-.life-copy > .life-closing {
-  margin-top: 32px;
-  color: var(--text);
-}
-.life-closing .handwritten {
-  display: inline-block;
-  font-size: 31px;
-  margin-top: 4px;
 }
 /* Contact and utilities */
 .contact-section {
@@ -1252,9 +1086,6 @@ dialog::backdrop {
   .project-category {
     margin-bottom: 10px;
   }
-  .project-tech-label {
-    padding-top: 15px;
-  }
 }
 @media (max-width: 1199px) {
   .navigation {
@@ -1268,9 +1099,6 @@ dialog::backdrop {
   }
   .hero-intro h1 {
     font-size: clamp(43px, 4.5vw, 60px);
-  }
-  .hero-role .role-title {
-    font-size: 3.7vw;
   }
   .tech-group {
     grid-template-columns: 150px 1fr;
@@ -1356,15 +1184,6 @@ dialog::backdrop {
   .hero-intro > .handwritten {
     font-size: 32px;
   }
-  .hero-role {
-    margin-top: 58px;
-  }
-  .hero-role .role-title {
-    font-size: 40px;
-  }
-  .hero-role > .handwritten {
-    font-size: 26px;
-  }
   .avatar-track {
     bottom: auto;
     height: 880px;
@@ -1381,9 +1200,6 @@ dialog::backdrop {
     width: 560px;
     height: 600px;
     transform: translateX(-50%);
-  }
-  .hero-bottom {
-    bottom: 26px;
   }
   .about-section {
     min-height: 0;
@@ -1451,23 +1267,11 @@ dialog::backdrop {
   .tech-group {
     grid-template-columns: 150px 1fr;
   }
-  .education-row {
-    align-items: start;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .life-section {
-    grid-template-columns: 40% 53%;
-    gap: 7%;
-  }
   .life-copy h2 {
     font-size: 39px;
   }
   .life-copy > p:not(.handwritten) {
     font-size: 16px;
-  }
-  .life-closing .handwritten {
-    font-size: 28px;
   }
   .contact-section {
     padding-block: 80px;
@@ -1538,43 +1342,6 @@ dialog::backdrop {
     font-size: 16px;
     margin-top: 17px;
     line-height: 1.6;
-  }
-  .hero-role {
-    margin-top: 17px;
-    text-align: left;
-  }
-  .hero-role > .handwritten {
-    display: none;
-  }
-  .hero-role .role-title {
-    font-size: 22px;
-    letter-spacing: -0.035em;
-  }
-  .role-title > br {
-    display: none;
-  }
-  .role-title > span:last-child {
-    margin-left: 6px;
-  }
-  .hero-bottom {
-    position: relative;
-    inset: auto;
-    display: block;
-    margin-top: 21px;
-  }
-  .hero-actions {
-    gap: 9px;
-  }
-  .hero-actions .button {
-    font-size: 13px;
-    padding: 10px 13px;
-    gap: 10px;
-  }
-  .scroll-cue {
-    display: none;
-  }
-  .scroll-line {
-    height: 25px;
   }
   .avatar-track {
     height: 860px;
@@ -1692,9 +1459,6 @@ dialog::backdrop {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .workflow-mark {
-    font-size: 34px;
-  }
   .ai-workflow h3 {
     font-size: 23px;
   }
@@ -1707,14 +1471,6 @@ dialog::backdrop {
   }
   .projects-section h2 {
     font-size: 43px;
-  }
-  .project-filters {
-    margin-top: 23px;
-    gap: 7px;
-  }
-  .project-filters button {
-    padding: 9px 15px;
-    font-size: 13px;
   }
   .project-grid {
     gap: 14px;
@@ -1745,19 +1501,11 @@ dialog::backdrop {
   .project-detail > p:not(.project-category) {
     font-size: 16px;
   }
-  .project-detail > .project-evidence {
-    font-size: 13px;
-    gap: 4px;
-    flex-direction: column;
-  }
   .tags {
     gap: 12px 15px;
   }
   .tags span {
     font-size: 12px;
-  }
-  .project-tech-label {
-    font-size: 11px;
   }
   .project-links {
     gap: 24px;
@@ -1807,23 +1555,6 @@ dialog::backdrop {
   .tech-item > span {
     font-size: 12px;
   }
-  .education-row {
-    margin-top: 15px;
-    padding-top: 28px;
-  }
-  .education-row h3 {
-    font-size: 23px;
-    line-height: 1.2;
-  }
-  .education-row p {
-    font-size: 15px;
-    margin-top: 8px;
-  }
-  .life-section {
-    display: flex;
-    flex-direction: column;
-    gap: 35px;
-  }
   .life-copy {
     order: 0;
   }
@@ -1840,9 +1571,6 @@ dialog::backdrop {
   }
   .life-copy > p:not(.handwritten) {
     font-size: 17px;
-  }
-  .life-closing .handwritten {
-    font-size: 29px;
   }
   .contact-section {
     padding-block: 65px 45px;
@@ -1913,11 +1641,6 @@ dialog::backdrop {
     padding-inline: 8px;
     gap: 5px;
   }
-  .hero-actions .button {
-    padding-inline: 10px;
-    gap: 7px;
-    font-size: 12px;
-  }
   .hero-intro h1 {
     font-size: 43px;
   }
@@ -1966,9 +1689,6 @@ dialog::backdrop {
   max-width: 800px;
   margin-inline: auto;
 }
-.motion-toggle[aria-pressed="true"] {
-  color: var(--blue);
-}
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
     scroll-behavior: auto;
@@ -2009,9 +1729,6 @@ dialog::backdrop {
 }
 :root[data-theme="light"] .theme-sun {
   display: block;
-}
-.hero-bottom-minimal {
-  justify-content: flex-end;
 }
 .hero-portrait img {
   width: auto;
@@ -2170,9 +1887,6 @@ dialog::backdrop {
     max-width: 100%;
     object-fit: contain;
   }
-  .life-section {
-    align-items: start;
-  }
 }
 @media (max-width: 760px) {
   .resume-link {
@@ -2199,9 +1913,6 @@ dialog::backdrop {
   .hero-portrait {
     bottom: 0;
     height: 420px;
-  }
-  .hero-bottom-minimal {
-    margin: 0;
   }
   .ai-workflow {
     grid-template-columns: 1fr;
@@ -2290,12 +2001,6 @@ dialog::backdrop {
   .project-category {
     font-size: 25px;
     margin-bottom: 8px;
-  }
-  .project-detail > .project-evidence {
-    margin-top: 8px;
-  }
-  .project-tech-label {
-    padding-top: 12px;
   }
   .project-links {
     margin-top: 12px;
@@ -2526,8 +2231,7 @@ dialog::backdrop {
 
 /* Design refinement: the real portrait and the work carry the visual weight. */
 .section-kicker,
-.hero-greeting,
-.role-context {
+.hero-greeting {
   color: var(--blue);
   font: 600 15px/1.4 var(--font);
   letter-spacing: 0;
@@ -2548,18 +2252,6 @@ dialog::backdrop {
 }
 .hero-grid {
   gap: min(29vw, 430px);
-}
-.hero-role {
-  max-width: 26ch;
-}
-.role-context {
-  margin-bottom: 14px;
-  color: var(--muted);
-}
-.role-title {
-  font-size: clamp(34px, 3.4vw, 58px);
-  line-height: 1;
-  white-space: normal;
 }
 .hero-portrait {
   width: clamp(340px, 33vw, 490px);
@@ -2685,8 +2377,7 @@ dialog::backdrop {
   font: 600 14px/1.5 var(--font);
   margin: 8px 0 15px;
 }
-.project-detail > p:not(.project-category),
-.project-detail > .project-evidence {
+.project-detail > p:not(.project-category) {
   font-size: 15px;
 }
 .tags span {
@@ -2754,16 +2445,6 @@ dialog::backdrop {
     font-size: 18px;
     margin-top: 22px;
   }
-  .hero-role {
-    margin-top: 24px;
-    text-align: left;
-  }
-  .hero-role .role-title {
-    font-size: 28px;
-  }
-  .role-context {
-    display: none;
-  }
   .avatar-track .avatar-stage {
     height: min(64svh, 500px);
     min-height: 370px;
@@ -2819,11 +2500,6 @@ dialog::backdrop {
   .education-label {
     font-size: 14px;
   }
-  .life-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
   .life-copy {
     display: contents;
   }
@@ -2862,7 +2538,6 @@ dialog::backdrop {
 .tech-group,
 .education-section,
 .education-cards,
-.life-section,
 .contact-section,
 .site-footer,
 .project-links,
@@ -4036,9 +3711,6 @@ body {
   overflow-x: clip;
 }
 /* Hyphenated words ("full-stack", "back-end") never split across lines. */
-.role-title span {
-  white-space: nowrap;
-}
 /* Phones and tablets: the portrait area hugs the image (no empty band above the
    head) and the about section hands over to the career section sooner. */
 @media (max-width: 999px) {
