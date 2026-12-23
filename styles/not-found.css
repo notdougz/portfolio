@@ -1,0 +1,57 @@
+/* The 404 page: the site's fonts, colours and buttons, and nothing else. */
+@import "./base.css";
+
+.not-found {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 100svh;
+  padding: 32px var(--gutter) 48px;
+  text-align: center;
+}
+.not-found-code {
+  font: 700 clamp(118px, 26vw, 230px)/0.8 var(--display);
+  letter-spacing: -0.08em;
+  /* The tracking leaves a gap on the right: this puts the number back in the middle. */
+  padding-right: 0.08em;
+  color: color-mix(in srgb, var(--blue) 24%, var(--bg));
+}
+.not-found-portrait {
+  position: relative;
+  width: min(48vw, 210px);
+  margin-top: -48px;
+}
+.not-found-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 18% -34% 0;
+  background: repeating-linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--blue) 26%, var(--bg)) 0 4px,
+    color-mix(in srgb, var(--blue) 18%, var(--bg)) 4px 12px
+  );
+  mask: url("../assets/pixel-arch.svg") center / 100% 100% no-repeat;
+}
+.not-found-portrait img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.not-found h1 {
+  margin-top: 30px;
+  font: 700 clamp(26px, 4vw, 42px)/1.15 var(--display);
+  letter-spacing: -0.04em;
+}
+.not-found h1 + p {
+  max-width: 46ch;
+  margin-top: 12px;
+  text-wrap: balance;
+  color: var(--muted);
+}
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}

@@ -1,88 +1,67 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>404 · Techdoug</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        display: grid;
-        place-items: center;
-        min-height: 100svh;
-        background: #f3f6fa;
-        color: #142237;
-        font: 16px system-ui;
-      }
-      main {
-        display: grid;
-        justify-items: center;
-        position: relative;
-        overflow: hidden;
-        width: 100%;
-      }
-      strong {
-        font: bold clamp(118px, 26vw, 240px)/1 system-ui;
-        letter-spacing: -0.08em;
-        color: #cbd7e5;
-      }
-      img {
-        width: min(45vw, 215px);
-        margin-top: -0.45em;
-        font-size: min(45vw, 215px);
-        mask-image: linear-gradient(#000 78%, transparent);
-        z-index: 1;
-      }
-      h1 {
-        font-size: clamp(21px, 4vw, 32px);
-      }
-      a {
-        background: #086bbb;
-        color: white;
-        border-radius: 10px;
-        padding: 14px 22px;
-        text-decoration: none;
-      }
-      main:before {
-        content: "";
-        position: absolute;
-        inset: 0 0 32%;
-        background: radial-gradient(circle, #ffe18c99, transparent 30%);
-        pointer-events: none;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        main:before {
-          animation: beam 4s ease-in-out infinite alternate;
-        }
-        @keyframes beam {
-          from {
-            translate: -22%;
-          }
-          to {
-            translate: 22%;
-          }
-        }
-      }
-      @media (prefers-color-scheme: dark) {
-        body {
-          background: #080b10;
-          color: white;
-        }
-        strong {
-          color: #2b3543;
-        }
-      }
-    </style>
+    <title>Página não encontrada | techdoug</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("douglas-theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="styles/not-found.css" />
   </head>
   <body>
-    <main>
-      <strong>404</strong><img src="/assets/avatar-douglas.webp" alt="Doug" />
-      <h1>Essa página sumiu.</h1>
-      <a href="/">Voltar ao início</a>
+    <main class="not-found">
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <div class="not-found-portrait">
+        <img
+          src="assets/avatar-douglas-512.webp"
+          width="512"
+          height="768"
+          alt=""
+        />
+      </div>
+      <h1 data-en="This page doesn't exist">Essa página não existe</h1>
+      <p
+        data-en="The address changed or has a typo. The rest of the site is still here."
+      >
+        O endereço mudou ou foi digitado errado. O resto do site continua aqui.
+      </p>
+      <div class="not-found-links">
+        <a
+          class="button"
+          href="/"
+          data-en="Back to the start"
+          data-en-href="/en"
+          >Voltar ao início</a
+        >
+        <a
+          class="button button-outline"
+          href="/#projetos"
+          data-en="View projects"
+          data-en-href="/en#projetos"
+          >Ver projetos</a
+        >
+      </div>
     </main>
+    <script>
+      // Every missing address gets this file, so the language is chosen here: English
+      // under /en and for browsers in any language other than Portuguese.
+      if (
+        /^\/en\b/.test(location.pathname) ||
+        !/^pt/i.test(navigator.language)
+      ) {
+        document.documentElement.lang = "en";
+        document.title = "Page not found | techdoug";
+        document.querySelectorAll("[data-en]").forEach(function (element) {
+          element.textContent = element.dataset.en;
+          if (element.dataset.enHref) element.href = element.dataset.enHref;
+        });
+      }
+    </script>
   </body>
 </html>
