@@ -32,6 +32,34 @@
   filter: none;
 }
 
+/* Trechos da página, entre os textos, por onde uma pétala passa. */
+.petal-strip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* O respiro acima da faixa de tecnologias. */
+.petal-strip-crossing {
+  --strip: clamp(63px, 11vw, 110px);
+  height: var(--strip);
+  margin-top: calc(var(--strip) * -1);
+}
+
+/* O vazio ao lado do título da formação, que só existe em telas largas. */
+.petal-strip-approach {
+  height: 240px;
+  margin-top: -30px;
+}
+
+@media (max-width: 999px) {
+  .petal-strip-approach {
+    display: none;
+  }
+}
+
 /* A flor final mora no canto livre da seção de contato. */
 .has-petal-flower {
   position: relative;
@@ -114,6 +142,7 @@
 
 @media print {
   .petal-layer,
+  .petal-strip,
   .petal-flower {
     display: none;
   }

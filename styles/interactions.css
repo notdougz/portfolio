@@ -79,8 +79,13 @@
   color: var(--blue);
 }
 .navigation {
-  position: relative;
   isolation: isolate;
+}
+/* Below 1000px the menu is a panel under the header, out of its flow. */
+@media (min-width: 1000px) {
+  .navigation {
+    position: relative;
+  }
 }
 .nav-marker {
   position: absolute;
@@ -396,7 +401,7 @@ dialog.cv {
     margin-left: 0;
   }
   :root .hero-intro h1 {
-    font-size: 14vw;
+    font-size: min(14vw, 17svh);
   }
   .greeting-pop {
     top: 28%;
