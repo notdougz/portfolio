@@ -41,22 +41,6 @@
   align-items: center;
   position: relative;
 }
-.navigation a::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--blue);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s;
-}
-.navigation a:hover::after,
-.navigation a.active::after {
-  transform: scaleX(1);
-}
 .header-actions {
   display: flex;
   align-items: center;
@@ -64,8 +48,7 @@
 .resume-link {
   display: inline-flex;
   align-items: center;
-  padding: 0 17px;
-  border: 1px solid var(--line);
+  padding: 0 16px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -89,38 +72,28 @@
 .site-header .logo {
   justify-self: start;
 }
+/* One flat bar: no tile behind the menu or the tools. Color marks only the part
+   being read and the résumé. */
 .site-header .navigation {
+  --pad: 15px;
   justify-self: center;
-  margin-left: 0;
-  padding: 5px;
   gap: 2px;
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
 }
 .site-header .navigation a {
-  min-height: 38px;
-  padding-inline: 15px;
+  min-height: 42px;
+  padding-inline: var(--pad);
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  transition:
-    color var(--duration-ui),
-    background var(--duration-ui);
-}
-.site-header .navigation a::after {
-  display: none;
-}
-.site-header .navigation a:hover {
-  color: var(--text);
-  background: color-mix(in srgb, var(--text) 7%, transparent);
+  transition: color var(--duration-ui);
 }
 .site-header .navigation a.active {
   color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 13%, transparent);
 }
 .site-header .header-actions {
   justify-self: end;
-  gap: 8px;
+  gap: 2px;
 }
 .site-header .resume-link,
 .site-header .language-switch,
@@ -130,34 +103,21 @@
 }
 .site-header .resume-link {
   gap: 9px;
-  padding-inline: 14px;
-  border-color: transparent;
-  background: color-mix(in srgb, var(--blue) 13%, transparent);
-  color: var(--text);
-}
-.site-header .resume-link:hover {
-  background: color-mix(in srgb, var(--blue) 20%, transparent);
+  margin-left: 10px;
+  background: var(--blue);
+  color: var(--action-text);
+  transition: filter 0.2s;
 }
 .site-header .language-switch {
   min-width: 60px;
   color: var(--text);
-  background: color-mix(in srgb, var(--text) 6%, transparent);
   font-size: 13px;
-}
-.site-header .language-switch:hover {
-  color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 13%, transparent);
 }
 .site-header .theme-toggle {
   width: 42px;
   padding: 0;
   line-height: 0;
   color: var(--text);
-  background: color-mix(in srgb, var(--text) 6%, transparent);
-}
-.site-header .theme-toggle:hover {
-  color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 13%, transparent);
 }
 .site-header .theme-toggle > span {
   width: 22px;
@@ -208,33 +168,39 @@
   min-width: 42px;
   height: 42px;
   padding: 0 12px;
-  background: color-mix(in srgb, var(--text) 6%, transparent);
 }
 .launcher svg {
   width: 18px;
   height: 18px;
 }
 .launcher kbd {
-  font: 500 13px var(--mono);
+  font: 600 13px var(--mono);
   white-space: nowrap;
 }
-.launcher:hover {
-  color: var(--blue);
+/* Only where there is a pointer: on a touch screen the hover stays after the tap. */
+@media (hover: hover) {
+  .site-header .navigation a:not(.active):hover {
+    color: var(--text);
+  }
+  .site-header :is(.launcher, .language-switch, .theme-toggle):hover {
+    color: var(--blue);
+  }
+  .site-header .resume-link:hover {
+    filter: brightness(1.12);
+  }
 }
+/* The line slides to the part being read; it is as wide as the word. */
 .nav-marker {
   position: absolute;
-  top: 6px;
-  bottom: 6px;
+  bottom: 0;
   left: 0;
-  z-index: -1;
-  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  height: 2px;
+  background: linear-gradient(var(--blue) 0 0) center /
+    calc(100% - 2 * var(--pad)) no-repeat;
   transition:
     translate 0.4s var(--ease-ui),
     width 0.4s,
     opacity 0.3s;
-}
-.site-header .navigation > a.active {
-  background: transparent;
 }
 .navigation > a {
   overflow: hidden;
@@ -304,15 +270,13 @@
   padding-inline: clamp(24px, 3.2vw, 64px);
   column-gap: clamp(16px, 2vw, 38px);
 }
-@media (max-width: 1199px) and (min-width: 1000px) {
-  .site-header .navigation a {
-    padding-inline: 11px;
+/* Small laptops: the menu stays halfway between the logo and the tools. */
+@media (min-width: 1000px) and (max-width: 1320px) {
+  .site-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
-}
-@media (min-width: 1000px) and (max-width: 1300px) {
-  .site-header .navigation > a {
-    padding-inline: clamp(5px, 2vw - 15px, 11px);
-    font-size: 13px;
+  .site-header .navigation {
+    --pad: clamp(5px, 2vw - 15px, 13px);
   }
 }
 @media (max-width: 1199px) and (min-width: 1000px) {
@@ -321,11 +285,6 @@
   }
   .site-header .resume-link {
     padding-inline: 11px;
-  }
-}
-@media (min-width: 1000px) and (max-width: 1100px) {
-  .site-header .navigation {
-    left: calc(34vw - 374px);
   }
 }
 @media (max-width: 999px) {
@@ -348,6 +307,7 @@
     flex-direction: column;
     justify-content: center;
     gap: 6px;
+    margin-left: 6px;
   }
   .menu-toggle span {
     width: 21px;
@@ -385,7 +345,6 @@
   }
   .site-header .header-actions .launcher {
     padding: 0;
-    background: none;
   }
 }
 @media (max-width: 760px) {
@@ -415,7 +374,7 @@
     gap: 6px;
   }
   .site-header .resume-link {
-    padding-inline: 10px;
+    margin-left: 0;
   }
   .site-header .language-switch {
     min-width: 44px;
@@ -427,6 +386,7 @@
   .site-header .menu-toggle {
     width: 44px;
     height: 44px;
+    margin-left: 0;
   }
   .site-header .navigation.open .nav-actions {
     display: grid;
@@ -447,16 +407,12 @@
     min-height: 46px;
     height: 46px;
     padding: 0 8px;
-    border: 0;
+    border: 1px solid var(--line);
     color: var(--text);
-    background: color-mix(in srgb, var(--text) 7%, transparent);
     font-size: 14px;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
-  }
-  .site-header .navigation .nav-actions > .resume-link {
-    background: color-mix(in srgb, var(--blue) 15%, transparent);
   }
   .site-header .navigation .nav-actions svg {
     display: block;
@@ -480,9 +436,6 @@
   .site-header .header-actions > .resume-link span {
     display: inline;
   }
-  .site-header .navigation.open .nav-actions > .resume-link {
-    display: none;
-  }
   .site-header .logo-mark {
     width: min(31vw, 135px);
   }
@@ -490,12 +443,6 @@
 @media (max-width: 370px) {
   .site-header {
     padding-inline: 12px;
-  }
-  .resume-link svg {
-    display: none;
-  }
-  .site-header .resume-link {
-    padding-inline: 8px;
   }
   .site-header .header-actions > .resume-link {
     width: 40px;
@@ -511,11 +458,6 @@
     display: block;
     width: 18px;
     height: 18px;
-  }
-}
-@media (max-width: 359px) {
-  .site-header .navigation .nav-actions > .resume-link {
-    grid-column: 1 / -1;
   }
 }
 
