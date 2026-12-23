@@ -42,4 +42,4 @@ Build de produção e sintaxe JavaScript; validação de links locais, âncoras,
 
 ## Versão em inglês
 
-`en.html` contém a tradução integral do site; `scripts/i18n.js` traduz os controles e a galeria. O currículo inglês segue a mesma página única e a formatação do português. Os dois DOCX foram exportados pelo Word e todas as páginas dos PDFs foram inspecionadas. O idioma da página determina qual currículo é baixado.
+A tradução integral do site fica em `index.html`, ao lado do português; `scripts/i18n.js` traduz os controles e a galeria. O currículo inglês segue a mesma página única e a formatação do português. Os dois DOCX foram exportados pelo Word e todas as páginas dos PDFs foram inspecionadas. O idioma da página determina qual currículo se abre.

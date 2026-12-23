@@ -716,7 +716,9 @@ function initializeMotion() {
       scrollTrigger: {
         trigger: laptop,
         start: "top bottom",
-        end: () => settleAt(laptop, 0.55),
+        // Straight as soon as all of it is in view, so it never rests half turned.
+        end: () =>
+          settleAt(laptop, 0.9 - laptop.offsetHeight / 2 / innerHeight),
         scrub: 0.6,
       },
     });

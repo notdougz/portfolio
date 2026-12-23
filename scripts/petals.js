@@ -583,6 +583,7 @@ const RAIN = [
 
 function artImage(file) {
   const image = new Image();
+  image.loading = "lazy";
   image.src = `assets/flor/${file}.webp`;
   image.alt = "";
   image.decoding = "async";

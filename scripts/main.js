@@ -1,6 +1,7 @@
 import "./projects.js";
 import "./life.js";
 import "./interactions.js";
+import "./visits.js";
 import { openCurtain } from "./curtain.js";
 import { t } from "./i18n.js";
 import { anchorTop, scrollToPosition } from "./scroll.js";
@@ -110,15 +111,15 @@ const galleries = {
     title: "Sistema de agendamentos",
     code: "https://github.com/notdougz/projeto-barbearia",
     images: [
-      ["dashboard.png", "Visão geral do dashboard"],
-      ["agendamentos.png", "Calendário de agendamentos"],
-      ["lista-clientes.png", "Gestão de clientes"],
-      ["servicos.png", "Gestão de serviços"],
-      ["financeiro.png", "Painel financeiro"],
-      ["cadastro-cliente.png", "Cadastro de clientes"],
-      ["previsao-chegada.png", "Notificação de previsão de chegada"],
-      ["mobile.png", "Interface no celular"],
-      ["login.png", "Tela de login"],
+      ["dashboard.webp", "Visão geral do dashboard"],
+      ["agendamentos.webp", "Calendário de agendamentos"],
+      ["lista-clientes.webp", "Gestão de clientes"],
+      ["servicos.webp", "Gestão de serviços"],
+      ["financeiro.webp", "Painel financeiro"],
+      ["cadastro-cliente.webp", "Cadastro de clientes"],
+      ["previsao-chegada.webp", "Notificação de previsão de chegada"],
+      ["mobile.webp", "Interface no celular"],
+      ["login.webp", "Tela de login"],
     ],
   },
   tarefas: {

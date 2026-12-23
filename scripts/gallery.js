@@ -5,9 +5,9 @@ import { t } from "./i18n.js";
 export function openGallery(gallery, opener) {
   const dataSource = gallery.images.map(([file, description]) => {
     const [width, height] =
-      file === "mobile.png"
+      file === "mobile.webp"
         ? [383, 836]
-        : [file === "previsao-chegada.png" ? 1918 : 1920, 1080];
+        : [file === "previsao-chegada.webp" ? 1918 : 1920, 1080];
     return { src: `assets/${file}`, width, height, alt: t(description) };
   });
   const viewer = new PhotoSwipe({
