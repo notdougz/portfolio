@@ -58,7 +58,8 @@
 }
 .choices {
   padding: 12px;
-  max-height: 55svh;
+  /* All the shortcuts fit from 768px of height up. */
+  max-height: min(62svh, 460px);
   overflow: auto;
   overscroll-behavior: contain;
 }

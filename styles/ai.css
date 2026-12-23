@@ -165,9 +165,25 @@
   border-block: 1px solid var(--line);
 }
 .ai-more summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   cursor: pointer;
   font-weight: 650;
   padding: 18px 0;
+  list-style: none;
+}
+.ai-more summary::-webkit-details-marker {
+  display: none;
+}
+.ai-more summary svg {
+  width: 17px;
+  height: 17px;
+  color: var(--blue);
+  transition: transform var(--duration-ui) var(--ease-ui);
+}
+.ai-more[open] summary svg {
+  transform: rotate(180deg);
 }
 .ai-more .ai-capabilities {
   display: grid;
@@ -199,6 +215,7 @@
   border-color: currentColor;
 }
 .chooser .replay {
+  min-width: 44px;
   margin-left: auto;
   font-size: 24px;
   line-height: 1;

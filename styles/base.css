@@ -223,7 +223,7 @@ h2 {
 }
 .text-link {
   display: inline-flex;
-  gap: 18px;
+  gap: 8px;
   align-items: center;
   min-height: 44px;
   border-bottom: 1px solid var(--blue);

@@ -44,6 +44,12 @@
   gap: 14px;
   margin-bottom: 26px;
 }
+.contact-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
 .contact-email {
   font-size: clamp(20px, 1.9vw, 28px);
   letter-spacing: -0.035em;
@@ -93,7 +99,7 @@
   min-height: 44px;
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 8px;
 }
 .contact-social svg {
   width: 21px;
@@ -116,7 +122,7 @@
 }
 @media (max-width: 760px) {
   .contact-section {
-    padding-block: 65px 45px;
+    padding-block: 60px 30px;
   }
   .contact-section h2 {
     font-size: clamp(43px, 12vw, 65px);
@@ -132,53 +138,59 @@
   }
   .contact-bottom {
     display: block;
-    margin-top: 30px;
+    margin-top: 24px;
   }
   .contact-actions .button {
     flex: 1 1 100%;
   }
-  .contact-email {
-    font-size: 23px;
+  .contact-actions {
+    margin-bottom: 18px;
   }
+  .contact-address {
+    column-gap: 14px;
+  }
+  .contact-email {
+    font-size: 19px;
+  }
+  /* One row each for the links and the footer, so the flower is still whole at
+     the end of the page. */
   .contact-social {
-    margin-top: 22px;
-    gap: 0 28px;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 0 14px;
   }
   .contact-social a {
-    gap: 10px;
-  }
-}
-
-@media (max-width: 760px) {
-  .site-footer {
-    flex-wrap: wrap;
-    gap: 10px 20px;
-    padding-block: 20px;
-  }
-}
-
-.site-footer {
-  padding-top: 34px;
-  padding-bottom: 34px;
-}
-@media (max-width: 760px) {
-  .site-footer .back-to-top {
-    width: 100%;
+    font-size: 15px;
+    gap: 9px;
   }
   .contact-social svg {
     width: 19px;
     height: 19px;
   }
-  .site-footer p {
-    font-size: 13px;
+}
+
+.site-footer {
+  padding-block: 34px;
+}
+@media (max-width: 760px) {
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding-block: 8px;
+    white-space: nowrap;
+  }
+  /* The header, with the same logo, is always on the screen. */
+  .site-footer .logo {
+    display: none;
   }
   /* Phones: the contact title fits beside the flower, without the arrow. */
   .contact-section h2 a span[aria-hidden="true"] {
     display: none;
   }
 }
-@media (max-width: 370px) {
-  .contact-email {
-    font-size: 21px;
+@media (max-width: 350px) {
+  .contact-social {
+    justify-content: start;
+    column-gap: 28px;
   }
 }

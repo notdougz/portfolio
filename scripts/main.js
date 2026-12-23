@@ -235,11 +235,11 @@ document.querySelector(".copy-email").addEventListener("click", async () => {
   status.classList.add("copy-toast");
   try {
     await navigator.clipboard.writeText("doug.dev@hotmail.com");
-    button.querySelector("span").textContent = t("E-mail copiado ✓");
+    button.querySelector("span").textContent = t("Copiado ✓");
     status.textContent = t("E-mail copiado para a área de transferência.");
     copyTimer = setTimeout(() => {
       status.classList.remove("is-visible");
-      button.querySelector("span").textContent = t("Copiar e-mail");
+      button.querySelector("span").textContent = t("Copiar");
     }, 4500);
   } catch {
     status.classList.remove("sr-only");

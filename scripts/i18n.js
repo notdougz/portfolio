@@ -1,6 +1,6 @@
 const english = document.documentElement.lang === "en";
 const messages = {
-  "Copiar e-mail": "Copy email",
+  Copiar: "Copy",
   "Fechar galeria": "Close gallery",
   "Ampliar ou reduzir imagem": "Zoom in or out",
   "Imagem anterior": "Previous image",
@@ -25,7 +25,7 @@ const messages = {
   "Interface no celular": "Mobile interface",
   "Lista de tarefas do usuário": "User task list",
   "Login e cadastro": "Login and registration",
-  "E-mail copiado ✓": "Email copied ✓",
+  "Copiado ✓": "Copied ✓",
   "E-mail copiado para a área de transferência.": "Email copied to clipboard.",
   "Selecione e copie: doug.dev@hotmail.com":
     "Select and copy: doug.dev@hotmail.com",

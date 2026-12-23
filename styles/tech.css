@@ -94,8 +94,11 @@
   padding-inline: 0.32em;
   font: 800 clamp(42px, 6.2vw, 92px) / 1 var(--display);
   letter-spacing: -0.045em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--subtle);
+  /* Outlined: the fill, in the background color, hides the inner half of the
+     stroke, where the letter shapes overlap. */
+  color: var(--bg);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px var(--subtle);
   transition:
     color 0.35s var(--ease-ui),
     -webkit-text-stroke-color 0.35s var(--ease-ui);
