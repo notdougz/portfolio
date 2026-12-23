@@ -3935,6 +3935,11 @@ body {
     max-width: 640px;
     padding-inline: 4%;
   }
+  /* The keyboard leans towards the reader, below the screen: this is its room, so it
+     never covers the project's name. */
+  .laptop-body {
+    margin-bottom: max(11%, calc(41% - 90px));
+  }
   .laptop-lid {
     border-radius: 12px 12px 6px 6px;
   }
