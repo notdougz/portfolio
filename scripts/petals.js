@@ -35,6 +35,24 @@ function createPetal(parent, { shape, tone, size, left, top, className = "" }) {
 const vh = (value) => () => (innerHeight * value) / 100;
 const vw = (value) => () => (innerWidth * value) / 100;
 
+// Margens livres ao lado do texto. À direita, o meio do respiro da página (ou rente
+// ao texto, quando ele é estreito); à esquerda, por fora dos ícones sociais.
+const MARGIN = {
+  left: "calc(2.4% + 8px - var(--petal-size))",
+  right:
+    "max(100% - var(--gutter), 100% - (var(--gutter) + var(--petal-size)) / 2)",
+};
+
+// Um trecho da página por onde uma pétala passa entre os textos. Sobe junto com eles,
+// não ocupa espaço e corta o que sai pelas bordas da tela.
+function createStrip(next, name) {
+  const strip = document.createElement("div");
+  strip.className = `petal-strip petal-strip-${name}`;
+  strip.setAttribute("aria-hidden", "true");
+  next.before(strip);
+  return strip;
+}
+
 // As pétalas que viajam com a leitura. Cada uma só existe no seu trecho do scroll,
 // então nunca há mais de três na tela ao mesmo tempo.
 function wanderingPetals(layer, mobile) {
@@ -51,7 +69,7 @@ function wanderingPetals(layer, mobile) {
       shape: "open",
       tone: "bordo",
       size: `${64 * scale}px`,
-      left: mobile ? "94%" : "92.5%",
+      left: mobile ? "94%" : MARGIN.right,
       top: "62%",
     });
     animations.push(
@@ -70,7 +88,7 @@ function wanderingPetals(layer, mobile) {
           { y: vh(22), x: 0, rotation: -18, rotationY: 0, autoAlpha: 0 },
           {
             y: vh(-8),
-            x: vw(-1.5),
+            x: vw(-0.5),
             rotation: 34,
             rotationY: 42,
             autoAlpha: 0.9 * peak,
@@ -98,7 +116,7 @@ function wanderingPetals(layer, mobile) {
       tone: "vinho",
       size: `${46 * scale}px`,
       // No celular a trilha da experiência ocupa a margem esquerda.
-      left: mobile ? "93%" : "3.2%",
+      left: mobile ? "93%" : MARGIN.left,
       top: "16%",
     });
     animations.push(
@@ -117,7 +135,7 @@ function wanderingPetals(layer, mobile) {
           { y: vh(-6), x: 0, rotation: 140, rotationX: 0, autoAlpha: 0 },
           {
             y: vh(12),
-            x: vw(0.8),
+            x: vw(0.3),
             rotation: 190,
             rotationX: 40,
             autoAlpha: 0.8 * peak,
@@ -127,7 +145,7 @@ function wanderingPetals(layer, mobile) {
         )
         .to(petal, {
           y: vh(34),
-          x: vw(-0.6),
+          x: vw(-0.3),
           rotation: 250,
           rotationX: 10,
           ease: "sine.inOut",
@@ -143,22 +161,25 @@ function wanderingPetals(layer, mobile) {
     );
   }
 
-  // 3. Entre a IA e os projetos: uma pétala atravessa a tela num arco longo.
-  const crossing = document.querySelector(".projects-section");
-  if (crossing) {
-    const petal = createPetal(layer, {
+  // 3. Entre a IA e os projetos: uma pétala atravessa a tela num arco longo, pelo vão
+  // acima da faixa de tecnologias.
+  const band = document.querySelector(".stack-marquee");
+  if (band) {
+    const strip = createStrip(band, "crossing");
+    const arc = (ratio) => () => strip.clientHeight * ratio;
+    const petal = createPetal(strip, {
       shape: "open",
       tone: "rubro",
       size: `${40 * scale}px`,
       left: "100%",
-      top: mobile ? "30%" : "22%",
+      top: "calc(50% - var(--petal-size) / 2)",
       className: "petal-crossing",
     });
     animations.push(
       gsap
         .timeline({
           scrollTrigger: {
-            trigger: crossing,
+            trigger: band,
             start: "top bottom",
             end: "top 15%",
             scrub: scrub * 1.4,
@@ -171,10 +192,10 @@ function wanderingPetals(layer, mobile) {
           {
             keyframes: {
               x: [vw(4), vw(-30), vw(-62), vw(-108)],
-              y: [0, vh(9), vh(5), vh(20)],
+              y: [0, arc(0.18), arc(-0.18), arc(0.18)],
               rotation: [-40, 30, 120, 210],
               rotationY: [0, 50, -40, 30],
-              autoAlpha: [0, 0.55 * peak, 0.55 * peak, 0],
+              autoAlpha: [0, 0.85 * peak, 0.85 * peak, 0],
               easeEach: "sine.inOut",
             },
             ease: "none",
@@ -190,7 +211,7 @@ function wanderingPetals(layer, mobile) {
       shape: "cupped",
       tone: "bordo",
       size: `${52 * scale}px`,
-      left: "93%",
+      left: MARGIN.right,
       top: "10%",
     });
     animations.push(
@@ -209,7 +230,7 @@ function wanderingPetals(layer, mobile) {
           { y: 0, x: 0, rotation: 20, rotationY: 0, autoAlpha: 0 },
           {
             y: vh(20),
-            x: vw(-1.2),
+            x: vw(-0.5),
             rotation: 70,
             rotationY: 48,
             autoAlpha: 0.85 * peak,
@@ -219,7 +240,7 @@ function wanderingPetals(layer, mobile) {
         )
         .to(petal, {
           y: vh(52),
-          x: vw(0.6),
+          x: vw(0.3),
           rotation: 150,
           rotationY: -24,
           ease: "sine.inOut",
@@ -235,28 +256,34 @@ function wanderingPetals(layer, mobile) {
     );
   }
 
-  // 5. Formação: a pétala se aproxima do título, cresce, desfoca e some.
+  // 5. Formação: a pétala se aproxima do título, cresce, desfoca e some. No celular
+  // não há espaço livre ao lado dele.
   const education = document.querySelector(".education-section");
   const educationTitle = education?.querySelector("h2");
-  if (education && educationTitle) {
-    const petal = createPetal(layer, {
+  if (educationTitle && !mobile) {
+    const strip = createStrip(
+      education.querySelector(".education-heading"),
+      "approach",
+    );
+    const petal = createPetal(strip, {
       shape: "open",
       tone: "vinho",
       size: `${50 * scale}px`,
-      left: mobile ? "90%" : "86%",
-      top: "48%",
+      left: "86%",
+      top: "0%",
       className: "petal-approach",
     });
     // Distância até perto do título, medida a cada refresh.
-    const toward = (axis) => () => {
-      const box = petal.getBoundingClientRect();
-      const title = educationTitle.getBoundingClientRect();
-      const currentX = gsap.getProperty(petal, "x");
-      const originX = box.left - currentX + box.width / 2;
-      return axis === "x"
-        ? Math.min(0, title.right + innerWidth * 0.04 - originX)
-        : -innerHeight * 0.12;
+    const toward = () => {
+      const target = educationTitle.offsetLeft + educationTitle.offsetWidth;
+      return Math.min(0, target + innerWidth * 0.04 - petal.offsetLeft);
     };
+    // Na altura do meio do título, um pouco acima ou abaixo.
+    const beside = (shift) => () =>
+      educationTitle.offsetTop -
+      strip.offsetTop +
+      (educationTitle.offsetHeight - petal.offsetHeight) / 2 +
+      shift;
     animations.push(
       gsap
         .timeline({
@@ -272,7 +299,7 @@ function wanderingPetals(layer, mobile) {
           petal,
           {
             x: 0,
-            y: vh(10),
+            y: beside(34),
             scale: 0.7,
             rotation: -10,
             rotationX: 0,
@@ -280,8 +307,8 @@ function wanderingPetals(layer, mobile) {
             filter: "blur(0px)",
           },
           {
-            x: () => toward("x")() * 0.55,
-            y: vh(-2),
+            x: () => toward() * 0.55,
+            y: beside(-12),
             scale: 1,
             rotation: 24,
             rotationX: 25,
@@ -291,9 +318,9 @@ function wanderingPetals(layer, mobile) {
           },
         )
         .to(petal, {
-          x: toward("x"),
-          y: toward("y"),
-          scale: mobile ? 1.8 : 2.4,
+          x: toward,
+          y: beside(0),
+          scale: 2,
           rotation: 62,
           rotationX: 60,
           autoAlpha: 0,
@@ -307,17 +334,17 @@ function wanderingPetals(layer, mobile) {
   // Mais algumas pétalas que descem devagar pelas margens, com parallax.
   // prettier-ignore
   const drifters = [
-    { selector: ".about-section", shape: "cupped", tone: "rubro", size: 40, left: "5%", from: 10, to: 80, spin: -180 },
-    { selector: ".experience-section", shape: "open", tone: "bordo", size: 38, left: "90%", from: 30, to: 90, spin: -140, desktop: true },
-    { selector: ".ai-section", shape: "open", tone: "rubro", size: 48, left: "94%", from: -10, to: 70, spin: 160 },
-    { selector: ".ai-section", shape: "cupped", tone: "vinho", size: 34, left: "3%", from: 20, to: 95, spin: 220, desktop: true },
-    { selector: ".projects-section", shape: "open", tone: "bordo", size: 42, left: "95%", from: 5, to: 75, spin: -200, desktop: true },
-    { selector: ".tech-section", shape: "open", tone: "rubro", size: 36, left: "4%", from: 0, to: 70, spin: 170 },
-    { selector: ".education-section", shape: "cupped", tone: "rubro", size: 42, left: "4%", from: -20, to: 60, spin: 200 },
-    { selector: ".education-section", shape: "open", tone: "vinho", size: 34, left: "93%", from: 10, to: 85, spin: -160 },
+    { selector: ".about-section", shape: "cupped", tone: "rubro", size: 40, side: "left", from: 10, to: 80, spin: -180 },
+    { selector: ".experience-section", shape: "open", tone: "bordo", size: 38, side: "right", from: 30, to: 90, spin: -140, desktop: true },
+    { selector: ".ai-section", shape: "open", tone: "rubro", size: 48, side: "right", from: -10, to: 70, spin: 160 },
+    { selector: ".ai-section", shape: "cupped", tone: "vinho", size: 34, side: "left", from: 20, to: 95, spin: 220, desktop: true },
+    { selector: ".projects-section", shape: "open", tone: "bordo", size: 42, side: "right", from: 5, to: 75, spin: -200, desktop: true },
+    { selector: ".tech-section", shape: "open", tone: "rubro", size: 36, side: "left", from: 0, to: 70, spin: 170 },
+    { selector: ".education-section", shape: "cupped", tone: "rubro", size: 42, side: "left", from: -20, to: 60, spin: 200 },
+    { selector: ".education-section", shape: "open", tone: "vinho", size: 34, side: "right", from: 10, to: 85, spin: -160 },
   ];
   drifters.forEach(
-    ({ selector, shape, tone, size, left, from, to, spin, desktop }) => {
+    ({ selector, shape, tone, size, side, from, to, spin, desktop }) => {
       const section = document.querySelector(selector);
       if (!section || (desktop && mobile)) return;
       const petal = createPetal(layer, {
@@ -325,7 +352,7 @@ function wanderingPetals(layer, mobile) {
         tone,
         size: `${size * scale}px`,
         // No celular as pétalas ficam rentes à borda, quase fora da tela, sem cobrir o texto.
-        left: mobile ? (parseFloat(left) > 50 ? "95%" : "-3%") : left,
+        left: mobile ? (side === "right" ? "95%" : "-3%") : MARGIN[side],
         top: "0%",
       });
       animations.push(
@@ -335,7 +362,7 @@ function wanderingPetals(layer, mobile) {
           {
             keyframes: {
               y: [vh(from), vh((from + to) / 2), vh(to)],
-              x: [0, vw(-1.6), vw(0.8)],
+              x: [0, vw(-0.5), vw(0.3)],
               rotation: [0, spin * 0.55, spin],
               rotationY: [0, 55, -20],
               autoAlpha: [0, 0.8 * peak, 0],
@@ -486,7 +513,9 @@ function fallingPetals(layer, mobile) {
 // página corre rápido e voltam ao normal quando ela para.
 function reactToSpeed(mobile) {
   const inner = [
-    ...document.querySelectorAll(".petal-layer .petal img, .flower-rain img"),
+    ...document.querySelectorAll(
+      ".petal-layer .petal img, .petal-strip img, .flower-rain img",
+    ),
   ];
   if (!inner.length) return;
   const limit = mobile ? 18 : 32;
@@ -953,6 +982,7 @@ function init() {
         document.body.append(layer);
         created.push(layer);
         wanderingPetals(layer, mobile);
+        created.push(...document.querySelectorAll(".petal-strip"));
         stopFalling = fallingPetals(layer, mobile);
         if (flowerParts) animateFlower(flowerParts);
         reactToSpeed(mobile);
