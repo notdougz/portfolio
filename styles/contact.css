@@ -28,9 +28,11 @@
 }
 .contact-bottom {
   display: flex;
-  align-items: start;
+  /* The links share the row of the e-mail, below the flower. */
+  flex-wrap: wrap;
+  align-items: end;
   justify-content: space-between;
-  gap: 40px;
+  gap: 25px 40px;
   margin-top: 45px;
 }
 .contact-bottom > div:first-child {
@@ -114,10 +116,6 @@
 @media (max-width: 999px) {
   .contact-section {
     padding-block: 80px;
-  }
-  .contact-bottom {
-    gap: 25px;
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 760px) {
