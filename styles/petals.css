@@ -149,8 +149,10 @@
 }
 
 /* As pétalas que caem com a leitura ficam suaves, sem competir com o texto. */
+/* Só a opacidade as mostra e esconde: o quickSetter não aceita autoAlpha. */
 .petal-falling {
   left: 0;
   top: 0;
+  visibility: visible;
   filter: blur(0.4px);
 }
