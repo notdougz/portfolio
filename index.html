@@ -1556,13 +1556,8 @@
               >
                 <rect x="8" y="8" width="12" height="12" rx="2"></rect>
                 <path d="M16 8V4H4v12h4"></path></svg
-              ><span>[[Copiar e-mail||Copy email]]</span></button
-            ><span
-              class="sr-only"
-              id="copy-status"
-              role="status"
-              aria-live="polite"
-            ></span>
+              ><span>[[Copiar e-mail||Copy email]]</span>
+            </button>
           </div>
           <div class="contact-social">
             <a
@@ -1698,6 +1693,14 @@
         >[[Voltar ao topo||Back to top]] <span aria-hidden="true">↑</span></a
       >
     </footer>
+    <!-- Outside the sections: they animate with transform, which would anchor the
+         fixed notice to them instead of the window. -->
+    <span
+      class="sr-only"
+      id="copy-status"
+      role="status"
+      aria-live="polite"
+    ></span>
     <dialog id="project-dialog" aria-labelledby="gallery-title">
       <div class="dialog-header">
         <div>
