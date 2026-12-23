@@ -85,6 +85,9 @@ function updateScroll() {
   let current = "";
   for (const section of sections)
     if (section.getBoundingClientRect().top <= 180) current = "#" + section.id;
+  // On tall screens the last section never reaches the top: it is the end of the page.
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4)
+    current = "#" + sections.at(-1).id;
   for (const link of navLinks) {
     const active = link.getAttribute("href") === current;
     link.classList.toggle("active", active);

@@ -12,6 +12,7 @@
 }
 .education-cards article {
   display: grid;
+  align-content: start;
   grid-template-columns: 38px 1fr;
   gap: 24px;
   background: transparent;

@@ -29,14 +29,8 @@ export function anchorTop(target) {
   const header = document.querySelector(".site-header")?.offsetHeight || 78;
   const top = documentTop(target);
   if (target.querySelector(".project-pin")) {
-    const pinned = target.classList.contains("is-pinned");
-    const offset = pinned
-      ? parseFloat(target.style.getPropertyValue("--project-offset"))
-      : header + 20;
-    return Math.max(
-      0,
-      top + parseFloat(getComputedStyle(target).paddingTop) - offset,
-    );
+    const padding = parseFloat(getComputedStyle(target).paddingTop);
+    return Math.max(0, top + padding - header - 20);
   }
   const content = target.querySelector(".section-kicker, h2") || target;
   return Math.max(0, documentTop(content) - header - 20);

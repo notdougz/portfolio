@@ -216,6 +216,7 @@
 }
 .launcher kbd {
   font: 500 13px var(--mono);
+  white-space: nowrap;
 }
 .launcher:hover {
   color: var(--blue);
@@ -284,7 +285,7 @@
     animation: none;
   }
 }
-@media (max-width: 1250px) {
+@media (max-width: 1320px) {
   .launcher kbd {
     display: none;
   }
