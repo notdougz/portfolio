@@ -174,7 +174,7 @@ function initializeMotion() {
         })
         .from(row.querySelector(".experience-company"), {
           x: -70,
-          autoAlpha: 0,
+          opacity: 0,
           duration: 0.85,
           ease: "power3.out",
         })
@@ -183,7 +183,7 @@ function initializeMotion() {
           {
             y: 50,
             scale: 0.8,
-            autoAlpha: 0,
+            opacity: 0,
             duration: 0.85,
             ease: "back.out(1.7)",
           },
@@ -195,7 +195,7 @@ function initializeMotion() {
           ),
           {
             x: 70,
-            autoAlpha: 0,
+            opacity: 0,
             duration: 0.75,
             stagger: 0.08,
             ease: "power3.out",
@@ -227,13 +227,27 @@ function initializeMotion() {
     }
     const contactTitle = document.querySelector("#contact-title");
     if (contactTitle) {
+      const linkName = contactTitle
+        .querySelector("a")
+        ?.firstChild.textContent.trim();
       SplitText.create(contactTitle, {
         type: "lines,chars",
         mask: "lines",
         linesClass: "split-line",
         autoSplit: true,
-        onSplit: (self) =>
-          gsap.from(self.chars, {
+        onSplit: (self) => {
+          // The split leaves an empty copy of the link on the previous line and
+          // hides the real one from screen readers: keep one link, with a name.
+          for (const link of contactTitle.querySelectorAll("a")) {
+            if (!link.textContent) {
+              link.remove();
+              continue;
+            }
+            link.setAttribute("aria-label", linkName);
+            link.closest(".split-line-mask").removeAttribute("aria-hidden");
+            link.closest(".split-line").removeAttribute("aria-hidden");
+          }
+          return gsap.from(self.chars, {
             yPercent: 120,
             duration: 1.1,
             stagger: 0.028,
@@ -243,7 +257,8 @@ function initializeMotion() {
               start: "top 90%",
               once: true,
             },
-          }),
+          });
+        },
       });
     }
     for (const grid of document.querySelectorAll(".services-grid")) {
@@ -274,20 +289,27 @@ function initializeMotion() {
     }
 
     // Magnetic controls (x/y driven by the pointer) are revealed through their parents.
-    const blocks = gsap.utils.toArray(
-      [
-        ".about-copy > :not(h2)",
-        ".section-heading > .section-kicker",
-        ".ai-heading > :not(h2):not(.text-link)",
-        ".tech-group > h3",
-        ".education-heading > :not(h2)",
-        ".education-cards > article",
-        ".previous-experience > summary",
-        ".contact-intro",
-        ".contact-bottom > *",
-      ].join(","),
-    );
-    gsap.set(blocks, { autoAlpha: 0, y: 64 });
+    const blockSelector = [
+      ".about-copy > :not(h2)",
+      ".section-heading > .section-kicker",
+      ".ai-heading > :not(h2):not(.text-link)",
+      ".tech-group > h3",
+      ".education-heading > :not(h2)",
+      ".education-cards > article",
+      ".previous-experience > summary",
+      ".contact-intro",
+      ".contact-bottom > *",
+    ].join(",");
+    const blocks = gsap.utils.toArray(blockSelector);
+    // Opacity alone keeps the links reachable by keyboard and screen readers.
+    gsap.set(blocks, { opacity: 0, y: 64 });
+    // Tab may land on a block before the scroll reveals it.
+    const revealFocused = (event) => {
+      const block = event.target.closest(blockSelector);
+      if (block) gsap.set(block, { opacity: 1, y: 0, overwrite: true });
+    };
+    document.addEventListener("focusin", revealFocused);
+    cleanups.push(() => document.removeEventListener("focusin", revealFocused));
     ScrollTrigger.batch(blocks, {
       start: "top 92%",
       onEnter: (batch) => {
@@ -300,11 +322,11 @@ function initializeMotion() {
         });
         const skipped = batch.filter((block) => !onScreen.includes(block));
         if (skipped.length) {
-          gsap.set(skipped, { autoAlpha: 1, y: 0, overwrite: true });
+          gsap.set(skipped, { opacity: 1, y: 0, overwrite: true });
         }
         if (!onScreen.length) return;
         gsap.to(onScreen, {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
           duration: 0.95,
           stagger: 0.1,
@@ -314,7 +336,7 @@ function initializeMotion() {
       },
       onLeaveBack: (batch) =>
         gsap.to(batch, {
-          autoAlpha: 0,
+          opacity: 0,
           y: 64,
           duration: 0.4,
           stagger: 0.04,
