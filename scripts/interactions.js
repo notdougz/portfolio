@@ -327,7 +327,7 @@ const keys = all(".tech-item").map((li) => {
   return button;
 });
 keys[0].click();
-// Shared command, resume and error dialog.
+// Shared command and error dialog.
 const layer = add(document.body, "dialog", "palette");
 layer.dataset.lenisPrevent = "";
 const launch = add(
@@ -352,41 +352,12 @@ function open(html, style = "") {
   if (!layer.open) layer.showModal();
   layer.setAttribute(
     "aria-label",
-    style === "cv"
-      ? t("Currículo", "Resume")
-      : style === "notfound"
-        ? "404"
-        : launch.ariaLabel,
+    style === "notfound" ? "404" : launch.ariaLabel,
   );
 }
 layer.onclick = (e) => {
   if (e.target === layer) close();
 };
-const cv = (eng = en) => {
-  let path = "/assets/Douglas_Oliveira" + (eng ? "_EN" : "") + ".pdf";
-  open(
-    '<div class="cvbar"><strong>' +
-      t("Currículo", "Resume") +
-      '</strong><button>PT / EN</button><a href="' +
-      path +
-      '" download>' +
-      t("Baixar PDF ↓", "Save PDF ↓") +
-      '</a></div><div class="docpage"><img src="/assets/resume' +
-      (eng ? "_EN" : "") +
-      '.png" alt="' +
-      t("Currículo de Douglas Oliveira", "Douglas Oliveira’s resume") +
-      '"></div>',
-    "cv",
-  );
-  layer.querySelector(".cvbar button").onclick = () => cv(!eng);
-};
-for (const a of all(".resume-link,.contact-social a[download]"))
-  a.addEventListener("click", (e) => {
-    if (!e.metaKey && !e.ctrlKey) {
-      e.preventDefault();
-      cv();
-    }
-  });
 const lost = () =>
   open(
     '<div class="lost"><b>404</b><img src="/assets/avatar-douglas.webp" alt="Doug"><div class="beam"></div><strong>' +
@@ -407,7 +378,7 @@ const commands = [
   [t("Experimentar IA", "Try AI"), () => go("ia"), "02"],
   [t("Explorar tecnologias", "Explore stack"), () => go("tecnologias"), "03"],
   ["Ultimate Frisbee", () => $(".life-teaser").click(), "04"],
-  [t("Prévia do currículo", "Preview resume"), () => cv(), "PDF"],
+  [t("Currículo", "Resume"), () => $(".resume-link").click(), "PDF"],
   [
     t("Alternar tema", "Change theme"),
     () => $(".header-actions .theme-toggle").click(),
@@ -512,5 +483,3 @@ launch.addEventListener("click", () => {
   }
 });
 if (location.hash === "#404") lost();
-for (const link of all(".header-actions .resume-link"))
-  link.ariaLabel = t("Prévia do currículo", "Preview resume");

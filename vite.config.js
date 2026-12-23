@@ -37,15 +37,7 @@ export default defineConfig({
       name: "public-files",
       closeBundle() {
         cpSync("assets", "dist/assets", { recursive: true });
-        for (const file of [
-          "404.html",
-          "about.html",
-          "projects.html",
-          "curriculo.html",
-          "robots.txt",
-          "sitemap.xml",
-        ])
-          cpSync(file, `dist/${file}`);
+        cpSync("404.html", "dist/404.html");
       },
     },
   ],

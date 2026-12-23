@@ -1,6 +1,7 @@
 import "./projects.js";
 import "./life.js";
 import "./interactions.js";
+import "./visits.js";
 import { openCurtain } from "./curtain.js";
 import { t } from "./i18n.js";
 import { anchorTop, scrollToPosition } from "./scroll.js";

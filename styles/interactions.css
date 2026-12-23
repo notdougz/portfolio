@@ -288,23 +288,6 @@
   color: var(--muted);
   border-top: 1px solid var(--line);
 }
-dialog.cv {
-  width: min(850px, 96vw);
-  height: 90svh;
-}
-.cvbar {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  height: 66px;
-  padding: 0 60px 0 18px;
-  font-size: 15px;
-}
-.cvbar a {
-  color: var(--blue);
-  margin-left: auto;
-}
-
 .lost {
   position: relative;
   display: grid;
@@ -405,10 +388,6 @@ dialog.cv {
   }
   .greeting-pop {
     top: 28%;
-  }
-  .cvbar {
-    gap: 6px;
-    font-size: 13px;
   }
 }
 @media (max-width: 370px) {
@@ -602,17 +581,6 @@ dialog.cv {
       rotate: -4deg;
     }
   }
-}
-.docpage {
-  height: calc(100% - 66px);
-  background: var(--surface);
-  padding: 12px;
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-.docpage img {
-  width: 100%;
-  box-shadow: 0 5px 18px #09162a12;
 }
 .mote {
   position: absolute;
