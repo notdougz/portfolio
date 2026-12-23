@@ -67,8 +67,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link
       rel="preload"
-      href="assets/avatar-douglas.webp"
       as="image"
+      imagesrcset="assets/avatar-douglas-512.webp 512w, assets/avatar-douglas-800.webp 800w, assets/avatar-douglas.webp 1024w"
+      imagesizes="(max-width: 999px) min(67vw, 31svh, 330px), min(39vw, 53svh, 520px)"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="styles/style.css" />
@@ -249,6 +250,8 @@
               <div class="avatar-float">
                 <img
                   src="assets/avatar-douglas.webp"
+                  srcset="assets/avatar-douglas-512.webp 512w, assets/avatar-douglas-800.webp 800w, assets/avatar-douglas.webp 1024w"
+                  sizes="(max-width: 999px) min(67vw, 31svh, 330px), min(39vw, 53svh, 520px)"
                   width="1024"
                   height="1536"
                   alt="[[Avatar ilustrado de Douglas Oliveira, com cabelo cacheado, barba e camiseta preta||Illustrated avatar of Douglas Oliveira with curly hair, a beard and a black T-shirt]]"
@@ -337,9 +340,9 @@
                 </svg>
                 <span class="life-teaser-photo"
                   ><img
-                    src="assets/Pindorama.jpg"
-                    width="960"
-                    height="1280"
+                    src="assets/pindorama-240.webp"
+                    width="240"
+                    height="320"
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -748,10 +751,10 @@
                   aria-label="[[Ver imagens do sistema de agendamento para barbearia||View barbershop scheduling system screenshots]]"
                 >
                   <img
-                    src="assets/dashboard.png"
+                    src="assets/dashboard-1280.webp"
                     alt="[[Dashboard real do sistema de agendamentos da barbearia||Actual dashboard of the barbershop scheduling system]]"
-                    width="1920"
-                    height="1080"
+                    width="1280"
+                    height="720"
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
@@ -836,10 +839,10 @@
                   aria-label="[[Ver imagens do First API||View First API screenshots]]"
                 >
                   <img
-                    src="assets/tarefas.jpeg"
+                    src="assets/tarefas-1280.webp"
                     alt="[[Interface real do gerenciador de tarefas First API||Actual First API task manager interface]]"
-                    width="1920"
-                    height="1080"
+                    width="1280"
+                    height="720"
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
@@ -931,10 +934,10 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   ><img
-                    src="assets/numero-secreto.webp"
+                    src="assets/numero-secreto-1280.webp"
                     alt="[[Jogo do Número Secreto||Secret Number Game]]"
-                    width="1920"
-                    height="1080"
+                    width="1280"
+                    height="720"
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
@@ -1025,10 +1028,10 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   ><img
-                    src="assets/amigo-secreto.webp"
+                    src="assets/amigo-secreto-1280.webp"
                     alt="[[Interface do sorteio de Amigo Secreto||Secret Santa draw interface]]"
-                    width="1920"
-                    height="1080"
+                    width="1280"
+                    height="720"
                     loading="lazy"
                     decoding="async"
                   /><span class="image-action" aria-hidden="true"
@@ -1692,7 +1695,8 @@
       <div class="gallery-stage">
         <img
           id="gallery-image"
-          src="assets/dashboard.png"
+          loading="lazy"
+          src="assets/dashboard.webp"
           alt="[[Dashboard do sistema de agendamento||Scheduling system dashboard]]"
         />
       </div>

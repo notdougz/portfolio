@@ -1,13 +1,5 @@
 /* Local variable fonts: readable text, expressive titles, quiet metadata. */
 @font-face {
-  font-family: "Bricolage Grotesque";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2")
-    format("woff2");
-}
-@font-face {
   font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 100 900;
@@ -20,8 +12,8 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2")
-    format("woff2");
+  /* Só as letras do português e do inglês: 28 KB em vez de 73. */
+  src: url("fonts/caveat.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrains Mono";
