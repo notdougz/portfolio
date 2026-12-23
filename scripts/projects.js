@@ -24,8 +24,6 @@ const track = laptop.querySelector(".laptop-track");
 const slides = cards.map((card) => {
   const image = card.querySelector(".project-image");
   image.classList.add("laptop-slide");
-  // Off-screen slides still load, so one never slides in blank.
-  image.querySelector("img")?.setAttribute("loading", "eager");
   track.append(image);
   return image;
 });
@@ -173,12 +171,15 @@ setProjectIndex(0);
 
 // The WebGL notebook loads in a quiet moment after the page has loaded, or as
 // the section gets close, whichever comes first, so its setup never competes
-// with the scroll. Without WebGL, or with reduced motion, the CSS notebook stays.
+// with the scroll. Phones and upright tablets keep the CSS notebook, which has
+// the same entrance and spares them 560 KB of code; so do pages without WebGL or
+// with reduced motion.
+const wide = matchMedia("(min-width: 1000px)");
 let mounting = false;
 async function mountNotebook() {
-  if (mounting) return;
+  if (mounting || !wide.matches) return;
   mounting = true;
-  nearby.disconnect();
+  loadSlides();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
     const { mountLaptop3D } = await import("./laptop3d.js");
@@ -193,8 +194,18 @@ async function mountNotebook() {
     laptop3d = null;
   }
 }
+// Off-screen slides load together, so one never slides in blank.
+function loadSlides() {
+  for (const slide of slides)
+    slide.querySelector("img")?.setAttribute("loading", "eager");
+}
 const nearby = new IntersectionObserver(
-  ([entry]) => entry.isIntersecting && mountNotebook(),
+  ([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    loadSlides();
+    mountNotebook();
+  },
   { rootMargin: "1400px 0px" },
 );
 nearby.observe(laptop);
@@ -202,6 +213,7 @@ const whenIdle = (callback) =>
   window.requestIdleCallback
     ? requestIdleCallback(callback, { timeout: 3000 })
     : setTimeout(callback, 1200);
+wide.addEventListener("change", mountNotebook, { signal });
 if (document.readyState === "complete") whenIdle(mountNotebook);
 else addEventListener("load", () => whenIdle(mountNotebook), { once: true });
 
