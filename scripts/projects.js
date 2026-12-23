@@ -42,7 +42,7 @@ picker.setAttribute(
 const shortcuts = cards.map((card, i) => {
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = card.querySelector("h3").textContent;
+  button.textContent = card.dataset.tab;
   button.addEventListener("click", () => goTo(i), { signal });
   picker.append(button);
   return button;

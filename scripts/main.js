@@ -30,9 +30,7 @@ function setTheme(theme) {
     : "#080b10";
 }
 try {
-  setTheme(
-    localStorage.getItem("douglas-theme") === "dark" ? "dark" : "light",
-  );
+  setTheme(localStorage.getItem("douglas-theme") === "dark" ? "dark" : "light");
 } catch {
   setTheme("light");
 }
@@ -106,28 +104,46 @@ addEventListener(
   { passive: true },
 );
 updateScroll();
+// Each image: file, caption, width, height and, when it isn't the gallery's, its code.
 const galleries = {
   barbearia: {
-    title: "Sistema de agendamentos",
+    title: "Gestão de barbearia",
     code: "https://github.com/notdougz/projeto-barbearia",
     images: [
-      ["dashboard.webp", "Visão geral do dashboard"],
-      ["agendamentos.webp", "Calendário de agendamentos"],
-      ["lista-clientes.webp", "Gestão de clientes"],
-      ["servicos.webp", "Gestão de serviços"],
-      ["financeiro.webp", "Painel financeiro"],
-      ["cadastro-cliente.webp", "Cadastro de clientes"],
-      ["previsao-chegada.webp", "Notificação de previsão de chegada"],
-      ["mobile.webp", "Interface no celular"],
-      ["login.webp", "Tela de login"],
+      ["dashboard.webp", "Agenda do dia", 1920, 1080],
+      ["agendamentos.webp", "Calendário de agendamentos", 1957, 1701],
+      ["previsao-chegada.webp", "Aviso de chegada por SMS", 1920, 1081],
+      ["lista-clientes.webp", "Gestão de clientes", 1920, 1080],
+      ["servicos.webp", "Gestão de serviços", 1920, 1080],
+      ["financeiro.webp", "Painel financeiro", 1920, 1080],
+      ["mobile.webp", "Interface no celular", 780, 1688],
     ],
   },
   tarefas: {
-    title: "First API — Gerenciador de tarefas",
+    title: "API de tarefas",
     code: "https://github.com/notdougz/first-api",
     images: [
-      ["tarefas.jpeg", "Lista de tarefas do usuário"],
-      ["login-tarefas.jpeg", "Login e cadastro"],
+      ["tarefas.jpeg", "Lista de tarefas do usuário", 1920, 1080],
+      ["login-tarefas.jpeg", "Login e cadastro", 1920, 1080],
+    ],
+  },
+  outros: {
+    title: "Outros projetos",
+    images: [
+      [
+        "numero-secreto.webp",
+        "Jogo do Número Secreto",
+        1920,
+        1200,
+        "https://github.com/notdougz/jogo-do-numero-secreto",
+      ],
+      [
+        "amigo-secreto.webp",
+        "Amigo Secreto",
+        1920,
+        1200,
+        "https://github.com/notdougz/amigo-secreto",
+      ],
     ],
   },
 };
@@ -138,12 +154,14 @@ let galleryOpener = null;
 function showImage(index) {
   imageIndex =
     (index + currentGallery.images.length) % currentGallery.images.length;
-  const [file, description] = currentGallery.images[imageIndex];
+  const [file, description, , , code = currentGallery.code] =
+    currentGallery.images[imageIndex];
   const image = document.querySelector("#gallery-image");
   image.src = "assets/" + file;
   image.alt = t(description);
   document.querySelector("#gallery-caption").textContent =
     `${imageIndex + 1} / ${currentGallery.images.length} — ${t(description)}`;
+  document.querySelector("#gallery-code").href = code;
 }
 let galleryLoading = false;
 document.querySelectorAll("[data-gallery]").forEach((button) =>
@@ -166,7 +184,6 @@ document.querySelectorAll("[data-gallery]").forEach((button) =>
     document.querySelector("#gallery-title").textContent = t(
       currentGallery.title,
     );
-    document.querySelector("#gallery-code").href = currentGallery.code;
     showImage(0);
     dialog.showModal();
     document.body.classList.add("dialog-open");
