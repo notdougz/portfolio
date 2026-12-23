@@ -437,8 +437,10 @@
   position: absolute;
   top: 100%;
   left: -5.5%;
-  right: -5.5%;
-  aspect-ratio: 1 / 0.62;
+  /* Width and height are written out: given both sides and an aspect-ratio, Safari
+     leaves the padding out and the keyboard comes out narrower than the screen. */
+  width: 111%;
+  height: 105%;
   padding: 4% 6% 0;
   border-radius: 6px 6px 18px 18px;
   background: linear-gradient(180deg, #2e323b, #1a1d23 70%, #121419);
@@ -687,12 +689,15 @@
   .project-laptop {
     width: 100%;
     max-width: 640px;
-    padding-inline: 4%;
+    padding-inline: 6.5%;
+    /* Grows with the notebook, so the keyboard keeps its shape and stays inside the
+       page at every width. */
+    perspective: max(2000px, 520vw);
   }
   /* The keyboard leans towards the reader, below the screen: this is its room, so it
      never covers the project's name. */
   .laptop-body {
-    margin-bottom: max(11%, calc(41% - 90px));
+    margin-bottom: 19%;
   }
   .laptop-lid {
     border-radius: 12px 12px 6px 6px;
@@ -703,7 +708,13 @@
   }
   .laptop-deck {
     left: -4.5%;
-    right: -4.5%;
+    width: 109%;
+    height: 103%;
+  }
+  /* Right under the keyboard, clear of the project's name. */
+  .laptop-shadow {
+    height: 36px;
+    margin-top: -10px;
   }
   .laptop-canvas {
     top: -24%;
