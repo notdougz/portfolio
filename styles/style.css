@@ -2434,8 +2434,9 @@ dialog::backdrop {
   }
 }
 
-/* Keep mobile content in normal flow so text size and viewport height cannot overlap it. */
-@media (max-width: 760px) {
+/* Below the desktop layout, content stays in normal flow so text size and viewport
+   height cannot make the portrait cover the name. */
+@media (max-width: 999px) {
   .intro-journey {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -2452,6 +2453,12 @@ dialog::backdrop {
     inset: auto;
     height: auto;
   }
+  .intro-journey > .about-section {
+    grid-row: 3;
+    padding-top: 36px;
+  }
+}
+@media (max-width: 760px) {
   .avatar-track .avatar-stage {
     height: clamp(320px, 50svh, 430px);
   }
@@ -2459,10 +2466,6 @@ dialog::backdrop {
     height: 100%;
     bottom: 0;
     width: 100%;
-  }
-  .intro-journey > .about-section {
-    grid-row: 3;
-    padding-top: 36px;
   }
   .hero-summary {
     max-width: 30ch;
