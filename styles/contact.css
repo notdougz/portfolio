@@ -129,6 +129,10 @@
   .contact-section {
     padding-block: 80px;
   }
+  /* Leaves the flower its place. */
+  .contact-intro {
+    max-width: min(52ch, 100% - 190px);
+  }
 }
 @media (max-width: 760px) {
   .contact-section {
@@ -144,6 +148,7 @@
     margin-left: 5px;
   }
   .contact-intro {
+    max-width: 52ch;
     font-size: 17px;
   }
   .contact-bottom {

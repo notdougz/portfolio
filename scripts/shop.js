@@ -34,7 +34,7 @@ const GLYPHS = {
   D: "uhhhhhu",
   E: "vgguggv",
   F: "vgguggg",
-  G: "ehgnhhe",
+  G: "fggjhhf",
   H: "hhhvhhh",
   I: "e44444e",
   J: "72222ic",
@@ -141,21 +141,35 @@ function writeLine(ctx, line, x, y, { size, step, bold }) {
   });
 }
 
-/** One line as large as it fits, or two lines cut at the most even space. */
+const LONGEST = 16;
+/** One line as large as it fits, or two lines cut at the most even space. A name that
+    is too long for the sign loses its last words, never half of one. */
 function layout(name, width) {
   const all = letters(name);
   for (const type of [DOUBLE, BOLD])
     if (lineWidth(all, type) <= width) return { type, lines: [all] };
-  let lines = [all.slice(0, 16), all.slice(16, 32)];
-  let longest = Infinity;
-  all.forEach(({ char }, i) => {
-    const size = Math.max(i, all.length - i - 1);
-    if (char === " " && size < longest) {
-      longest = size;
-      lines = [all.slice(0, i), all.slice(i + 1)];
-    }
-  });
-  lines = lines.map((line) => line.slice(0, 16)).filter((line) => line.length);
+  const words = [[]];
+  for (const letter of all)
+    if (letter.char === " ") words.push([]);
+    else words.at(-1).push(letter);
+  const join = (list) =>
+    list.flatMap((word, i) => (i ? [{ char: " ", marks: [] }, ...word] : word));
+  const longest = (lines) => Math.max(...lines.map((line) => line.length));
+  // One huge word is the only thing that breaks anywhere.
+  let lines = [all.slice(0, LONGEST), all.slice(LONGEST, LONGEST * 2)];
+  for (let count = words.length; count; count--) {
+    const [even] = words
+      .slice(0, count)
+      .map((_, i) => [
+        join(words.slice(0, i + 1)),
+        join(words.slice(i + 1, count)),
+      ])
+      .sort((a, b) => longest(a) - longest(b));
+    if (longest(even) > LONGEST) continue;
+    lines = even;
+    break;
+  }
+  lines = lines.filter((line) => line.length);
   const fits = lines.every((line) => lineWidth(line, BOLD) <= width);
   return { type: fits ? BOLD : PLAIN, lines };
 }
@@ -225,14 +239,27 @@ const CAKE = [
   "......mm......",
   "....mmmmmm....",
 ];
-const CUPCAKE = [
-  "...r...",
-  "..ppp..",
-  ".ppppp.",
-  "ppppppp",
-  ".ccccc.",
-  ".cmcmc.",
-  "..ccc..",
+const ROLL = ["..bbbbb..", ".blbblbb.", "blbblbbbb", "bbbbbbbbb", ".ddddddd."];
+const LOAF = [
+  "..bbbbbbb..",
+  ".bblbblbbb.",
+  "bblbblbbbbb",
+  "bbbbbbbbbbb",
+  ".ddddddddd.",
+  ".ddddddddd.",
+];
+const BASKET = [
+  "..bb...bb...bb..",
+  ".blbb.blbb.blbb.",
+  ".bblb.bblb.bblb.",
+  ".blbb.blbb.blbb.",
+  ".bblb.bblb.bblb.",
+  ".bbbb.bbbb.bbbb.",
+  "kkkkkkkkkkkkkkkk",
+  "kwkwkwkwkwkwkwkw",
+  "wkwkwkwkwkwkwkwk",
+  ".wkwkwkwkwkwkwk.",
+  ".kkkkkkkkkkkkkk.",
 ];
 const TIRE = [
   "...kkkkk...",
@@ -288,13 +315,14 @@ const CAT = [
 ];
 
 const CREAM = "#fff3e2";
-/** What changes from one trade to the other: the awning and what is on display. */
+/** What changes from one trade to the other: the awning, what is on display, and where
+    the owner stands behind it, in the gap between things. */
 export const TRADES = {
-  geral: { awning: "#d4593c", shade: "#a63f28" },
-  barbearia: { awning: "#b3322f", shade: "#84211f" },
-  confeitaria: { awning: "#cf4f7c", shade: "#9f3559" },
-  oficina: { awning: "#e0a21b", shade: "#a97610" },
-  pet: { awning: "#2f8f6b", shade: "#1f684d" },
+  geral: { awning: "#d4593c", shade: "#a63f28", owner: 58 },
+  barbearia: { awning: "#b3322f", shade: "#84211f", owner: 60 },
+  padaria: { awning: "#2f6fae", shade: "#22517f", owner: 37 },
+  oficina: { awning: "#e0a21b", shade: "#a97610", owner: 46 },
+  pet: { awning: "#2f8f6b", shade: "#1f684d", owner: 62 },
 };
 
 function display(ctx, trade, x, base, time) {
@@ -313,20 +341,28 @@ function display(ctx, trade, x, base, time) {
     box("#2f6fae", 46, 2, 5, 19);
     box("#f7f2e8", 49, 3, 4, 19);
     box("#b3322f", 53, 2, 6, 19);
-  } else if (trade === "confeitaria") {
-    const colors = {
+  } else if (trade === "padaria") {
+    const bread = { b: "#d98f45", l: "#f8dfae", d: "#a8622a" };
+    box("#a86c3b", 0, 21, 1, 15);
+    box("#a86c3b", 36, 23, 1, 15);
+    sprite(ctx, ROLL, x + 1, base - 21, bread);
+    sprite(ctx, ROLL, x + 11, base - 21, bread);
+    sprite(ctx, LOAF, x + 37, base - 22, bread);
+    sprite(ctx, ROLL, x + 49, base - 21, bread);
+    box("#a86c3b", 18, 21, 5);
+    box("#c98a4b", 18, 21, 1, 5);
+    sprite(ctx, BASKET, x + 1, base - 11, {
+      ...bread,
+      k: "#7d4f26",
+      w: "#b57f45",
+    });
+    sprite(ctx, CAKE, x + 42, base - 13, {
       r: "#c3262f",
       w: "#fffaf2",
       p: "#f28fb1",
       c: "#c98a4b",
       m: "#f7f2e8",
-    };
-    box("#a86c3b", 3, 52, 1, 15);
-    for (const dx of [7, 18, 29, 40])
-      sprite(ctx, CUPCAKE, x + dx, base - 23, colors);
-    sprite(ctx, CAKE, x + 6, base - 13, colors);
-    sprite(ctx, CAKE, x + 36, base - 13, { ...colors, p: "#8f5a3c" });
-    sprite(ctx, CUPCAKE, x + 24, base - 7, colors);
+    });
   } else if (trade === "oficina") {
     box("#5e6b7a", 40, 16, 1, 17);
     for (const [dx, h] of [
@@ -381,11 +417,11 @@ function display(ctx, trade, x, base, time) {
 }
 
 /** The owner: behind the counter, pulling the door down, or walking home. */
-function owner(ctx, x, ground, { pose, step = 0, night, trade, flip }) {
+function owner(ctx, x, ground, { pose, step = 0, night, trade }) {
   const dim = (color) => mix(color, "#0b1220", night * 0.45);
   const px = (color, dx, dy, w, h) => {
     ctx.fillStyle = dim(color);
-    ctx.fillRect(flip ? x + 9 - dx - w : x + dx, ground + dy, w, h);
+    ctx.fillRect(x + dx, ground + dy, w, h);
   };
   const bob = pose === "walk" && step % 2 ? -1 : 0;
   const y = pose === "inside" ? 0 : -23 + bob;
@@ -487,8 +523,12 @@ export function shop(ctx, x, ground, state) {
   if (lit > 0.4) {
     at("#7a4d29", 42, -45, 1, 3);
     at("#fff8e6", 40, -42, 5, 2);
-    if (person?.pose === "inside")
-      owner(ctx, x + person.x, ground - 27, { ...person, night: 0, trade });
+    if (person)
+      owner(ctx, x + TRADES[trade].owner, ground - 27, {
+        pose: "inside",
+        night: 0,
+        trade,
+      });
     display(ctx, trade, x + 14, ground - 13, time);
   }
   // Reflections on the glass.
@@ -546,13 +586,13 @@ export function shop(ctx, x, ground, state) {
     at(tone("#4a617d", "#3a4c66"), 8, -51 + drop, 104, 2);
     if (drop > 40) {
       const width = words[1].length * 4 + 3;
-      at("#142237", plate - Math.floor(width / 2), -36, width, 9);
+      at("#142237", plate - Math.floor(width / 2), -40, width, 9);
       ctx.fillStyle = tone("#cfe0f2", "#8ea3bb");
       writeSmall(
         ctx,
         words[1],
         x + plate + 2 - Math.floor(width / 2),
-        ground - 34,
+        ground - 38,
       );
     }
   }

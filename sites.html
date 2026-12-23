@@ -23,17 +23,17 @@
     </title>
     <meta
       name="description"
-      content="[[Seu negócio aberto 24h, na internet. Você me conta a ideia, eu monto uma prévia do site e você vê antes de fechar.||Your business open 24 hours, online. You tell me the idea, I put together a preview of the website and you see it before you commit.]]"
+      content="[[Seu negócio aberto 24h, na internet. Você me conta a ideia, eu monto uma prévia do site e você vê antes de decidir.||Your business open 24/7, online. You tell me the idea, I put together a preview of the website and you see it before you commit.]]"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="techdoug" />
     <meta
       property="og:title"
-      content="[[Seu negócio aberto 24h, na internet||Your business open 24 hours, online]]"
+      content="[[Seu negócio aberto 24h, na internet||Your business open 24/7, online]]"
     />
     <meta
       property="og:description"
-      content="[[Sites sob medida. Você me conta a ideia, eu monto uma prévia e você vê antes de fechar.||Custom websites. You tell me the idea, I put together a preview and you see it before you commit.]]"
+      content="[[Sites sob medida. Você me conta a ideia, eu monto uma prévia e você vê antes de decidir.||Custom websites. You tell me the idea, I put together a preview and you see it before you commit.]]"
     />
     <meta
       property="og:url"
@@ -125,7 +125,7 @@
           href="[[/en/sites||/sites]]"
           lang="[[en||pt-BR]]"
           hreflang="[[en||pt-BR]]"
-          aria-label="[[View this page in English||Ver esta página em português]]"
+          aria-label="[[EN, view this page in English||PT, ver esta página em português]]"
           >[[EN||PT]]</a
         >
         <button
@@ -190,11 +190,11 @@
             <div class="step is-active">
               <h1 id="hero-title">
                 [[Seu negócio <mark>aberto</mark> 24h, na internet. ||Your
-                business <mark>open</mark> 24&nbsp;hours, online.]]
+                business <mark>open</mark> 24/7, online.]]
               </h1>
               <p>
                 [[Eu sou o Doug e faço sites sob medida. Você me conta a ideia,
-                eu monto uma prévia e você vê antes de fechar. ||I'm Doug and I
+                eu monto uma prévia e você vê antes de decidir. ||I'm Doug and I
                 make custom websites. You tell me the idea, I put together a
                 preview and you see it before you commit.]]
               </p>
@@ -225,8 +225,8 @@
             </div>
             <div class="step">
               <h2>
-                [[23h.<br />Alguém está procurando o que você vende. ||11 pm.<br />Someone
-                is looking for what you sell.]]
+                [[23h.<br />Alguém está procurando você. ||11 pm.<br />Someone
+                is looking for you.]]
               </h2>
               <p>
                 [[E a sua porta já fechou faz tempo. ||And your door closed
@@ -243,7 +243,7 @@
                   <circle cx="11" cy="11" r="7" />
                   <path d="m16.5 16.5 4.5 4.5" />
                 </svg>
-                <span class="typed"></span>
+                <span class="typed"><span></span></span>
               </p>
             </div>
             <div class="step">
@@ -259,7 +259,7 @@
             </div>
           </div>
           <p class="hand handwritten" aria-hidden="true">
-            [[escreve o nome do seu aqui||type your own name here]]
+            [[escreve o nome do seu aqui||type your business name]]
             <svg
               viewBox="0 0 60 46"
               fill="none"
@@ -279,7 +279,7 @@
             <input
               data-name-input
               type="text"
-              maxlength="30"
+              maxlength="40"
               autocomplete="organization"
               autocapitalize="words"
               spellcheck="false"
@@ -300,7 +300,7 @@
                 /></svg
             ></span>
             <span
-              ><b>WhatsApp</b> <time>[[23:04||11:04]]</time><br /><span
+              ><b>WhatsApp</b> <small>[[exemplo||example]]</small><br /><span
                 data-message
               ></span
             ></span>
@@ -327,55 +327,47 @@
               <input
                 data-name-input
                 type="text"
-                maxlength="30"
+                maxlength="40"
                 autocomplete="organization"
                 autocapitalize="words"
                 spellcheck="false"
                 enterkeyhint="done"
               />
             </label>
-            <div
-              class="trades"
-              role="group"
-              aria-label="[[Ramo do negócio||Trade]]"
-            >
-              <button
-                class="trade"
-                type="button"
-                data-trade="barbearia"
-                aria-pressed="false"
+            <fieldset class="trades">
+              <legend class="sr-only">[[Ramo do negócio||Trade]]</legend>
+              <label class="trade"
+                ><input type="radio" name="trade" value="barbearia" /><span
+                  >[[Barbearia||Barbershop]]</span
+                ></label
               >
-                [[Barbearia||Barbershop]]
-              </button>
-              <button
-                class="trade"
-                type="button"
-                data-trade="confeitaria"
-                aria-pressed="false"
+              <label class="trade"
+                ><input type="radio" name="trade" value="padaria" /><span
+                  >[[Padaria||Bakery]]</span
+                ></label
               >
-                [[Confeitaria||Bakery]]
-              </button>
-              <button
-                class="trade"
-                type="button"
-                data-trade="oficina"
-                aria-pressed="false"
+              <label class="trade"
+                ><input type="radio" name="trade" value="oficina" /><span
+                  >[[Oficina||Car repair]]</span
+                ></label
               >
-                [[Oficina||Car repair]]
-              </button>
-              <button
-                class="trade"
-                type="button"
-                data-trade="pet"
-                aria-pressed="false"
+              <label class="trade"
+                ><input type="radio" name="trade" value="pet" /><span
+                  >Pet shop</span
+                ></label
               >
-                Pet shop
-              </button>
-            </div>
+              <label class="trade"
+                ><input type="radio" name="trade" value="geral" checked /><span
+                  >[[Outro||Other]]</span
+                ></label
+              >
+            </fieldset>
           </div>
         </div>
         <figure class="look-preview">
-          <div class="phone look-phone" aria-hidden="true"></div>
+          <div class="look-screen" aria-hidden="true">
+            <div class="phone look-phone"></div>
+          </div>
           <figcaption>
             [[Exemplo ilustrativo, com nomes inventados. ||Illustrative example
             with made-up names.]]
@@ -392,9 +384,10 @@
             are already on your WhatsApp.]]
           </li>
           <li>
-            [[Fica bonito no celular e no computador, e aparece no Google com o
-            nome do seu negócio. ||Looks good on phones and computers, and shows
-            up on Google under your business name.]]
+            [[Fica bonito no celular e no computador, e pronto para aparecer no
+            Google com o nome do seu negócio. ||Looks good on phones and
+            computers, and is ready to show up on Google under your business
+            name.]]
           </li>
         </ul>
       </section>
@@ -442,8 +435,9 @@
         <figure class="chat">
           <ul>
             <li class="mine">
-              [[Oi, Doug! Quero um site para o meu negócio||Hi Doug! I want a
-              website for my business]]<b data-example></b>.
+              [[Oi, Doug! Quero um site para||Hi Doug! I want a website for]]
+              <span data-mine>[[o meu negócio||my business]]</span
+              ><b data-example></b>.
             </li>
             <li>
               [[Oi! Me conta o que você faz e o que quer mostrar. ||Hi! Tell me
@@ -472,18 +466,10 @@
       </section>
 
       <section class="who" aria-labelledby="who-title">
-        <img
-          class="who-photo"
-          src="/assets/pindorama-720.webp"
-          width="720"
-          height="900"
-          alt="[[Foto do Doug sorrindo||Photo of Doug smiling]]"
-          loading="lazy"
-          decoding="async"
-        />
         <div class="who-copy">
           <h2 id="who-title">
-            [[Prazer, eu sou o Doug||Nice to meet you, I'm Doug]]
+            [[Prazer, <span>eu sou o Doug</span>||Nice to meet you,
+            <span>I'm Doug</span>]]
           </h2>
           <p class="lead">
             [[Sou desenvolvedor. Você fala direto comigo, do primeiro oi até o
@@ -491,35 +477,52 @@
             first hi until the website is live.]]
           </p>
         </div>
-        <div class="who-more">
-          <p>
-            [[Também faço sistema. Este é o painel de uma barbearia: a agenda do
-            dia, os clientes, os serviços e o que entrou no caixa, tudo no mesmo
-            lugar. ||I also build systems. This is a barbershop's dashboard: the
-            day's schedule, customers, services and the money that came in, all
-            in one place.]]
-          </p>
-          <a class="more" href="[[/#projetos||/en#projetos]]"
-            >[[Ver esse projeto||See that project]]</a
-          >
-        </div>
-        <figure class="who-system">
+        <figure class="who-photo">
           <img
-            src="/assets/agenda-960.webp"
-            srcset="
-              /assets/agenda-960.webp   960w,
-              /assets/agenda-1600.webp 1600w
-            "
-            sizes="(max-width: 999px) 100vw, 56vw"
-            width="1600"
-            height="1000"
-            alt="[[Agenda do dia no sistema da barbearia||The day's schedule in the barbershop system]]"
+            src="/assets/pindorama-720.webp"
+            width="720"
+            height="900"
+            alt="[[Foto do Doug sorrindo||Photo of Doug smiling]]"
             loading="lazy"
             decoding="async"
           />
           <figcaption>
+            [[Fora do computador, eu jogo Ultimate Frisbee. ||Away from the
+            computer, I play Ultimate Frisbee.]]
+          </figcaption>
+        </figure>
+        <p class="who-more">
+          [[Também faço sistema. Este é o de uma barbearia: a agenda, os
+          clientes, os serviços e o que entrou no caixa, tudo no mesmo lugar.
+          ||I also build tools to run a business. This is a barbershop's:
+          bookings, customers, services and the money that came in, all in one
+          place.]]
+        </p>
+        <figure class="who-system">
+          <picture>
+            <source
+              media="(max-width: 760px)"
+              srcset="/assets/agenda-celular.webp"
+              width="728"
+              height="880"
+            />
+            <img
+              src="/assets/calendario-960.webp"
+              srcset="
+                /assets/calendario-960.webp   960w,
+                /assets/calendario-1600.webp 1600w
+              "
+              sizes="(max-width: 999px) 100vw, 56vw"
+              width="1600"
+              height="1135"
+              alt="[[Horários marcados no sistema da barbearia||Bookings in the barbershop system]]"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
             [[Tela do próprio sistema, com dados fictícios. ||Screen from the
-            actual system, with made-up data.]]
+            actual system, in Portuguese and with made-up data.]]
           </figcaption>
         </figure>
       </section>
@@ -531,9 +534,10 @@
             <summary>[[Quanto custa?||How much does it cost?]]</summary>
             <p>
               [[Depende do que o seu negócio precisa. Me conta a ideia e eu te
-              passo o valor direto, na conversa. ||It depends on what your
-              business needs. Tell me the idea and I'll give you the price right
-              there in the chat.]]
+              passo o valor direto, na conversa. Você só fecha depois de ver a
+              prévia. ||It depends on what your business needs. Tell me the idea
+              and I'll give you the price right there in the chat. You only
+              commit after you see the preview.]]
             </p>
           </details>
           <details name="doubts">
@@ -555,9 +559,9 @@
               preview?]]
             </summary>
             <p>
-              [[Você me fala o que mudar e eu ajusto. Você só fecha depois de
-              ver. ||You tell me what to change and I adjust it. You only commit
-              after you see it.]]
+              [[Você me fala o que mudar e eu ajusto até ficar do seu jeito.
+              ||You tell me what to change and I adjust it until it feels
+              right.]]
             </p>
           </details>
           <details name="doubts">
@@ -579,8 +583,8 @@
             </summary>
             <p>
               [[Agenda, cadastro de clientes, controle do caixa: também faço
-              sistema. Me conta como você trabalha hoje. ||Scheduling, customer
-              records, cash control: I build systems too. Tell me how you work
+              sistema. Me conta como você trabalha hoje. ||Bookings, customer
+              records, money in and out: I build those too. Tell me how you work
               today.]]
             </p>
           </details>
@@ -614,20 +618,17 @@
               /></svg
             >[[Me manda um oi||Say hi]]</a
           >
-          <p class="closing-mail">
-            [[Prefere e-mail?||Prefer email?]]
-            <a href="mailto:doug.dev@hotmail.com">doug.dev@hotmail.com</a>
-          </p>
         </div>
       </section>
     </main>
 
     <footer class="foot night">
       <p>© <span id="year">2026</span> techdoug</p>
-      <a href="[[/||/en]]">[[Portfólio e currículo||Portfolio and resume]]</a>
+      <a href="mailto:doug.dev@hotmail.com">doug.dev@hotmail.com</a>
+      <a href="[[/||/en]]">[[Portfólio||Portfolio]]</a>
     </footer>
 
-    <p class="bar" hidden>
+    <p class="bar">
       <a
         class="key"
         data-oi

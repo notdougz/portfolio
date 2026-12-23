@@ -60,7 +60,7 @@ themeButton.addEventListener("click", () => {
 const TEXTS = {
   geral: {
     name: ["Seu negócio", "Your shop"],
-    search: ["loja perto de mim", "shops near me"],
+    mine: ["o meu negócio", "my business"],
     title: [
       "Tudo o que a gente faz, em um lugar só",
       "All we do, in one place",
@@ -81,14 +81,14 @@ const TEXTS = {
   },
   barbearia: {
     name: ["Barbearia da Vila", "Village Barbers"],
-    search: ["barbearia aberta amanhã", "barbershop open tomorrow"],
+    mine: ["a minha barbearia", "my barbershop"],
     title: [
       "Corte e barba com hora marcada",
-      "Haircuts and beards by appointment",
+      "Haircuts and beard trims by appointment",
     ],
     list: [
       ["Corte", "Barba", "Corte e barba"],
-      ["Haircut", "Beard", "Haircut and beard"],
+      ["Haircut", "Beard trim", "Haircut and beard trim"],
     ],
     button: ["Marcar horário", "Book a time"],
     message: [
@@ -96,17 +96,21 @@ const TEXTS = {
       "Hi! I saw the website. Anything free tomorrow at 10?",
     ],
     brief: [
-      "É uma barbearia. Quero os cortes, o horário e um botão para marcar.",
-      "It's a barbershop. I want the haircuts, the hours and a button to book.",
+      "Quero mostrar os cortes, o horário e um botão para marcar.",
+      "I want to show the haircuts, the hours and a button to book.",
     ],
   },
-  confeitaria: {
-    name: ["Doces da Bia", "Bia's Bakery"],
-    search: ["bolo para sábado", "birthday cake for saturday"],
-    title: ["Bolo de festa feito no dia", "Party cakes baked the same day"],
+  padaria: {
+    name: ["Padaria da Bia", "Bia's Bakery"],
+    mine: ["a minha padaria", "my bakery"],
+    hours: ["Abre amanhã às 6h", "Opens tomorrow at 6 am"],
+    title: [
+      "Pão quentinho de manhã e à tarde",
+      "Warm bread, morning and afternoon",
+    ],
     list: [
-      ["Bolos de festa", "Docinhos", "Encomendas"],
-      ["Party cakes", "Sweets", "Custom orders"],
+      ["Pães do dia", "Bolos", "Encomendas"],
+      ["Today's bread", "Cakes", "Orders"],
     ],
     button: ["Fazer encomenda", "Place an order"],
     message: [
@@ -114,13 +118,13 @@ const TEXTS = {
       "Hi! I saw the website. Could you make a cake for Saturday?",
     ],
     brief: [
-      "Faço bolo de encomenda. Quero as fotos e um jeito fácil de pedir.",
-      "I make cakes to order. I want the photos and an easy way to order.",
+      "Quero as fotos dos pães e um jeito fácil de encomendar.",
+      "I want photos of the bread and an easy way to order.",
     ],
   },
   oficina: {
     name: ["Oficina do Beto", "Beto's Garage"],
-    search: ["oficina para revisão", "car service near me"],
+    mine: ["a minha oficina", "my car repair shop"],
     title: [
       "Revisão explicada, peça por peça",
       "Car service, explained part by part",
@@ -135,13 +139,13 @@ const TEXTS = {
       "Hi! I saw the website. Can I bring the car in tomorrow?",
     ],
     brief: [
-      "É uma oficina. Quero os serviços, o endereço e um botão para agendar.",
-      "It's a garage. I want the services, the address and a button to book.",
+      "Quero mostrar os serviços, o endereço e um botão para agendar.",
+      "I want to show the services, the address and a button to book.",
     ],
   },
   pet: {
     name: ["Pet da Praça", "Park Pet Shop"],
-    search: ["banho e tosa perto de mim", "dog grooming near me"],
+    mine: ["o meu pet shop", "my pet shop"],
     title: ["Banho e tosa sem correria", "Grooming without the rush"],
     list: [
       ["Banho", "Tosa", "Ração em casa"],
@@ -153,8 +157,8 @@ const TEXTS = {
       "Hi! I saw the website. Any baths free tomorrow afternoon?",
     ],
     brief: [
-      "É um pet shop. Quero os serviços, as fotos e um botão para marcar.",
-      "It's a pet shop. I want the services, the photos and a button to book.",
+      "Quero mostrar os serviços, as fotos e um botão para marcar.",
+      "I want to show the services, the photos and a button to book.",
     ],
   },
 };
@@ -166,14 +170,18 @@ const WORDS = english ? ["OPEN", "CLOSED"] : ["ABERTO", "FECHADO"];
 /* The visitor's business: a name, if they wrote one, and a trade. */
 const mine = { name: "", trade: "geral" };
 const nameInputs = all("[data-name-input]");
-const links = all("[data-oi]").map((link) => [link, link.href]);
+const trades = all("[name=trade]");
+const links = all("[data-oi]");
+// Every link to WhatsApp carries the same first message.
+const [chat, hello] = links[0].href.split("?text=");
 let dirty = true;
 // The name on the sign: the visitor's, as long as it has letters it can draw.
 const signName = () =>
   letters(mine.name).length ? mine.name : say(TEXTS[mine.trade].name);
-
 for (const phone of all(".phone"))
   phone.append($("#mini").content.cloneNode(true));
+const lookScreen = $(".look-screen");
+lookScreen.append($(".message").cloneNode(true));
 
 function fill() {
   const texts = TEXTS[mine.trade];
@@ -186,7 +194,8 @@ function fill() {
   for (const phone of all(".phone")) phone.dataset.trade = mine.trade;
   for (const element of all("[data-title]"))
     element.textContent = say(texts.title);
-  for (const element of all("[data-hours]")) element.textContent = say(HOURS);
+  for (const element of all("[data-hours]"))
+    element.textContent = say(texts.hours ?? HOURS);
   for (const element of all("[data-button]"))
     element.textContent = say(texts.button);
   for (const list of all("[data-list]"))
@@ -197,23 +206,40 @@ function fill() {
         return item;
       }),
     );
+  for (const element of all("[data-message]"))
+    element.textContent = say(texts.message);
   // In the sample conversation, a name shows up once there is one to show.
   const example = mine.name || (mine.trade !== "geral" && name);
+  $("[data-mine]").textContent = say(texts.mine);
   $("[data-example]").textContent = example ? `, ${example}` : "";
-  $("[data-message]").textContent = say(texts.message);
   $("[data-brief]").textContent = say(texts.brief);
-  for (const button of all("[data-trade][aria-pressed]"))
-    button.setAttribute(
-      "aria-pressed",
-      String(button.dataset.trade === mine.trade),
-    );
-  // A name typed on the page goes along in the WhatsApp message.
-  for (const [link, href] of links)
-    link.href = mine.name
-      ? href.replace(/\.$/, `${encodeURIComponent(`, ${mine.name}`)}.`)
-      : href;
+  // The trade and the name chosen on the page go along in the WhatsApp message.
+  const text = decodeURIComponent(hello)
+    .replace(say(TEXTS.geral.mine), say(texts.mine))
+    .replace(/\.$/, () => (mine.name ? `, ${mine.name}.` : "."));
+  for (const link of links)
+    link.href = `${chat}?text=${encodeURIComponent(text)}`;
   drawSmallShops();
+  fitSearch();
   dirty = true;
+}
+
+/** What someone types at 11 pm to find this business. A long name takes the whole
+    box, in smaller letters if it needs them. */
+let query = "";
+function fitSearch() {
+  const name = mine.name || say(TEXTS[mine.trade].name);
+  const box = typed.parentElement;
+  box.style.fontSize = "";
+  for (const text of [
+    english ? `${name} open tomorrow?` : `${name} abre amanhã?`,
+    name,
+  ]) {
+    typed.textContent = query = text;
+    if (typed.offsetWidth <= box.clientWidth) return;
+  }
+  const size = parseFloat(getComputedStyle(box).fontSize);
+  box.style.fontSize = `${(size * box.clientWidth) / typed.offsetWidth}px`;
 }
 
 /** The shop as the "photo" of the website: always open, seen from the awning down. */
@@ -229,7 +255,7 @@ function drawSmallShops() {
       name: signName(),
       trade: mine.trade,
       words: WORDS,
-      person: { pose: "inside", x: 15 },
+      person: true,
     });
   }
 }
@@ -245,12 +271,18 @@ for (const input of nameInputs) {
     if (event.key === "Enter") input.blur();
   });
 }
-for (const button of all("[data-trade][aria-pressed]"))
-  button.addEventListener("click", () => {
-    const { trade } = button.dataset;
-    mine.trade = mine.trade === trade ? "geral" : trade;
+for (const radio of trades)
+  radio.addEventListener("change", () => {
+    mine.trade = radio.value;
     fill();
   });
+// The button of the drawn phone works too: it shows what arrives for the owner.
+let quiet;
+$(".mini-button", lookScreen).addEventListener("click", () => {
+  lookScreen.classList.add("has-message");
+  clearTimeout(quiet);
+  quiet = setTimeout(() => lookScreen.classList.remove("has-message"), 5000);
+});
 
 /* The scenes. */
 const story = $(".story");
@@ -266,19 +298,21 @@ const scenes = {
 const header = $(".topbar");
 const headerKey = $(".topbar-key");
 const storyPhone = $(".story-phone");
-const typed = $(".typed");
+const typed = $(".typed span");
+const bar = $(".bar");
 // The words on one side and the shop on the other. The same rule as in the CSS.
 const sideBySide = matchMedia(
   "(min-width: 1000px), (min-width: 600px) and (orientation: landscape)",
 );
-// Where each part of the story starts and ends. Between the second and the third
-// there are no words: the hours go by and the owner walks home.
+// Where each part of the story starts and ends.
 const PARTS = [
-  [0, 0.15],
-  [0.15, 0.37],
-  [0.45, 0.7],
-  [0.7, 1.1],
+  [0, 0.12],
+  [0.12, 0.45],
+  [0.45, 0.73],
+  [0.73, 1.1],
 ];
+// With reduced motion there is no in between: one still picture for each part.
+const STILLS = [0, 0.36, 0.7, 1];
 const partAt = (p) => PARTS.findIndex(([from, to]) => p >= from && p < to);
 
 /** One drawn pixel is a whole number of screen pixels, so edges stay sharp. */
@@ -290,11 +324,16 @@ function measure() {
   const height = stepsBox.clientHeight;
   const dpr = Math.min(devicePixelRatio || 1, 4);
   const across = width / (wide ? 316 : 170);
-  const room = wide ? height - 90 : height * (width > 600 ? 0.62 : 0.52);
+  const hero = steps[0].offsetTop + steps[0].offsetHeight;
+  const room = wide
+    ? height - 90
+    : Math.min(height * (width > 600 ? 0.62 : 0.52), height - hero - 14);
   const px = Math.max(1, Math.floor(Math.min(across, room / 122) * dpr) / dpr);
   for (const scene of Object.values(scenes)) {
+    // The street of the story goes on below the stage, for when the bar lifts it.
+    const below = scene.box === stage ? bar.offsetHeight : 0;
     const columns = Math.ceil(scene.box.clientWidth / px);
-    const rows = Math.ceil(scene.box.clientHeight / px);
+    const rows = Math.ceil((scene.box.clientHeight + below) / px);
     scene.canvas.width = columns;
     scene.canvas.height = rows;
     scene.canvas.style.width = `${columns * px}px`;
@@ -305,25 +344,33 @@ function measure() {
     const left = wide
       ? Math.round(columns - 176 - Math.max(0, (columns - 330) * 0.35))
       : Math.max(3, Math.round((columns - 165) / 2) + 1);
-    Object.assign(scene, { px, columns, rows, ground, left, wide });
+    Object.assign(scene, { px, columns, rows, ground, left, wide, height });
     for (const [name, value] of Object.entries({ px: 1, shop: left, ground }))
       scene.box.style.setProperty(`--${name}`, `${value * px}px`);
   }
-  // The phone stands on the sidewalk. On narrow screens it goes up to the words
-  // above it, and sideways to the plate that says that the shop is closed.
+  // On wide screens the phone stands on the sidewalk. On the others it comes from
+  // behind the bar, up to the words above it, and sideways to the plate that says
+  // that the shop is closed. The bar covers the drawn button: the real one is there.
   const { ground, left } = scenes.story;
   const words = steps.at(-1);
   const top = words.offsetTop + words.offsetHeight + 20;
-  const bottom = (ground + 7) * px;
   const phone = wide
     ? 62 * px
-    : Math.min((left + 80) * px - words.offsetLeft - 4, (bottom - top) / 2.02);
-  const message = wide
-    ? (ground - 130) * px
-    : Math.max(top - 8, bottom - phone * 2.02 - 64);
+    : Math.min(
+        (left + 80) * px - words.offsetLeft - 4,
+        (height - bar.offsetHeight - top) / 1.78,
+      );
   stage.style.setProperty("--phone", `${phone}px`);
-  stage.style.setProperty("--message", `${message}px`);
   scenes.story.glow = Math.round((storyPhone.offsetLeft + phone / 2) / px);
+  // "Write your name here" needs some room between the button and the shop.
+  const free = (ground - 106) * px - hero;
+  stage.style.setProperty("--free", `${free}px`);
+  stage.classList.toggle("no-hint", !wide && free < 42);
+  // The moon rises as far as the search box, if there is one above it.
+  const box = steps[2].offsetTop + steps[2].offsetHeight + bar.offsetHeight;
+  scenes.story.moon = wide
+    ? ground - 126
+    : clamp(Math.ceil(box / px) + 4, ground - 126, ground - 95);
   // The buildings at the end stay below the words.
   const copy = $(".closing-copy");
   const { offsetTop, offsetHeight } = copy.lastElementChild;
@@ -335,6 +382,7 @@ function measure() {
     "--key",
     `${headerKey.offsetWidth && headerKey.offsetWidth + 10}px`,
   );
+  fitSearch();
   dirty = true;
 }
 
@@ -352,12 +400,13 @@ function progress() {
 }
 
 function drawStory(p, time) {
-  const { canvas, columns, rows, ground, left, wide, glow } = scenes.story;
+  const { canvas, columns, rows, ground, left, wide, glow, ...place } =
+    scenes.story;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, columns, rows);
   const dark = root.dataset.theme === "dark";
   const dusk = smooth(evening);
-  const late = smooth(span(p, 0.34, 0.46));
+  const late = smooth(span(p, 0.35, 0.47));
   const dim = dark ? 0.5 + late / 2 : (dusk + late) / 2;
   // From day to evening the sky goes through blue, not through gray.
   const sky = late
@@ -377,19 +426,23 @@ function drawStory(p, time) {
     few(late),
   );
   light(ctx, left + 80, ground, wide ? 118 : 104, 74, horizon, 0.85);
-  const rise = smooth(span(p, 0.38, 0.52));
+  const rise = smooth(span(p, 0.39, 0.53));
   if (rise > 0)
-    moon(ctx, left + (wide ? 146 : 138), Math.round(ground - 74 - rise * 52));
+    moon(
+      ctx,
+      left + (wide ? 146 : 138),
+      Math.round(ground - 74 + rise * (place.moon - ground + 74)),
+    );
   street(ctx, columns, ground, rows, dim);
 
-  const shut = smooth(span(p, 0.18, 0.33));
+  const shut = smooth(span(p, 0.17, 0.33));
   const open = Math.min(opening, 1 - shut);
-  const site = smooth(span(p, 0.72, 0.84));
+  const site = smooth(span(p, 0.75, 0.86));
   clock(
     ctx,
     left + 131,
     ground,
-    1080 + 300 * smooth(span(p, 0.35, 0.47)),
+    1080 + 300 * smooth(span(p, 0.36, 0.48)),
     dim,
     time,
     DAY,
@@ -406,12 +459,12 @@ function drawStory(p, time) {
     plate: wide ? 84 : 95,
     trade: mine.trade,
     time,
-    person: p < 0.15 ? { pose: "inside", x: 58 } : null,
+    person: p < PARTS[1][0],
   });
   light(ctx, glow, ground + 8, 74, 15, "#ffb95e", few(site) * 0.75);
   cat(ctx, left + 68, ground + 4, dim, time);
-  if (p >= 0.15) {
-    const walk = span(p, 0.35, 0.54);
+  if (p >= PARTS[1][0]) {
+    const walk = span(p, 0.36, 0.56);
     const far = columns - left - 92 + 14;
     owner(ctx, left + 92 + Math.round(walk * far), ground + 4, {
       pose: walk > 0 ? "walk" : shut > 0.02 && shut < 0.98 ? "pull" : "stand",
@@ -422,11 +475,10 @@ function drawStory(p, time) {
   }
 
   stage.style.setProperty("--site", site.toFixed(4));
-  stage.classList.toggle("has-message", p > 0.87);
-  const query = say(TEXTS[mine.trade].search);
+  stage.classList.toggle("has-message", p > 0.88);
   typed.textContent = query.slice(
     0,
-    Math.round(query.length * span(p, 0.47, 0.6)),
+    Math.round(query.length * span(p, 0.48, 0.61)),
   );
   const part = partAt(p);
   const night = dark || dusk > 0.4;
@@ -467,7 +519,6 @@ function drawClosing(p, time) {
 }
 
 /* The page's chrome: night colors on the header, and the bar on phones. */
-const bar = $(".bar");
 const heroButton = $(".step .key");
 function chrome() {
   const edge = header.offsetHeight / 2;
@@ -482,7 +533,17 @@ function chrome() {
   // The button never shows up twice on the same screen.
   const calling = (inStory && shown === 0) || end < innerHeight * 0.6;
   header.classList.toggle("has-key", !calling);
-  bar.hidden = inStory || end < innerHeight * 0.75;
+  // On phones it stays at hand from the end of the first part to the closing.
+  const up = inStory
+    ? shown > 0 && !scenes.story.wide
+    : end > innerHeight - bar.offsetHeight;
+  bar.classList.toggle("is-up", up);
+  // The street goes up with it, unless the browser has already made room for both.
+  const floor = innerHeight - bar.offsetHeight;
+  const lift = up ? Math.max(0, scenes.story.height - floor) : 0;
+  stage.style.setProperty("--floor", `${floor}px`);
+  stage.style.setProperty("--lift", `${-lift}px`);
+  bar.classList.toggle("night", storyEnd > innerHeight - bar.offsetHeight / 2);
 }
 
 let last = 0;
@@ -499,8 +560,8 @@ function frame(now) {
   if (seen.has(stage)) {
     let target = progress();
     if (reduced.matches) {
-      const i = PARTS.findLastIndex(([from]) => target >= from);
-      target = current = [0, 0.34, 0.66, 1][i];
+      target = current =
+        STILLS[PARTS.findLastIndex(([from]) => target >= from)];
     }
     if (opening < 1) {
       started ||= now;
