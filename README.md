@@ -1,6 +1,6 @@
 # Portfólio · Douglas Oliveira
 
-Meu espaço para mostrar o que construo, por onde passei e o que me move dentro e fora da tecnologia. Sou desenvolvedor full-stack com foco em back-end e IA aplicada a produtos. O site está em **[techdoug.com](https://techdoug.com/)**, também [em inglês](https://techdoug.com/en).
+Meu espaço para mostrar o que construo, por onde passei e o que me move dentro e fora da tecnologia. Sou desenvolvedor full-stack com foco em back-end e IA aplicada a produtos. O site está em **[techdoug.com](https://techdoug.com/)**, também [em inglês](https://techdoug.com/en). Para quem tem um negócio, há uma página só sobre os sites que eu faço: **[techdoug.com/sites](https://techdoug.com/sites)**.
 
 ## Rodando localmente
 
@@ -24,10 +24,11 @@ O build fica em `dist/`. A Vercel publica a `main` e gera uma prévia para cada 
 ## Como foi feito
 
 - **Base:** Vite, com HTML, CSS e JavaScript puros, sem framework.
-- **Dois idiomas, um arquivo:** o texto em português e em inglês fica lado a lado em `index.html`, como `[[português||English]]`. O build monta as duas páginas e para se faltar fechar uma marcação.
+- **Dois idiomas, um arquivo:** o texto em português e em inglês fica lado a lado em `index.html` e em `sites.html`, como `[[português||English]]`. O build monta as páginas dos dois idiomas e para se faltar fechar uma marcação.
 - **Projetos:** as telas passam dentro de um notebook, que abre conforme a página rola. No computador ele é um modelo 3D (three.js), carregado depois da página. No celular é desenhado em CSS, para pesar menos. PhotoSwipe amplia as telas.
 - **Movimento:** GSAP e ScrollTrigger ligam a linha do tempo, o retrato e a flor do fim à rolagem, e Lenis suaviza a rolagem com mouse. Quem pede menos movimento no sistema vê a página parada.
 - **Demonstração de IA:** as conversas são roteiros de exemplo que rodam no navegador, com dados fictícios.
+- **Página de sites:** a loja em pixel é desenhada num canvas pequeno, sem imagens, e mostra o nome que a pessoa escreve na placa. A rolagem leva das 18h às 23h: a loja fecha e o site continua aceso.
 - **Visitas:** contadas pela Vercel, sem cookies.
 
 ## Onde está cada parte
@@ -41,6 +42,8 @@ O build fica em `dist/`. A Vercel publica a `main` e gera uma prévia para cada 
 | `scripts/projects.js`, `scripts/laptop3d.js`, `scripts/gallery.js` | Notebook dos projetos e telas ampliadas                                         |
 | `scripts/interactions.js`                                          | Atalhos (Ctrl K), demonstração de IA e teclas das tecnologias                   |
 | `scripts/petals.js`                                                | Pétalas e flor do fim da página                                                 |
+| `sites.html`, `styles/sites.css`, `scripts/sites.js`               | Página para donos de negócio (`en/sites.html` é só o ponto de partida)          |
+| `scripts/shop.js`                                                  | Desenho da loja, da rua e do relógio dessa página                               |
 | `scripts/curtain.js`, `scripts/i18n.js`                            | Abertura, troca de idioma e textos dos scripts                                  |
 | `scripts/visits.js`                                                | Contagem de visitas e de cliques nos contatos                                   |
 | `assets/`                                                          | Imagens e currículos, no endereço em que são publicados                         |
