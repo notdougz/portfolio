@@ -6,6 +6,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { settleAt } from "./scroll.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,7 +78,7 @@ function floorShadowTexture() {
   const context = canvas.getContext("2d");
   const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128);
   gradient.addColorStop(0, "rgba(0,0,0,0.75)");
-  gradient.addColorStop(0.55, "rgba(0,0,0,0.3)");
+  gradient.addColorStop(0.7, "rgba(0,0,0,0.42)");
   gradient.addColorStop(1, "rgba(0,0,0,0)");
   context.fillStyle = gradient;
   context.fillRect(0, 0, 256, 256);
@@ -296,8 +297,9 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
   screen.position.set(0, LID_H - 0.08 - SCREEN_H / 2, LID_T / 2 + 0.005);
   hinge.add(screen);
 
+  // Small enough to fade out before the edges of the canvas.
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(W * 1.7, D * 1.9),
+    new THREE.PlaneGeometry(W * 1.26, D * 1.5),
     new THREE.MeshBasicMaterial({
       map: floorShadowTexture(),
       transparent: true,
@@ -330,7 +332,7 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
     scrollTrigger: {
       trigger: container,
       start: "top bottom",
-      end: "center 42%",
+      end: () => settleAt(container, 0.42),
       scrub: 1.2,
       onUpdate: (self) => (progress = self.progress),
     },

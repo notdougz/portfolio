@@ -4016,10 +4016,6 @@ html.has-cursor .cursor {
     font-size: 13px;
   }
   .project-detail > p:not(.project-category) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
     font-size: 14px;
     line-height: 1.5;
   }

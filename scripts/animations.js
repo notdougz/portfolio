@@ -3,7 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import { anchorTop, setSmoothScroll } from "./scroll.js";
+import { anchorTop, setSmoothScroll, settleAt } from "./scroll.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -690,7 +690,7 @@ function initializeMotion() {
       scrollTrigger: {
         trigger: laptop,
         start: "top bottom",
-        end: "center 55%",
+        end: () => settleAt(laptop, 0.55),
         scrub: 0.6,
       },
     });

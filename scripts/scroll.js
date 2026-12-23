@@ -41,3 +41,13 @@ export function anchorTop(target) {
   const content = target.querySelector(".section-kicker, h2") || target;
   return Math.max(0, documentTop(content) - header - 20);
 }
+
+// Where a scroll-driven entrance must be finished: when the element's center
+// reaches `ratio` of the window, or earlier if a link to its section stops there.
+export function settleAt(element, ratio) {
+  const center = documentTop(element) + element.offsetHeight / 2;
+  return Math.min(
+    center - innerHeight * ratio,
+    anchorTop(element.closest("section")),
+  );
+}
