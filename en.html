@@ -27,6 +27,13 @@
           !matchMedia("(prefers-reduced-motion: reduce)").matches
         )
           root.classList.add("curtain-in", "curtain-intro");
+        // If the main script fails or takes too long, the page opens by itself.
+        setTimeout(function () {
+          if (!root.classList.contains("curtain-in")) return;
+          root.classList.replace("curtain-in", "curtain-out");
+          sessionStorage.removeItem("lang-curtain");
+          sessionStorage.setItem("intro-seen", "1");
+        }, 5000);
       } catch (error) {}
     </script>
     <title>Douglas Oliveira — Full-Stack &amp; Artificial Intelligence</title>

@@ -96,6 +96,10 @@ function initializeMotion() {
       },
       covered ? 0.7 : 0.45,
     );
+    // The page may have opened before this script arrived: the hero is already
+    // being read, so it doesn't enter again.
+    if (document.documentElement.classList.contains("curtain-out"))
+      heroIntro.progress(1);
 
     const rail = document.querySelector(".timeline-rail");
     if (rail) {
