@@ -7,15 +7,8 @@
 .about-copy {
   position: relative;
   z-index: 3;
-  width: 50%;
-  margin-left: auto;
   max-width: 660px;
   padding-block: 36px;
-}
-:root[data-motion="reduced"] .about-copy {
-  width: 100%;
-  max-width: 800px;
-  margin-inline: auto;
 }
 .about-lead {
   font: 600 clamp(28px, 2.6vw, 40px)/1.25 var(--display);
@@ -47,15 +40,14 @@
   font-size: clamp(43px, 4vw, 66px);
   margin-bottom: 28px;
 }
-/* "Beyond the code": teaser beside the about links and a drawer from the right. */
 .about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px clamp(28px, 4vw, 56px);
   margin-top: 8px;
 }
+/* The real portrait. On wide screens the avatar of the hero turns into it; it
+   opens the "beyond the code" drawer. */
 .life-teaser {
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: auto 78px auto;
   align-items: center;
@@ -67,7 +59,6 @@
 .life-teaser:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 6px;
-  border-radius: 6px;
 }
 .life-teaser-note {
   font-size: 27px;
@@ -85,15 +76,14 @@
   stroke-linejoin: round;
   transition: transform 0.4s var(--ease-ui);
 }
-.about-copy .life-teaser .life-teaser-photo {
+.life-teaser .life-teaser-photo {
   position: relative;
   display: block;
-  width: 84px;
+  width: 112px;
   height: auto;
   flex: none;
-  padding: 5px 5px 20px;
+  padding: 6px 6px 25px;
   background: #f4f1ea;
-  border-radius: 3px;
   box-shadow:
     0 14px 30px -12px #000a,
     0 0 0 1px #0000000f;
@@ -105,19 +95,16 @@
 .life-teaser-photo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 30%;
-  border-radius: 1px;
 }
 .life-teaser-photo span {
   position: absolute;
-  inset: auto 0 3px;
+  inset: auto 0 5px;
   text-align: center;
   font:
-    600 11px/1 "Caveat",
+    600 15px/1 "Caveat",
     cursive;
-  font-size: 14px;
   color: #1c2b40;
 }
 .life-teaser:hover .life-teaser-note,
@@ -137,17 +124,58 @@
 }
 @media (min-width: 1000px) {
   .about-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(40px, 5vw, 96px);
+    align-content: center;
+    align-items: start;
     padding-block: 120px;
+  }
+  .about-copy {
+    grid-area: 1 / 2;
+  }
+  .life-teaser {
+    grid-area: 1 / 1;
+    justify-self: center;
+    grid-template-columns: auto 1fr;
+  }
+  .life-teaser-note {
+    font-size: 34px;
+  }
+  .life-teaser-arrow {
+    width: 104px;
+    height: 60px;
+    margin: 30px 0 0 8px;
+  }
+  .life-teaser .life-teaser-photo {
+    grid-column: 1 / -1;
+    width: min(25vw, 46svh, 400px);
+    margin-top: 10px;
+    padding: 14px 14px 62px;
+    transform: rotate(-3deg);
+  }
+  .life-teaser-photo span {
+    bottom: 18px;
+    font-size: 30px;
+  }
+  .life-teaser:is(:hover, :focus-visible) .life-teaser-photo {
+    transform: rotate(0deg) scale(1.03);
   }
 }
 @media (max-width: 999px) {
   .about-section {
+    display: block;
     min-height: 0;
   }
-  .about-copy {
-    width: 100%;
+  .about-copy,
+  .life-teaser {
     max-width: 750px;
-    margin: 0 auto;
+    margin-inline: auto;
+  }
+  .life-teaser {
+    width: 100%;
+    margin-top: 28px;
+    justify-content: start;
   }
   .about-lead {
     font-size: 35px;
