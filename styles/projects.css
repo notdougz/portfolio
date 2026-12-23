@@ -1,13 +1,8 @@
-/* Native sticky keeps the horizontal chapter stable while the page scrolls. */
 .projects-section {
   overflow: clip;
 }
 .project-pin {
   width: 100%;
-}
-.is-pinned .project-pin {
-  position: sticky;
-  top: var(--project-offset);
 }
 .projects-section .section-heading {
   display: flex;
@@ -31,10 +26,6 @@
 }
 .project-viewport::-webkit-scrollbar {
   display: none;
-}
-.is-pinned .project-viewport {
-  scroll-snap-type: none;
-  overflow-x: hidden;
 }
 .project-grid {
   display: flex;
@@ -281,9 +272,6 @@
   font: 600 14px/1.5 var(--mono);
   margin: 8px 0 15px;
 }
-.projects-section.is-pinned {
-  height: calc(var(--project-height) + var(--project-travel) + 80px);
-}
 .project-card::before,
 .project-card::after {
   content: "";
@@ -371,8 +359,9 @@
   will-change: transform;
 }
 .laptop-lid {
+  /* No z-index: with one, Chrome cuts the bottom of the screen once its top has
+     scrolled out of view. */
   position: relative;
-  z-index: 1;
   transform-origin: 50% 100%;
   backface-visibility: hidden;
   padding: 3.2% 3% 3.6%;
@@ -614,8 +603,6 @@
   padding-top: 16px;
 }
 @media (min-width: 1000px) {
-  /* Desktop keeps the pinned horizontal scroll on any window height: cards are
-   landscape (screenshot beside the text) so the whole pin fits under the header. */
   .projects-section {
     padding-block: 36px 56px;
   }
@@ -708,6 +695,11 @@
     width: 100%;
     max-width: 640px;
     padding-inline: 4%;
+  }
+  /* The keyboard leans towards the reader, below the screen: this is its room, so it
+     never covers the project's name. */
+  .laptop-body {
+    margin-bottom: max(11%, calc(41% - 90px));
   }
   .laptop-lid {
     border-radius: 12px 12px 6px 6px;
