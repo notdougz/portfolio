@@ -1,0 +1,219 @@
+/* What the pointer touches answers from the point it came in (scripts/hover.js). */
+.touch-word,
+.touch-paint {
+  position: relative;
+}
+/* The pieces of a word take only what they inherit: no rule of the place they are in. */
+.touch-word :is(.label, .word, .letter) {
+  all: unset;
+}
+.touch-word :is(.word, .letter) {
+  display: inline-block;
+}
+.touch-word .word {
+  white-space: nowrap;
+}
+/* The line under the words. */
+.touch-word::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--line-side, 0px) var(--line-bottom, -1px);
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: calc(var(--from, 50%) - var(--line-side, 0px)) 50%;
+  transition: transform 0.45s var(--ease-ui);
+}
+.touch-word.is-touched::after {
+  transform: none;
+}
+/* The painted copy of a button, over the button itself. */
+.touch-paint {
+  --edge: 1px;
+}
+.resume-link {
+  --edge: 0px;
+}
+.paint {
+  position: absolute;
+  inset: calc(-1 * var(--edge));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  padding: inherit;
+  border: var(--edge) solid transparent;
+  background: var(--blue) border-box;
+  color: var(--action-text);
+  pointer-events: none;
+}
+/* On a button that is already blue, the paint is the color of the text. */
+:is(.button:not(.button-outline), .resume-link) > .paint {
+  background-color: var(--text);
+  color: var(--bg);
+}
+:disabled > .paint {
+  display: none;
+}
+.touch-paint:active {
+  scale: 0.97;
+}
+.contact-section h2 .touch-word::after {
+  bottom: 0.02em;
+  height: 0.06em;
+}
+/* The menu and the tools: the line is as wide as what is written. */
+.site-header .touch-word {
+  --line-bottom: 5px;
+  --line-side: 12px;
+}
+.site-header .language-switch {
+  --line-side: 7px;
+}
+.site-header .theme-toggle,
+.social-rail .touch-word {
+  --line-side: 10px;
+}
+.site-header .navigation .touch-word {
+  --line-side: var(--pad);
+}
+.way {
+  position: absolute;
+  right: calc(var(--pad) - 9px);
+  top: 50%;
+  color: var(--blue);
+  font-style: normal;
+  line-height: 1;
+  margin-top: -0.5em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.is-touched > .way {
+  opacity: 1;
+}
+/* The word makes room for the arrow, and the line runs under both. */
+@media (min-width: 1200px) {
+  .site-header .navigation .touch-word {
+    --line-side: calc(var(--pad) - 8px);
+  }
+  .navigation .touch-word > span {
+    transition: translate 0.35s var(--ease-ui);
+  }
+  .navigation .is-touched > span {
+    translate: -7px 0;
+  }
+}
+@media (max-width: 1199px) {
+  .way {
+    display: none;
+  }
+}
+/* The icons act out what the button does. */
+[data-move] {
+  display: inline-block;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-touched [data-move] {
+    animation: move-through 0.5s var(--ease-ui);
+  }
+  .is-touched [data-move="down"] {
+    --to: 0 0.9em;
+    --back: 0 -0.9em;
+  }
+  .is-touched [data-move="up"] {
+    --to: 0 -0.9em;
+    --back: 0 0.9em;
+  }
+  .is-touched [data-move="away"] {
+    --to: 0.6em -0.6em;
+    --back: -0.6em 0.6em;
+  }
+  .is-touched [data-move="next"] {
+    --to: 0.9em 0;
+    --back: -0.9em 0;
+  }
+  .is-touched [data-move="back"] {
+    --to: -0.9em 0;
+    --back: 0.9em 0;
+  }
+  .is-touched [data-move="drop"] {
+    --to: 0 8px;
+    --back: 0 -10px;
+  }
+  .is-touched [data-move="spin"] {
+    animation-name: move-spin;
+    animation-duration: 0.7s;
+  }
+  .is-touched [data-move="look"] {
+    animation-name: move-look;
+    animation-duration: 0.7s;
+  }
+  .is-touched .theme-moon svg {
+    animation: move-rock 0.6s var(--ease-ui);
+  }
+  .is-touched .theme-sun svg {
+    animation: move-turn 0.6s var(--ease-ui);
+  }
+  .is-touched > svg:not([data-move], :has([data-move])) {
+    animation: move-ring 0.6s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .touch-word::after,
+  .way,
+  .navigation .touch-word > span {
+    transition: none;
+  }
+}
+@keyframes move-through {
+  40% {
+    translate: var(--to);
+    opacity: 0;
+  }
+  41% {
+    translate: var(--back);
+    opacity: 0;
+  }
+}
+@keyframes move-spin {
+  50% {
+    scale: 0 1;
+  }
+}
+@keyframes move-look {
+  25% {
+    translate: -3px -2px;
+  }
+  50% {
+    translate: 2px -3px;
+  }
+  75% {
+    translate: 2px 2px;
+  }
+}
+@keyframes move-rock {
+  30% {
+    rotate: -28deg;
+  }
+  65% {
+    rotate: 12deg;
+  }
+}
+@keyframes move-turn {
+  to {
+    rotate: 90deg;
+  }
+}
+@keyframes move-ring {
+  20% {
+    rotate: -14deg;
+  }
+  45% {
+    rotate: 11deg;
+  }
+  70% {
+    rotate: -6deg;
+  }
+}

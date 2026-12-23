@@ -106,7 +106,6 @@
   margin-left: 10px;
   background: var(--blue);
   color: var(--action-text);
-  transition: filter 0.2s;
 }
 .site-header .language-switch {
   min-width: 60px;
@@ -185,42 +184,18 @@
   .site-header :is(.launcher, .language-switch, .theme-toggle):hover {
     color: var(--blue);
   }
-  .site-header .resume-link:hover {
-    filter: brightness(1.12);
-  }
 }
-/* The line slides to the part being read; it is as wide as the word. */
+/* A dash slides to the part being read; under the pointer it becomes a line. */
 .nav-marker {
   position: absolute;
-  bottom: 0;
-  left: 0;
+  bottom: 5px;
+  left: -8px;
+  width: 16px;
   height: 2px;
-  background: linear-gradient(var(--blue) 0 0) center /
-    calc(100% - 2 * var(--pad)) no-repeat;
+  background: var(--blue);
   transition:
     translate 0.4s var(--ease-ui),
-    width 0.4s,
     opacity 0.3s;
-}
-.navigation > a {
-  overflow: hidden;
-}
-.roll {
-  display: block;
-  position: relative;
-  transition: transform 0.35s var(--ease-ui);
-  line-height: 1.5;
-}
-.roll:after {
-  position: absolute;
-  top: 190%;
-  left: 0;
-  content: attr(data-label);
-  white-space: nowrap;
-  color: var(--blue);
-}
-.navigation a:hover .roll {
-  transform: translateY(-190%);
 }
 @media (min-width: 1000px) {
   /* Below 1000px the menu is a panel under the header, out of its flow. */
@@ -242,7 +217,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .roll,
   .nav-marker {
     transition: none;
   }

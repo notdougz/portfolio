@@ -125,10 +125,7 @@ const nav = $(".navigation"),
 function locate() {
   const a = nav.querySelector(".active");
   marker.style.opacity = a ? 1 : 0;
-  if (a) {
-    marker.style.width = a.offsetWidth + "px";
-    marker.style.translate = a.offsetLeft + "px 0";
-  }
+  if (a) marker.style.translate = a.offsetLeft + a.offsetWidth / 2 + "px 0";
 }
 new MutationObserver(locate).observe(nav, {
   subtree: true,
@@ -137,12 +134,6 @@ new MutationObserver(locate).observe(nav, {
 });
 window.addEventListener("resize", locate);
 document.fonts.ready.then(locate);
-for (let a of all(".navigation > a")) {
-  const node = add(a, "span", "roll", a.textContent);
-  a.setAttribute("aria-label", node.textContent);
-  node.dataset.label = node.textContent;
-  a.firstChild.remove();
-}
 const rail = $(".timeline-rail");
 const mote = add(rail, "i", "mote", star);
 // The scenarios are illustrative. All content stays in the browser.
@@ -336,7 +327,7 @@ const launch = add(
   $(".header-actions"),
   "button",
   "launcher",
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0m-1.9 4.6L20 20"/></svg><kbd>' +
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" data-move="look"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0m-1.9 4.6L20 20"/></svg><kbd>' +
     (mac ? "⌘" : "Ctrl") +
     " K</kbd>",
 );
