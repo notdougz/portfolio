@@ -38,7 +38,7 @@ O DOCX fornecido controla a apresentação do currículo: Cambria, títulos em n
 
 Douglas confirmou em 24/12/2026: o site fica pronto em menos de 72 horas, a prévia é grátis, as alterações depois da entrega são feitas por Douglas, e o endereço na internet e o cadastro no Google Maps entram no serviço. Ainda não há resposta sobre desde quando contam as 72 horas, se as alterações são pagas e por quanto tempo vale o endereço; por isso a página não afirma nada sobre isso.
 
-Os botões de WhatsApp desta página e da página inicial usam o número da techdoug, informado por Douglas na mesma data. O currículo continua com o telefone pessoal.
+Os botões de WhatsApp desta página usam o número da techdoug, informado por Douglas na mesma data. O número pessoal fica no portfólio: no contato da página inicial e no currículo.
 
 A loja, a rua, o balcão do Doug e as imagens de prévia do link (`assets/og-sites.jpg` e `assets/og-sites-en.jpg`) são desenhados por `scripts/shop.js`. Quem atende no balcão é o mesmo avatar da página inicial. A letra dos títulos é a Bricolage Grotesque, a mesma dos posts, com a licença em `styles/fonts/`.
 
