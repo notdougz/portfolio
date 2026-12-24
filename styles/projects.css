@@ -442,15 +442,17 @@
 .has-laptop .laptop-canvas {
   touch-action: pan-y;
 }
+/* Two rows of five beside the title, so ten projects add no height. */
 .project-picker {
-  display: flex;
-  gap: clamp(15px, 2vw, 34px);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 0 clamp(14px, 1.7vw, 34px);
+  justify-items: start;
 }
 .project-picker button {
-  padding: 9px 0;
+  padding: 5px 0;
   border-bottom: 3px solid transparent;
-  font-size: 16px;
+  font-size: clamp(14px, 1.17vw, 16px);
   color: var(--muted);
   font-weight: 600;
 }
@@ -569,14 +571,27 @@
     width: 116%;
     height: 140%;
   }
+  /* A single row that scrolls sideways up to the edge of the screen. */
   .project-picker {
-    width: 100%;
-    gap: 2px 24px;
+    position: relative;
+    display: flex;
+    gap: 24px;
+    width: calc(100% + var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
   }
   .project-picker button {
+    flex: none;
     font-size: 14px;
     line-height: 1.15;
     min-height: 44px;
+  }
+  .project-picker button:focus-visible {
+    outline-offset: -2px;
   }
   .has-laptop .project-category {
     font-size: 14px;

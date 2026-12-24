@@ -91,6 +91,10 @@ function setProjectIndex(value) {
     slides[i].inert = !active;
     slides[i].setAttribute("aria-hidden", String(!active));
   });
+  // On narrow screens the picker scrolls: keep the open project's name in the middle.
+  const shortcut = shortcuts[index];
+  picker.scrollLeft =
+    shortcut.offsetLeft - (picker.clientWidth - shortcut.offsetWidth) / 2;
   current.textContent = String(index + 1).padStart(2, "0");
   total.textContent = String(cards.length).padStart(2, "0");
   previous.disabled = index === 0;
