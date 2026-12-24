@@ -18,7 +18,6 @@
   opacity: 0;
   pointer-events: none;
   transform-origin: 50% 60%;
-  filter: drop-shadow(0 6px 10px rgba(20, 0, 4, 0.28));
 }
 
 .petal img {
@@ -26,10 +25,6 @@
   width: 100%;
   height: 100%;
   user-select: none;
-}
-
-.petal-crossing {
-  filter: none;
 }
 
 /* Trechos da página, entre os textos, por onde uma pétala passa. */
@@ -121,11 +116,6 @@
   transform-origin: 98% 68%;
 }
 
-.petal-flower .flower-gather,
-.petal-flower .flower-rain {
-  filter: none;
-}
-
 /* No tema claro, um contorno fino segura o desenho sobre o fundo. */
 [data-theme="light"] .petal-flower {
   filter: drop-shadow(0 0 0.6px #0b0e14)
@@ -149,8 +139,10 @@
 }
 
 /* As pétalas que caem com a leitura ficam suaves, sem competir com o texto. */
+/* Só a opacidade as mostra e esconde: o quickSetter não aceita autoAlpha. */
 .petal-falling {
   left: 0;
   top: 0;
+  visibility: visible;
   filter: blur(0.4px);
 }

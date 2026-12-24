@@ -173,7 +173,6 @@ function wanderingPetals(layer, mobile) {
       size: `${40 * scale}px`,
       left: "100%",
       top: "calc(50% - var(--petal-size) / 2)",
-      className: "petal-crossing",
     });
     animations.push(
       gsap
@@ -387,10 +386,10 @@ function wanderingPetals(layer, mobile) {
 
 // Pétalas que caem conforme a leitura avança: cada trecho rolado solta uma pétala
 // no alto da tela, num ponto sorteado. Parada, a página não solta nenhuma. Ao
-// cair, a pétala desvia dos textos: quando passa sobre uma letra, é empurrada com
-// suavidade para a margem mais próxima, e fica mais clara enquanto não sai dali.
+// cair, a pétala desvia dos textos: quando passa sobre uma letra, fica mais clara e
+// é empurrada com suavidade para a margem mais próxima, se couber ali.
 const TEXT_SELECTOR =
-  "h1, h2, h3, h4, p, li, a, button, figcaption, summary, dt, dd, label, .project-card, .laptop-screen";
+  "h1, h2, h3, h4, p, li, a, button, figcaption, summary, dt, dd, label, .project-card, .laptop-screen, .experience-date, .about-facts, .demo-result, .use-case";
 
 function fallingPetals(layer, mobile) {
   const max = mobile ? 3 : 4;
@@ -403,10 +402,38 @@ function fallingPetals(layer, mobile) {
   let stopped = false;
   let count = 0;
 
+  // Onde começa e termina a linha de texto sob o ponto. O bloco costuma sobrar ao
+  // lado dela, e ali a pétala pode passar. Botões e imagens valem inteiros.
+  const range = document.createRange();
   function textBoxAt(x, y) {
     const hit = document.elementFromPoint(x, y)?.closest(TEXT_SELECTOR);
     if (!hit || hit.closest(".petal-layer, .site-header")) return null;
-    return hit.getBoundingClientRect();
+    if (hit.matches("a, button, .tech-item, .laptop-screen"))
+      return hit.getBoundingClientRect();
+    const gap = 6;
+    let left = Infinity;
+    let right = -Infinity;
+    const texts = document.createTreeWalker(hit, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      range.selectNode(texts.currentNode);
+      for (const line of range.getClientRects()) {
+        if (y < line.top - gap || y > line.bottom + gap) continue;
+        left = Math.min(left, line.left);
+        right = Math.max(right, line.right);
+      }
+    }
+    return x > left - gap && x < right + gap ? { left, right } : null;
+  }
+
+  // Procura no meio da pétala e nos dois lados logo abaixo, para ela clarear e
+  // desviar antes de tocar na letra.
+  function textUnder({ x, y, swayX, size }) {
+    const left = x + swayX;
+    return (
+      textBoxAt(left + size * 0.5, y + size * 0.5) ||
+      textBoxAt(left + size * 0.1, y + size * 1.3) ||
+      textBoxAt(left + size * 0.9, y + size * 1.3)
+    );
   }
 
   function spawn() {
@@ -459,9 +486,7 @@ function fallingPetals(layer, mobile) {
       p.y += p.fall * dt;
       p.swayX = Math.sin(p.age * 1.3 + p.phase) * p.sway;
       p.frame = (p.frame ?? 0) + 1;
-      if (p.frame % 4 === 0 || (p.overText && p.frame % 2 === 0))
-        p.box = textBoxAt(p.x + p.swayX, p.y);
-      else if (!p.overText) p.box = null;
+      if (p.frame % 4 === 0) p.box = textUnder(p);
       p.overText = !!p.box;
     }
     for (let i = active.length - 1; i >= 0; i--) {
@@ -471,29 +496,32 @@ function fallingPetals(layer, mobile) {
         const toLeft = p.x + p.swayX - p.box.left;
         const toRight = p.box.right - (p.x + p.swayX);
         const target = toLeft < toRight ? -1 : 1;
-        p.push += target * 160 * dt;
+        // Sem espaço ao lado, como no celular, ela só clareia e segue caindo.
+        const margin = target < 0 ? p.box.left : innerWidth - p.box.right;
+        if (margin > p.size + p.sway * 2) p.push += target * 160 * dt;
         p.push = gsap.utils.clamp(-90, 90, p.push);
       } else p.push *= 0.97;
+      // O balanço também precisa caber na tela.
       p.x = gsap.utils.clamp(
-        -p.size * 0.4,
-        innerWidth - p.size * 0.6,
+        p.sway - p.size * 0.2,
+        innerWidth - p.sway - p.size * 0.8,
         p.x + p.push * dt,
       );
       p.angle += p.turn * dt;
       const goal = p.overText ? peak * 0.35 : peak;
-      p.alpha += (goal - p.alpha) * Math.min(1, dt * 3);
+      p.alpha += (goal - p.alpha) * Math.min(1, dt * (p.overText ? 10 : 3));
       p.set ??= {
         x: gsap.quickSetter(p.petal, "x", "px"),
         y: gsap.quickSetter(p.petal, "y", "px"),
         rotation: gsap.quickSetter(p.petal, "rotation", "deg"),
         rotationY: gsap.quickSetter(p.petal, "rotationY", "deg"),
-        autoAlpha: gsap.quickSetter(p.petal, "autoAlpha"),
+        opacity: gsap.quickSetter(p.petal, "opacity"),
       };
       p.set.x(p.x + p.swayX);
       p.set.y(p.y);
       p.set.rotation(p.angle);
       p.set.rotationY(Math.sin(p.age * 1.7 + p.phase) * 55);
-      p.set.autoAlpha(p.alpha);
+      p.set.opacity(p.alpha);
       if (p.y > innerHeight + p.size * 2) {
         p.petal.remove();
         active.splice(i, 1);
