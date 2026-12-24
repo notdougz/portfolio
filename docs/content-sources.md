@@ -24,7 +24,7 @@ Não foram reproduzidos código privado, identificadores internos, clientes ou d
 
 Projetos confirmados no LinkedIn: barbearia, First API, Número Secreto, Amigo Secreto e Portfólio. Detalhes funcionais foram resumidos a partir das descrições. A publicação sobre CI/CD da barbearia informa 250 testes e GitHub Actions. Não foram acrescentadas métricas de impacto sem fonte.
 
-No site, o repositório `first-api` aparece como "API de tarefas", e Número Secreto e Amigo Secreto ficam juntos em "Outros projetos". O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Falta Douglas confirmar o atendimento em domicílio e, com autorização do cliente, acrescentar números de uso.
+No site, o repositório `first-api` aparece como "API de tarefas", e Número Secreto e Amigo Secreto ficam juntos em "Outros projetos". O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Em 24 de dezembro de 2026, Douglas informou que o projeto foi encerrado e que o sistema não é mais usado: por isso o texto fica no passado, sem números de uso e sem link para o endereço antigo. Falta Douglas confirmar o atendimento em domicílio.
 
 O texto de "Sobre mim" resume o que está em Experiências acima: a barbearia em 2025, a automação de faturamento na Appen Seguros e os cinco anos em hospitais (2020 a 2025).
 
