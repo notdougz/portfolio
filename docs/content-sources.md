@@ -7,7 +7,7 @@ Revisão: 23 de dezembro de 2026.
 Fonte principal: [LinkedIn de Douglas Oliveira](https://www.linkedin.com/in/douglas-oliveira-627088188/), incluindo as telas de experiências e projetos. Consulta de conteúdo profissional por meio do navegador autenticado. Não foram usados dados de mensagens ou análises privadas do perfil.
 
 - Humana AI: Desenvolvedor Full-Stack, março de 2026 até o momento, remoto. Plataforma de IA, Node.js/Next.js, React/TypeScript, LLMs, agentes, Vitest, Playwright e suporte SQL.
-- Appen Seguros: Desenvolvedor Full-Stack, novembro de 2025 a março de 2026, híbrido. Python, robôs de faturamento, Node.js/AdonisJS, React/TypeScript, integrações e suporte.
+- Appen Seguros: Desenvolvedor Full-Stack, novembro de 2025 a março de 2026, híbrido. Python, robôs de movimentação e de faturamento, Node.js/AdonisJS, React/TypeScript, integrações e suporte. Em 24 de dezembro de 2026, Douglas explicou que o trabalho era mais automatizar as movimentações (entrada e saída de pessoas nas seguradoras) do que o faturamento.
 - Autônomo: Desenvolvedor Full-Stack, maio a novembro de 2025, remoto. Sistema de barbearia e manutenção em produção.
 - Hospital e Maternidade Santa Joana: Assistente administrativo, janeiro de 2021 a maio de 2025.
 - Pro Matre Paulista: Mensageiro, março a dezembro de 2020. Corrigido o período do currículo antigo.
