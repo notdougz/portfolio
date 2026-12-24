@@ -183,15 +183,15 @@
     animation-name: move-look;
     animation-duration: 0.7s;
   }
-  .is-touched .theme-moon svg {
-    animation: move-rock 0.6s var(--ease-ui);
-  }
-  .is-touched .theme-sun svg {
-    animation: move-turn 0.6s var(--ease-ui);
-  }
   :is(.is-touched, .is-touched > .paint)
     > svg:not([data-move], :has([data-move])) {
     animation: move-ring 0.6s;
+  }
+  .is-touched :is(.theme-moon svg, svg.theme-moon) {
+    animation: move-rock 0.6s var(--ease-ui);
+  }
+  .is-touched :is(.theme-sun svg, svg.theme-sun) {
+    animation: move-turn 0.6s var(--ease-ui);
   }
 }
 @media (prefers-reduced-motion: reduce) {

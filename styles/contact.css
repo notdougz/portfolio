@@ -17,10 +17,22 @@
   margin-left: 12px;
 }
 .contact-intro {
-  max-width: 48ch;
+  max-width: 52ch;
+  text-wrap: balance;
   color: var(--muted);
   font-size: 18px;
   margin-top: 28px;
+}
+.contact-intro a {
+  padding-block: 10px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.contact-intro a:hover {
+  color: var(--blue);
 }
 .contact-bottom {
   display: flex;
@@ -113,6 +125,10 @@
   .contact-section {
     padding-block: 80px;
   }
+  /* Leaves the flower its place. */
+  .contact-intro {
+    max-width: min(52ch, 100% - 190px);
+  }
 }
 @media (max-width: 760px) {
   .contact-section {
@@ -128,6 +144,7 @@
     margin-left: 5px;
   }
   .contact-intro {
+    max-width: 52ch;
     font-size: 17px;
   }
   .contact-bottom {
