@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="[[pt-BR||en]]" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f6fa" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script>
+      // Before the first paint: the saved theme, and the layout that needs the script.
+      document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("douglas-theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch (error) {}
+    </script>
+    <title>
+      [[Sites sob medida para o seu negócio | techdoug||Custom websites for your
+      business | techdoug]]
+    </title>
+    <meta
+      name="description"
+      content="[[Seu negócio aberto 24h, na internet. Você me conta a ideia, eu monto uma prévia do site e você vê antes de decidir.||Your business open 24/7, online. You tell me the idea, I put together a preview of the website and you see it before you commit.]]"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="techdoug" />
+    <meta
+      property="og:title"
+      content="[[Seu negócio aberto 24h, na internet||Your business open 24/7, online]]"
+    />
+    <meta
+      property="og:description"
+      content="[[Sites sob medida. Você me conta a ideia, eu monto uma prévia e você vê antes de decidir.||Custom websites. You tell me the idea, I put together a preview and you see it before you commit.]]"
+    />
+    <meta
+      property="og:url"
+      content="[[https://techdoug.com/sites||https://techdoug.com/en/sites]]"
+    />
+    <meta
+      property="og:image"
+      content="[[https://techdoug.com/assets/og-sites.jpg||https://techdoug.com/assets/og-sites-en.jpg]]"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="[[Uma loja em pixel com a luz acesa, à noite||A pixel shop with its lights on at night]]"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="[[https://techdoug.com/sites||https://techdoug.com/en/sites]]"
+    />
+    <link rel="alternate" hreflang="pt-BR" href="https://techdoug.com/sites" />
+    <link rel="alternate" hreflang="en" href="https://techdoug.com/en/sites" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://techdoug.com/sites"
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/styles/fonts/bricolage-grotesque.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/styles/fonts/instrument-sans.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/sites.css" />
+    <script type="module" src="/scripts/sites.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "[[Criação de sites sob medida||Custom websites]]",
+        "serviceType": "[[Criação de sites||Website design]]",
+        "url": "[[https://techdoug.com/sites||https://techdoug.com/en/sites]]",
+        "provider": {
+          "@type": "Person",
+          "@id": "https://techdoug.com/#doug",
+          "name": "Douglas Oliveira",
+          "alternateName": "techdoug",
+          "url": "https://techdoug.com/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo"
+      >[[Pular para o conteúdo||Skip to content]]</a
+    >
+    <header class="topbar">
+      <a
+        class="logo"
+        href="[[/||/en]]"
+        aria-label="[[techdoug, página inicial||techdoug, home page]]"
+        ><svg
+          class="logo-mark"
+          viewBox="0 0 49 8"
+          aria-hidden="true"
+          focusable="false"
+          shape-rendering="crispEdges"
+        >
+          <path
+            fill="currentColor"
+            d="M2 0h1v1h-1zM2 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM28 0h1v1h-1zM28 1h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM30 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM34 5h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM36 2h1v1h-1zM40 2h1v1h-1zM36 3h1v1h-1zM40 3h1v1h-1zM36 4h1v1h-1zM40 4h1v1h-1zM36 5h1v1h-1zM40 5h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1zM43 2h1v1h-1zM44 2h1v1h-1zM45 2h1v1h-1zM46 2h1v1h-1zM42 3h1v1h-1zM46 3h1v1h-1zM42 4h1v1h-1zM46 4h1v1h-1zM43 5h1v1h-1zM44 5h1v1h-1zM45 5h1v1h-1zM46 5h1v1h-1zM46 6h1v1h-1zM42 7h1v1h-1zM43 7h1v1h-1zM44 7h1v1h-1zM45 7h1v1h-1z"
+          />
+          <rect class="logo-dot" x="48" y="6" width="1" height="1" /></svg
+      ></a>
+      <div class="topbar-actions">
+        <a class="topbar-link" href="[[/||/en]]">[[Portfólio||Portfolio]]</a>
+        <a
+          class="language-switch"
+          href="[[/en/sites||/sites]]"
+          lang="[[en||pt-BR]]"
+          hreflang="[[en||pt-BR]]"
+          aria-label="[[EN, view this page in English||PT, ver esta página em português]]"
+          >[[EN||PT]]</a
+        >
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="[[Ativar tema escuro||Switch to dark theme]]"
+        >
+          <svg
+            class="theme-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z" />
+          </svg>
+          <svg
+            class="theme-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
+        </button>
+        <a
+          class="key key-small topbar-key"
+          data-oi
+          href="https://wa.me/5511962778904?text=[[Oi%2C%20Doug!%20Vi%20a%20sua%20p%C3%A1gina%20de%20sites%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio.||Hi%20Doug!%20I%20saw%20your%20websites%20page%20and%20I%20want%20one%20for%20my%20business.]]"
+          target="_blank"
+          rel="noopener"
+          ><svg
+            class="wa"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+            /></svg
+          >[[Me manda um oi||Say hi]]</a
+        >
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- The day goes by as the page scrolls: the shop closes, the website stays on. -->
+      <section class="story" aria-labelledby="hero-title">
+        <div class="stage">
+          <canvas class="scene" aria-hidden="true"></canvas>
+          <div class="steps">
+            <div class="step is-active">
+              <h1 id="hero-title">
+                [[Seu negócio <mark>aberto</mark> 24h, na internet. ||Your
+                business <mark>open</mark> 24/7, online.]]
+              </h1>
+              <p>
+                [[Eu sou o Doug e faço sites sob medida. Você me conta a ideia,
+                eu monto uma prévia e você vê antes de decidir. ||I'm Doug and I
+                make custom websites. You tell me the idea, I put together a
+                preview and you see it before you commit.]]
+              </p>
+              <a
+                class="key"
+                data-oi
+                href="https://wa.me/5511962778904?text=[[Oi%2C%20Doug!%20Vi%20a%20sua%20p%C3%A1gina%20de%20sites%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio.||Hi%20Doug!%20I%20saw%20your%20websites%20page%20and%20I%20want%20one%20for%20my%20business.]]"
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  class="wa"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                  /></svg
+                >[[Me manda um oi||Say hi]]</a
+              >
+            </div>
+            <div class="step">
+              <h2>[[18h.<br />A porta fecha.||6 pm.<br />The door closes.]]</h2>
+              <p>
+                [[Você apaga a luz e vai para casa. ||You turn off the lights
+                and go home.]]
+              </p>
+            </div>
+            <div class="step">
+              <h2>
+                [[23h.<br />Alguém está procurando você. ||11 pm.<br />Someone
+                is looking for you.]]
+              </h2>
+              <p>
+                [[E a sua porta já fechou faz tempo. ||And your door closed
+                hours ago.]]
+              </p>
+              <p class="search" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16.5 16.5 4.5 4.5" />
+                </svg>
+                <span class="typed"><span></span></span>
+              </p>
+            </div>
+            <div class="step">
+              <h2>
+                [[O site atende mesmo com a porta fechada. ||Your website keeps
+                serving after you close.]]
+              </h2>
+              <p>
+                [[Ele mostra o que você faz, diz o horário e leva a pessoa para
+                o seu WhatsApp. ||It shows what you do, gives your hours and
+                takes people to your WhatsApp.]]
+              </p>
+            </div>
+          </div>
+          <p class="hand handwritten" aria-hidden="true">
+            [[escreve o nome do seu aqui||type your business name]]
+            <svg
+              viewBox="0 0 60 46"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 5c22-4 40 6 40 34m-9-8 9 9 8-10" />
+            </svg>
+          </p>
+          <label class="sign">
+            <span class="sr-only"
+              >[[Nome do seu negócio, na placa da loja||Your business name, on
+              the shop sign]]</span
+            >
+            <input
+              data-name-input
+              type="text"
+              maxlength="40"
+              autocomplete="organization"
+              autocapitalize="words"
+              spellcheck="false"
+              enterkeyhint="done"
+            />
+          </label>
+          <div class="phone story-phone" aria-hidden="true"></div>
+          <p class="message" aria-hidden="true">
+            <span class="message-icon"
+              ><svg
+                class="wa"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                /></svg
+            ></span>
+            <span
+              ><b>WhatsApp</b> <small>[[exemplo||example]]</small><br /><span
+                data-message
+              ></span
+            ></span>
+          </p>
+        </div>
+      </section>
+
+      <section class="look" aria-labelledby="look-title">
+        <div class="look-copy">
+          <h2 id="look-title">
+            [[Um site com a cara do seu negócio ||A website that looks like your
+            business]]
+          </h2>
+          <p class="lead">
+            [[Escreve o nome, escolhe um ramo e olha o celular mudar. O seu de
+            verdade eu faço do zero, com as suas fotos e do jeito que você
+            quiser. ||Type the name, pick a trade and watch the phone change.
+            The real one I make from scratch, with your photos and the way you
+            want it.]]
+          </p>
+          <div class="try">
+            <label class="field">
+              <span>[[Nome do seu negócio||Your business name]]</span>
+              <input
+                data-name-input
+                type="text"
+                maxlength="40"
+                autocomplete="organization"
+                autocapitalize="words"
+                spellcheck="false"
+                enterkeyhint="done"
+              />
+            </label>
+            <fieldset class="trades">
+              <legend class="sr-only">[[Ramo do negócio||Trade]]</legend>
+              <label class="trade"
+                ><input type="radio" name="trade" value="barbearia" /><span
+                  >[[Barbearia||Barbershop]]</span
+                ></label
+              >
+              <label class="trade"
+                ><input type="radio" name="trade" value="padaria" /><span
+                  >[[Padaria||Bakery]]</span
+                ></label
+              >
+              <label class="trade"
+                ><input type="radio" name="trade" value="oficina" /><span
+                  >[[Oficina||Car repair]]</span
+                ></label
+              >
+              <label class="trade"
+                ><input type="radio" name="trade" value="pet" /><span
+                  >Pet shop</span
+                ></label
+              >
+              <label class="trade"
+                ><input type="radio" name="trade" value="geral" checked /><span
+                  >[[Outro||Other]]</span
+                ></label
+              >
+            </fieldset>
+          </div>
+        </div>
+        <figure class="look-preview">
+          <div class="look-screen" aria-hidden="true">
+            <div class="phone look-phone"></div>
+          </div>
+          <figcaption>
+            [[Exemplo ilustrativo, com nomes inventados. ||Illustrative example
+            with made-up names.]]
+          </figcaption>
+        </figure>
+        <ul class="has">
+          <li>
+            [[Responde o que o cliente mais pergunta: o que você faz, o horário
+            e como chegar. ||Answers what customers ask most: what you do, your
+            hours and how to get there.]]
+          </li>
+          <li>
+            [[Um toque e a pessoa já está no seu WhatsApp. ||One tap and they
+            are already on your WhatsApp.]]
+          </li>
+          <li>
+            [[Fica bonito no celular e no computador, e pronto para aparecer no
+            Google com o nome do seu negócio. ||Looks good on phones and
+            computers, and is ready to show up on Google under your business
+            name.]]
+          </li>
+        </ul>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <div class="how-copy">
+          <h2 id="how-title">[[Comigo é assim||Working with me]]</h2>
+          <ol class="how-steps">
+            <li>
+              <span class="cap" aria-hidden="true">1</span>
+              <div>
+                <h3>[[Você me conta a ideia||You tell me the idea]]</h3>
+                <p>
+                  [[Por mensagem, do seu jeito. Não precisa ter nada pronto.
+                  ||By message, in your own words. Nothing needs to be ready.]]
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="cap" aria-hidden="true">2</span>
+              <div>
+                <h3>[[Eu monto uma prévia||I put together a preview]]</h3>
+                <p>
+                  [[Você abre no seu celular e vê como vai ficar. A prévia sai
+                  sem compromisso. ||You open it on your phone and see how it
+                  will look. The preview comes with no strings attached.]]
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="cap" aria-hidden="true">3</span>
+              <div>
+                <h3>
+                  [[Você vê antes de fechar||You see it before you commit]]
+                </h3>
+                <p>
+                  [[Quer mudar alguma coisa? Eu ajusto até ficar do seu jeito.
+                  ||Want to change something? I adjust it until it feels
+                  right.]]
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <figure class="chat">
+          <ul>
+            <li class="mine">
+              [[Oi, Doug! Quero um site para||Hi Doug! I want a website for]]
+              <span data-mine>[[o meu negócio||my business]]</span
+              ><b data-example></b>.
+            </li>
+            <li>
+              [[Oi! Me conta o que você faz e o que quer mostrar. ||Hi! Tell me
+              what you do and what you want to show.]]
+            </li>
+            <li class="mine" data-brief></li>
+            <li class="chat-preview">
+              <canvas class="chat-shop" aria-hidden="true"></canvas>
+              [[A prévia ficou pronta. Abre no celular e me fala o que achou.
+              ||The preview is ready. Open it on your phone and tell me what you
+              think.]]
+            </li>
+            <li class="mine">
+              [[Gostei! Só troca a primeira foto? ||I like it! Could you just
+              swap the first photo?]]
+            </li>
+            <li>
+              [[Trocada. Quer mudar mais alguma coisa?||Done. Anything else you
+              want to change?]]
+            </li>
+          </ul>
+          <figcaption>
+            [[Exemplo de conversa||Example of a conversation]]
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="who" aria-labelledby="who-title">
+        <div class="who-copy">
+          <h2 id="who-title">
+            [[Prazer, <span>eu sou o Doug</span>||Nice to meet you,
+            <span>I'm Doug</span>]]
+          </h2>
+          <p class="lead">
+            [[Sou desenvolvedor. Você fala direto comigo, do primeiro oi até o
+            site no ar. ||I'm a developer. You talk directly to me, from the
+            first hi until the website is live.]]
+          </p>
+        </div>
+        <figure class="who-photo">
+          <img
+            src="/assets/pindorama-720.webp"
+            width="720"
+            height="900"
+            alt="[[Foto do Doug sorrindo||Photo of Doug smiling]]"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            [[Fora do computador, eu jogo Ultimate Frisbee. ||Away from the
+            computer, I play Ultimate Frisbee.]]
+          </figcaption>
+        </figure>
+        <p class="who-more">
+          [[Também faço sistema. Este é o de uma barbearia: a agenda, os
+          clientes, os serviços e o que entrou no caixa, tudo no mesmo lugar.
+          ||I also build tools to run a business. This is a barbershop's:
+          bookings, customers, services and the money that came in, all in one
+          place.]]
+        </p>
+        <figure class="who-system">
+          <picture>
+            <source
+              media="(max-width: 760px)"
+              srcset="/assets/agenda-celular.webp"
+              width="728"
+              height="880"
+            />
+            <img
+              src="/assets/calendario-960.webp"
+              srcset="
+                /assets/calendario-960.webp   960w,
+                /assets/calendario-1600.webp 1600w
+              "
+              sizes="(max-width: 999px) 100vw, 56vw"
+              width="1600"
+              height="1135"
+              alt="[[Horários marcados no sistema da barbearia||Bookings in the barbershop system]]"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
+            [[Tela do próprio sistema, com dados fictícios. ||Screen from the
+            actual system, in Portuguese and with made-up data.]]
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doubts" aria-labelledby="doubts-title">
+        <h2 id="doubts-title">[[Antes de me chamar||Before you write]]</h2>
+        <div class="doubts-list">
+          <details name="doubts" open>
+            <summary>[[Quanto custa?||How much does it cost?]]</summary>
+            <p>
+              [[Depende do que o seu negócio precisa. Me conta a ideia e eu te
+              passo o valor direto, na conversa. Você só fecha depois de ver a
+              prévia. ||It depends on what your business needs. Tell me the idea
+              and I'll give you the price right there in the chat. You only
+              commit after you see the preview.]]
+            </p>
+          </details>
+          <details name="doubts">
+            <summary>
+              [[Já tenho Instagram. Preciso de site? ||I'm already on Instagram.
+              Do I need a website?]]
+            </summary>
+            <p>
+              [[O Instagram fala com quem já te segue. O site aparece para quem
+              ainda está procurando, e nem todo cliente tem Instagram.
+              ||Instagram reaches people who already follow you. A website is
+              there for people who are still looking, and not every customer
+              uses Instagram.]]
+            </p>
+          </details>
+          <details name="doubts">
+            <summary>
+              [[E se eu não gostar da prévia?||What if I don't like the
+              preview?]]
+            </summary>
+            <p>
+              [[Você me fala o que mudar e eu ajusto até ficar do seu jeito.
+              ||You tell me what to change and I adjust it until it feels
+              right.]]
+            </p>
+          </details>
+          <details name="doubts">
+            <summary>
+              [[Serve para o meu tipo de negócio? ||Does it work for my kind of
+              business?]]
+            </summary>
+            <p>
+              [[Serve. Pequeno ou grande, de qualquer ramo e de qualquer cidade:
+              cada site eu faço do zero para aquele negócio. ||It does. Small or
+              large, any trade and any city: I make each website from scratch
+              for that business.]]
+            </p>
+          </details>
+          <details name="doubts">
+            <summary>
+              [[E se eu precisar de mais do que um site? ||What if I need more
+              than a website?]]
+            </summary>
+            <p>
+              [[Agenda, cadastro de clientes, controle do caixa: também faço
+              sistema. Me conta como você trabalha hoje. ||Bookings, customer
+              records, money in and out: I build those too. Tell me how you work
+              today.]]
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing night" aria-labelledby="closing-title">
+        <canvas class="scene" aria-hidden="true"></canvas>
+        <div class="closing-copy">
+          <h2 id="closing-title">
+            [[Vamos começar pelo seu?||Shall we start with yours?]]
+          </h2>
+          <p>
+            [[Me conta do seu negócio. A prévia sai sem compromisso. ||Tell me
+            about your business. The preview comes with no strings attached.]]
+          </p>
+          <a
+            class="key"
+            data-oi
+            href="https://wa.me/5511962778904?text=[[Oi%2C%20Doug!%20Vi%20a%20sua%20p%C3%A1gina%20de%20sites%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio.||Hi%20Doug!%20I%20saw%20your%20websites%20page%20and%20I%20want%20one%20for%20my%20business.]]"
+            target="_blank"
+            rel="noopener"
+            ><svg
+              class="wa"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+              /></svg
+            >[[Me manda um oi||Say hi]]</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot night">
+      <p>© <span id="year">2026</span> techdoug</p>
+      <a href="mailto:doug.dev@hotmail.com">doug.dev@hotmail.com</a>
+      <a href="[[/||/en]]">[[Portfólio||Portfolio]]</a>
+    </footer>
+
+    <p class="bar">
+      <a
+        class="key"
+        data-oi
+        href="https://wa.me/5511962778904?text=[[Oi%2C%20Doug!%20Vi%20a%20sua%20p%C3%A1gina%20de%20sites%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio.||Hi%20Doug!%20I%20saw%20your%20websites%20page%20and%20I%20want%20one%20for%20my%20business.]]"
+        target="_blank"
+        rel="noopener"
+        ><svg
+          class="wa"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+          /></svg
+        >[[Me manda um oi||Say hi]]</a
+      >
+    </p>
+
+    <!-- The website inside the phones. scripts/sites.js fills it for each trade. -->
+    <template id="mini">
+      <div class="phone-screen">
+        <p class="phone-status">
+          <span>[[23:04||11:04]]</span><i></i>
+          <svg viewBox="0 0 46 12" fill="currentColor">
+            <path
+              d="M0 8h2.5v4H0zm4-2h2.5v6H4zm4-3h2.5v9H8zm4-3h2.5v12H12zM21 2h18a2.5 2.5 0 0 1 2.5 2.5v3A2.5 2.5 0 0 1 39 10H21a2.5 2.5 0 0 1-2.5-2.5v-3A2.5 2.5 0 0 1 21 2zm22 2.5h1.5v3H43z"
+            />
+          </svg>
+        </p>
+        <div class="mini">
+          <p class="mini-top"><b data-name></b><i></i></p>
+          <canvas class="mini-shop"></canvas>
+          <p class="mini-title" data-title></p>
+          <p class="mini-hours" data-hours></p>
+          <ul class="mini-list" data-list></ul>
+          <p class="mini-button">
+            <svg
+              class="wa"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+              /></svg
+            ><span data-button></span>
+          </p>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
