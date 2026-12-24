@@ -855,6 +855,305 @@ function slip() {
   };
 }
 
+/* Duas Folgas: the board of the week turns its tiles until everyone has two days off,
+   and the bar below says the shop is covered. */
+function roster() {
+  const group = new THREE.Group();
+  const board = new THREE.Group();
+  board.rotation.set(-0.55, -0.2, 0, "YXZ");
+  board.position.set(-0.1, 0, -0.35);
+  group.add(board);
+  const navy = matte("#1a1f45", { roughness: 0.55 });
+  const work = matte("#4a5ac0", { roughness: 0.5 });
+  const off = matte("#ffc72e", { roughness: 0.45 });
+  const back = box(5, 3.3, 0.16, 0.12, navy);
+  back.position.y = 1.65;
+  const { map } = picture(1000, 130, (context, w, h) => {
+    centered(context, `700 84px ${SANS}`, "#ffffff");
+    [...(isEnglish ? "MTWTFSS" : "STQQSSD")].forEach((day, i) =>
+      context.fillText(day, (i + 0.5) * (w / 7), h / 2 + 6),
+    );
+  });
+  const days = sticker(4.62, 0.6, map);
+  days.position.set(0, 2.92, 0.09);
+  const covered = box(
+    4.5,
+    0.16,
+    0.1,
+    0.05,
+    matte("#27b06c", { roughness: 0.4 }),
+  );
+  covered.position.set(0, 0.24, 0.1);
+  board.add(back, days, covered);
+
+  // The days off of each person, before and after.
+  const weeks = [
+    [
+      [0, 6],
+      [1, 2],
+      [4, 5],
+    ],
+    [
+      [2, 3],
+      [5, 6],
+      [0, 1],
+    ],
+  ];
+  const tiles = [0, 1, 2].flatMap((row) =>
+    [0, 1, 2, 3, 4, 5, 6].map((day) => {
+      const tile = box(0.58, 0.64, 0.12, 0.05, work, 2);
+      tile.position.set((day - 3) * 0.66, 2.25 - row * 0.72, 0.13);
+      tile.userData = { row, day, delay: day * 0.07 + row * 0.12 };
+      board.add(tile);
+      return tile;
+    }),
+  );
+  let week = -1; // none yet: everybody works every day
+  let since = Infinity;
+  const isOff = (index, { row, day }) =>
+    Boolean(weeks[index]?.[row].includes(day));
+  return {
+    group,
+    prepare() {
+      week = -1;
+      since = Infinity;
+    },
+    act(now) {
+      if (now > since && now - since < 1.4) return;
+      week = week < 0 ? 0 : 1 - week;
+      since = now;
+    },
+    update(now) {
+      const s = now - since - 0.15;
+      const before = week === 0 && s < 1.4 ? -1 : 1 - week;
+      for (const tile of tiles) {
+        const k = easeOut((s - tile.userData.delay) / 0.45);
+        const turns =
+          isOff(week, tile.userData) || isOff(before, tile.userData);
+        tile.rotation.x = turns ? Math.PI * (k - 1) : 0;
+        tile.material = isOff(k > 0.5 ? week : before, tile.userData)
+          ? off
+          : work;
+      }
+      const done = easeOut((s - 1) / 0.5);
+      covered.visible = done > 0.01;
+      covered.scale.x = Math.max(0.01, done);
+      covered.position.x = -2.25 * (1 - done);
+    },
+  };
+}
+
+/* Quem Pagou?: the pen crosses out who has paid and circles who has not. */
+function ledger() {
+  const group = new THREE.Group();
+  const desk = new THREE.Group();
+  desk.rotation.set(0.5, 0.1, 0, "YXZ");
+  desk.position.set(-0.25, 0.98, 0);
+  group.add(desk);
+  const back = box(4.5, 0.16, 4.2, 0.08, matte("#f29bb0", { roughness: 0.6 }));
+  const sheet = box(
+    4.1,
+    0.08,
+    3.8,
+    0.02,
+    matte("#fffdf6", { roughness: 0.9 }),
+    2,
+  );
+  sheet.position.set(0, 0.11, 0.06);
+  const people = [
+    ["Noemi", "180"],
+    ["Thiago", "240"],
+    ["Caio", "120"],
+    ["Yasmin", "180"],
+  ];
+  const { map } = picture(1025, 950, (context, w, h) => {
+    context.fillStyle = "#fffdf6";
+    context.fillRect(0, 0, w, h);
+    context.fillStyle = "#c9d4ea";
+    for (let i = 1; i < 5; i++) context.fillRect(0, i * 215 + 20, w, 4);
+    context.fillStyle = "#f29bb0";
+    context.fillRect(96, 0, 5, h);
+    context.fillStyle = "#1a1f45";
+    people.forEach(([name, amount], i) => {
+      context.textAlign = "left";
+      context.font = "700 150px Caveat";
+      context.fillText(name, 140, i * 215 + 205);
+      context.textAlign = "right";
+      context.font = `600 88px ${SANS}`;
+      context.fillText(amount, w - 60, i * 215 + 200);
+    });
+  });
+  const face = sticker(4.1, 3.8, map, { roughness: 0.9 });
+  face.rotation.x = -Math.PI / 2;
+  face.position.set(0, 0.155, 0.06);
+  desk.add(back, sheet, face);
+
+  const rowAt = (i) => -1.84 + i * 0.86 + 0.68;
+  const FROM = -1.55;
+  const LENGTH = 3.4;
+  const ink = matte("#2347c5", { roughness: 0.5 });
+  const paid = [0, 1, 3];
+  const lines = paid.map((i) => {
+    const line = box(LENGTH, 0.03, 0.09, 0.012, ink, 1);
+    line.position.set(0, 0.17, rowAt(i));
+    desk.add(line);
+    return line;
+  });
+  const circle = solid(
+    new THREE.TorusGeometry(1, 0.045, 10, 60),
+    matte("#e0372c", { roughness: 0.5 }),
+  );
+  circle.rotation.x = -Math.PI / 2;
+  circle.position.set(0, 0.17, rowAt(2));
+  desk.add(circle);
+
+  // The pen writes with the tip at its origin.
+  const pen = new THREE.Group();
+  const barrel = lathe(
+    [
+      [0, 0],
+      [0.05, 0.02],
+      [0.2, 0.42],
+      [0.23, 0.7],
+      [0.23, 2.4],
+      [0.2, 2.62],
+      [0, 2.66],
+    ],
+    matte("#1a1f45", { roughness: 0.3 }),
+    40,
+  );
+  const ring = solid(
+    new THREE.CylinderGeometry(0.245, 0.245, 0.14, 40),
+    matte("#f29bb0", { roughness: 0.35 }),
+  );
+  ring.position.y = 1.9;
+  pen.add(barrel, ring);
+  pen.rotation.set(0.35, 0, -0.62);
+  desk.add(pen);
+  const STROKE = 0.42;
+  const REST = new THREE.Vector3(1.15, 0.2, 1.62);
+  let since = Infinity;
+  return {
+    group,
+    prepare: () => (since = Infinity),
+    act(now) {
+      if (now > since && now - since < 2.4) return;
+      since = now;
+    },
+    update(now) {
+      const s = now - since - 0.2;
+      const spot = Math.min(paid.length - 1, Math.floor(s / STROKE));
+      lines.forEach((line, i) => {
+        const k = easeOut((s - i * STROKE) / (STROKE * 0.72));
+        line.visible = k > 0.01;
+        line.scale.x = Math.max(0.01, k);
+        line.position.x = FROM + (LENGTH * k) / 2;
+      });
+      const end = s - paid.length * STROKE;
+      if (s > 0 && end < 0) {
+        const t = (s % STROKE) / STROKE;
+        // Along the line, then lifted back to the start of the next one.
+        const k = t < 0.72 ? easeOut(t / 0.72) : 1 - (t - 0.72) / 0.28;
+        pen.position.set(
+          FROM + LENGTH * k,
+          0.18 + (t < 0.72 ? 0 : Math.sin(((t - 0.72) / 0.28) * Math.PI) * 0.5),
+          rowAt(paid[spot]),
+        );
+      } else {
+        const k = s < 0 ? 1 : easeOut(end / 0.6);
+        pen.position.set(FROM + LENGTH, 0.18, rowAt(paid.at(-1))).lerp(REST, k);
+        pen.position.y += Math.sin(clamp(k) * Math.PI) * 0.6;
+      }
+      const pop = Math.max(0.01, spring((end - 0.25) / 0.5));
+      circle.visible = end > 0.25;
+      circle.scale.set(1.95 * pop, 0.5 * pop, 1);
+    },
+  };
+}
+
+/* Tarja: black bars fall over the personal data. On the next click they leave and the
+   names come back. */
+function redaction() {
+  const group = new THREE.Group();
+  const card = new THREE.Group();
+  card.rotation.set(-0.62, -0.18, 0, "YXZ");
+  card.position.set(-0.1, 0, -0.3);
+  group.add(card);
+  const text = isEnglish
+    ? [
+        ["Hi, this is", "Noemi Z."],
+        ["my ID is", "123.456"],
+        ["I live at", "Acácias St."],
+      ]
+    : [
+        ["Oi, aqui é a", "Noemi Z."],
+        ["meu CPF é", "123.456"],
+        ["moro na", "R. Acácias"],
+      ];
+  const { map } = picture(1200, 780, (context, w, h) => {
+    context.fillStyle = "#fdfffb";
+    context.fillRect(0, 0, w, h);
+    context.textBaseline = "middle";
+    text.forEach(([before, secret], i) => {
+      const y = 150 + i * 235;
+      context.font = `600 84px ${SANS}`;
+      context.fillStyle = "#12211c";
+      context.fillText(before, 60, y);
+      context.fillStyle = "#c8102e";
+      context.fillRect(w - 610, y - 80, 560, 160);
+      context.fillStyle = "#ffffff";
+      context.fillText(secret, w - 575, y + 4, 490);
+    });
+  });
+  const back = box(4.9, 3.3, 0.14, 0.06, matte("#8fd3bd", { roughness: 0.6 }));
+  back.position.y = 1.65;
+  const face = sticker(4.62, 3, map, { roughness: 0.9 });
+  face.position.set(0, 1.65, 0.075);
+  card.add(back, face);
+  const black = matte("#0c0d0f", { roughness: 0.35 });
+  const bars = text.map((_, i) => {
+    const bar = box(2.4, 0.74, 0.2, 0.05, black);
+    bar.position.y = 1.65 + 1.5 - ((150 + i * 235) / 780) * 3;
+    card.add(bar);
+    return bar;
+  });
+  let covers = false;
+  let since = Infinity;
+  return {
+    group,
+    prepare() {
+      covers = false;
+      since = Infinity;
+    },
+    act(now) {
+      if (now > since && now - since < 1) return;
+      covers = !covers;
+      since = now;
+    },
+    update(now) {
+      let thud = 0;
+      bars.forEach((bar, i) => {
+        const s = now - since - 0.15 - i * 0.22;
+        if (covers) {
+          const k = clamp(s / 0.2) ** 2;
+          bar.visible = s > 0;
+          bar.position.x = 1.04;
+          bar.position.z = 0.17 + 2.6 * (1 - k);
+          bar.rotation.z = 0.3 * (1 - k);
+          if (s > 0.2 && s < 0.4) thud += Math.sin((s - 0.2) * 50) * (0.4 - s);
+        } else {
+          const k = clamp(s / 0.45) ** 2;
+          bar.visible = since < Infinity && k < 1;
+          bar.position.x = 1.04 + 2.4 * k;
+          bar.position.z = 0.17 + 1.2 * k;
+          bar.rotation.z = -0.5 * k;
+        }
+      });
+      card.rotation.x = -0.62 - thud * 0.25;
+    },
+  };
+}
+
 /* The barber shop: its pole. */
 function pole() {
   const group = new THREE.Group();
@@ -930,6 +1229,9 @@ const KINDS = {
   house: [house, 1.02, 0.52, 0.215],
   robot: [robot, 1, 0.52, 0.2],
   slip: [slip, 0.92, 0.66, 0.245],
+  roster: [roster, 0.92, 0.66, 0.23],
+  ledger: [ledger, 0.86, 0.58, 0.22],
+  redaction: [redaction, 0.92, 0.66, 0.235],
   pole: [pole, 1.2, 0.52, 0.18],
 };
 export const createProps = (names) =>
