@@ -372,7 +372,10 @@ html:not(.js)
     .try,
     .look-preview,
     .chat-shop,
-    [data-brief]
+    [data-brief],
+    .press,
+    .system-copy .trades,
+    .system-about
   ) {
   display: none;
 }
@@ -788,6 +791,7 @@ html:not(.js) .sign {
 .trade {
   position: relative;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .trade input {
   position: absolute;
@@ -810,8 +814,7 @@ html:not(.js) .sign {
   box-shadow: 0 5px 0 var(--side);
   transition:
     transform 0.14s var(--ease-ui),
-    box-shadow 0.14s var(--ease-ui),
-    background 0.2s;
+    box-shadow 0.14s var(--ease-ui);
 }
 :root[data-theme="dark"] .trade span {
   --face: #273345;
@@ -925,7 +928,7 @@ figcaption {
   font: 700 26px/1 var(--mono);
   box-shadow: 0 7px 0 var(--key-side);
 }
-.is-pressed .cap {
+.has-arrived .cap {
   animation: press 0.42s var(--ease-ui);
 }
 @keyframes press {
@@ -976,46 +979,148 @@ figcaption {
   text-align: right;
 }
 
-/* Who does it */
+/* Who does it: Doug at his own counter, and a system he made */
 .who {
   display: grid;
-  grid-template:
-    "photo copy"
-    "more system" / minmax(0, 330px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: center;
-  gap: 60px clamp(40px, 6vw, 100px);
+  gap: clamp(90px, 9vw, 140px) clamp(40px, 6vw, 100px);
 }
-.who-photo {
-  grid-area: photo;
+/* Measured in the pixels of the drawing, like the shop. */
+.counter {
+  --px: 3px;
+  display: grid;
+  justify-content: center;
 }
-.who-copy {
-  grid-area: copy;
+.booth {
+  position: relative;
+  width: calc(120 * var(--px));
+  height: calc(134 * var(--px));
 }
-.who-more {
-  grid-area: more;
+.booth .scene {
+  width: 100%;
+  height: 100%;
 }
-.who-system {
-  grid-area: system;
+.booth-person {
+  position: absolute;
+  left: calc(20 * var(--px));
+  top: calc(41 * var(--px));
+  width: calc(76 * var(--px));
+  height: calc(68 * var(--px));
+  overflow: hidden;
 }
-.who h2 span {
-  display: inline-block;
-}
-.who img {
+.booth-person img {
   width: 100%;
   height: auto;
 }
-.who .lead {
-  max-width: 32ch;
-  margin-top: 22px;
-  font-size: 24px;
+.js .booth-person img {
+  transform: translateY(58%);
+}
+/* Doug comes up from behind the counter. */
+.js .has-arrived img {
+  transform: none;
+  transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.who h2 {
+  font-size: clamp(42px, 4.9vw, 78px);
+  line-height: 1;
+}
+.who h2 span {
+  display: block;
+}
+.who-copy .lead {
+  max-width: 30ch;
+  margin-top: 26px;
+  font-size: clamp(22px, 1.75vw, 28px);
   line-height: 1.45;
 }
-.who-system img {
-  border: 1px solid var(--line);
+/* Centered on the screen, not on the screen and its caption. */
+.system-copy {
+  padding-bottom: 44px;
 }
-.who figcaption {
-  margin-top: 14px;
+.system-copy h3 {
+  font-size: clamp(32px, 3.2vw, 50px);
+  line-height: 1.06;
 }
+.system-copy .lead {
+  max-width: 38ch;
+  margin-top: 18px;
+}
+.system-copy .lead,
+.system-about {
+  font-size: clamp(20px, 1.5vw, 24px);
+}
+.system-copy .trades {
+  margin-top: 30px;
+}
+/* One part at a time, all in the same place: nothing around them moves. */
+.system-about,
+.monitor {
+  display: grid;
+}
+.system-about > *,
+.monitor > * {
+  grid-area: 1 / 1;
+}
+.system-about {
+  margin-top: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.system-about > * {
+  visibility: hidden;
+}
+.system-about .is-on {
+  visibility: visible;
+}
+.monitor {
+  padding: 12px;
+  border-radius: 18px;
+  background: #05070b;
+  box-shadow:
+    0 0 0 1.5px #46556a,
+    0 24px 50px -18px rgba(3, 8, 16, 0.55);
+}
+.monitor img {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+/* The next screen comes down over the last one, like the door of the shop. */
+.monitor picture {
+  visibility: hidden;
+  clip-path: inset(0 0 100%);
+  transition:
+    clip-path 0s 0.5s,
+    visibility 0s 0.5s;
+}
+.monitor .is-on {
+  z-index: 1;
+  visibility: visible;
+  clip-path: inset(0);
+  transition: clip-path 0.5s var(--ease-ui);
+}
+.system figcaption {
+  margin-top: 20px;
+}
+/* Four keys on a line or two and two, never one left alone. */
+@media (max-width: 760px), (min-width: 1000px) and (max-width: 1399px) {
+  .system-copy .trades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .system-copy .trade span {
+    justify-content: center;
+  }
+}
+/* On large screens nothing grows forever, and the edges still meet the page's. */
+@media (min-width: 1700px) {
+  .who {
+    grid-template-columns: 600px 720px;
+    justify-content: space-between;
+  }
+}
+
 /* Doubts */
 .doubts {
   display: grid;
@@ -1119,12 +1224,30 @@ figcaption {
   }
   .look,
   .how,
+  .who,
   .doubts {
     display: grid;
     grid-template: none / minmax(0, 1fr);
   }
   .look > * {
     grid-area: auto;
+  }
+  .who {
+    gap: 40px;
+  }
+  .counter {
+    justify-self: center;
+    width: min(100%, 480px);
+  }
+  .who h2 {
+    font-size: clamp(33px, 10.7vw, 60px);
+  }
+  .system-copy {
+    margin-top: 60px;
+    padding: 0;
+  }
+  .system-copy h3 {
+    font-size: clamp(30px, 8vw, 42px);
   }
   .look-phone {
     --w: min(300px, 100vw - 2 * var(--gutter));
@@ -1291,25 +1414,15 @@ figcaption {
     max-width: 90%;
   }
   .who {
-    grid-template: none / minmax(0, 1fr);
     gap: 34px;
   }
-  .who > * {
-    grid-area: auto;
-  }
-  .who h2 span {
-    display: block;
-  }
-  .who-photo img {
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: 50% 0;
-  }
-  .who .lead {
+  .who-copy .lead {
+    margin-top: 18px;
     font-size: 20px;
   }
-  .who-more {
-    margin-top: 14px;
+  .system-copy .lead,
+  .system-about {
+    font-size: 19px;
   }
   .closing-copy p {
     font-size: 18px;

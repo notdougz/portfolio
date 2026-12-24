@@ -1,6 +1,7 @@
 import "./visits.js";
 import "./hover.js";
 import {
+  booth,
   cat,
   clock,
   letters,
@@ -169,7 +170,7 @@ const DAY = english ? 12 : 24;
 const WORDS = english ? ["OPEN", "CLOSED"] : ["ABERTO", "FECHADO"];
 
 /* The visitor's business: a name, if they wrote one, and a trade. */
-const mine = { name: "", trade: "geral" };
+const mine = { name: "", trade: $("[name=trade]:checked").value };
 const nameInputs = all("[data-name-input]");
 const trades = all("[name=trade]");
 const links = all("[data-oi]");
@@ -284,6 +285,24 @@ $(".mini-button", lookScreen).addEventListener("click", () => {
   clearTimeout(quiet);
   quiet = setTimeout(() => lookScreen.classList.remove("has-message"), 5000);
 });
+
+/* The system: each key opens a part of it, on the screen and in the words. */
+function openPart() {
+  const { value } = $("[name=part]:checked");
+  for (const part of all("[data-part]"))
+    part.classList.toggle("is-on", part.dataset.part === value);
+}
+openPart();
+for (const key of all("[name=part]")) key.addEventListener("change", openPart);
+// The browser leaves hidden images for later. These must be ready before the first press.
+new IntersectionObserver(
+  ([{ isIntersecting }], observer) => {
+    if (!isIntersecting) return;
+    for (const image of all(".monitor img")) image.loading = "eager";
+    observer.disconnect();
+  },
+  { rootMargin: "50%" },
+).observe($(".system"));
 
 /* The scenes. */
 const story = $(".story");
@@ -519,6 +538,21 @@ function drawClosing(p, time) {
   cat(ctx, left + 68, ground + 4, 1, time);
 }
 
+/* Doug's counter, 120 pixels wide. The person is an image between two drawings. */
+const counter = $(".counter");
+const layers = all(".booth .scene").map((canvas) => {
+  canvas.width = 120;
+  canvas.height = 134;
+  return canvas.getContext("2d");
+});
+function measureCounter() {
+  const dpr = Math.min(devicePixelRatio || 1, 4);
+  const room = Math.min(counter.clientWidth / 120, 5);
+  // It may go a little over its column, to not lose a whole size for so little.
+  const px = Math.floor(room * dpr + 0.3) / dpr;
+  counter.style.setProperty("--px", `${px}px`);
+}
+
 /* The page's chrome: night colors on the header, and the bar on phones. */
 const heroButton = $(".step .key");
 function chrome() {
@@ -592,6 +626,8 @@ function frame(now) {
       time,
     );
   }
+  if (seen.has(counter) && (dirty || idle))
+    booth(...layers, { night: root.dataset.theme === "dark" ? 1 : 0, time });
   if (dirty || idle) drawn = now;
   dirty = false;
 }
@@ -602,6 +638,7 @@ for (const event of ["focus", "blur"])
   signInput.addEventListener(event, () => (dirty = true));
 new ResizeObserver(measure).observe(stage);
 new ResizeObserver(measure).observe(closing);
+new ResizeObserver(measureCounter).observe(counter);
 const watcher = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries)
     isIntersecting ? seen.add(target) : seen.delete(target);
@@ -609,6 +646,7 @@ const watcher = new IntersectionObserver((entries) => {
 });
 watcher.observe(stage);
 watcher.observe(closing);
+watcher.observe(counter);
 addEventListener("scroll", chrome, { passive: true });
 addEventListener("resize", chrome);
 heroButton.addEventListener("focus", () => {
@@ -617,16 +655,18 @@ heroButton.addEventListener("focus", () => {
 requestAnimationFrame(frame);
 requestAnimationFrame(chrome);
 
-// The keys 1, 2 and 3 go down once, as each step arrives.
-const press = new IntersectionObserver(
+// What moves once, as it arrives: the keys 1, 2 and 3 go down, and Doug comes up from
+// behind the counter.
+const arrival = new IntersectionObserver(
   (entries) => {
     for (const { target, isIntersecting } of entries)
       if (isIntersecting) {
-        target.classList.add("is-pressed");
-        press.unobserve(target);
+        target.classList.add("has-arrived");
+        arrival.unobserve(target);
       }
   },
   { rootMargin: "0px 0px -25% 0px" },
 );
-for (const step of all(".how-steps li, .chat li")) press.observe(step);
+for (const step of all(".how-steps li, .chat li, .booth-person"))
+  arrival.observe(step);
 $("#year").textContent = new Date().getFullYear();
