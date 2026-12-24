@@ -173,7 +173,6 @@ function wanderingPetals(layer, mobile) {
       size: `${40 * scale}px`,
       left: "100%",
       top: "calc(50% - var(--petal-size) / 2)",
-      className: "petal-crossing",
     });
     animations.push(
       gsap
