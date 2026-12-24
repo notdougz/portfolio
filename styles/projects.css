@@ -104,23 +104,6 @@
 .project-image:hover img {
   transform: scale(1.025);
 }
-.image-action {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: var(--bg);
-  color: var(--blue);
-  font-size: 0;
-  box-shadow: 0 2px 14px #0003;
-}
-.image-action::after {
-  content: "↗︎";
-  font-size: 23px;
-}
 .project-detail {
   display: flex;
   flex-direction: column;
@@ -135,82 +118,6 @@
   color: var(--muted);
   line-height: 1.6;
   font-size: 15px;
-}
-/* The case study: what the client needed, what was decided and what came out. */
-.project-case {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  font-size: clamp(16px, 1.2vw, 19px);
-  line-height: 1.5;
-}
-.project-case div {
-  display: grid;
-  grid-template-columns: 6em 1fr;
-  gap: 4px 16px;
-}
-.project-case dt {
-  font-weight: 600;
-  color: var(--text);
-}
-.project-case dd {
-  margin: 0;
-  color: var(--muted);
-}
-.project-list {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.project-list li {
-  padding: 14px 0 4px;
-  border-top: 1px solid var(--line);
-}
-.project-list h4 {
-  margin: 0;
-  font: 700 20px/1.25 var(--display);
-  letter-spacing: -0.02em;
-}
-.project-list p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.project-list a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-right: 24px;
-  font-size: 15px;
-  font-weight: 600;
-}
-.project-list a:first-of-type,
-.project-list a:hover {
-  color: var(--blue);
-}
-.tags {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 22px;
-}
-.tags span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 14px;
-}
-.tags img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-  filter: grayscale(1) brightness(0) invert(0.9);
-}
-:root[data-theme="light"] .tags img {
-  filter: brightness(0.2);
 }
 .project-links {
   display: flex;
@@ -230,37 +137,6 @@
 }
 .project-links a:hover {
   color: var(--blue);
-}
-.project-navigation {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding-top: 18px;
-}
-.project-progress {
-  flex: 1;
-  height: 2px;
-  background: var(--line);
-}
-.project-progress > span {
-  display: block;
-  height: 100%;
-  background: var(--blue);
-  transform-origin: left;
-}
-.project-navigation button {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  font-size: 22px;
-}
-.project-navigation button:hover:not(:disabled) {
-  color: var(--blue);
-  border-color: var(--blue);
-}
-.project-navigation button:disabled {
-  opacity: 0.35;
-  cursor: default;
 }
 .project-image img.image-loading {
   opacity: 0;
@@ -293,40 +169,6 @@
 .project-card:hover .project-image img {
   transform: scale(1.045);
 }
-.project-index {
-  margin-bottom: 10px;
-  font: 500 12px/1 var(--mono);
-  letter-spacing: 0.08em;
-  color: var(--blue);
-}
-.project-metrics {
-  display: flex;
-  margin: 16px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-.project-metrics div {
-  flex: 1;
-  min-width: 0;
-  padding-right: 12px;
-}
-.project-metrics div + div {
-  padding-left: 14px;
-  border-left: 1px solid var(--line);
-}
-.project-metrics dt {
-  font: 700 22px/1.1 var(--display);
-  letter-spacing: -0.02em;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-.project-metrics dd {
-  margin: 5px 0 0;
-  font: 500 12px/1.35 var(--mono);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--subtle);
-}
 /* Projects inside a notebook: the screenshots slide within the screen, which
    clips them like a slide deck, and the details beside it follow along. */
 .has-laptop .project-viewport {
@@ -343,16 +185,18 @@
 }
 .project-laptop {
   position: relative;
-  width: min(100%, calc((100svh - 300px) * 1.5));
+  width: min(94%, calc((100svh - 300px) * 1.42));
   margin-inline: auto;
-  padding-inline: 5%;
+  /* The keyboard half comes out 9.8% on each side of the screen. */
+  padding-inline: 8.25%;
   perspective: 2000px;
   perspective-origin: 50% 20%;
 }
 .laptop-body {
   position: relative;
   transform-style: preserve-3d;
-  margin-bottom: 11%;
+  /* The room of the keyboard half, which is outside the flow. */
+  margin-bottom: 24.7%;
   transform-origin: 50% 85%;
   will-change: transform;
 }
@@ -362,25 +206,23 @@
   position: relative;
   transform-origin: 50% 100%;
   backface-visibility: hidden;
-  padding: 3.2% 3% 3.6%;
-  border-radius: 18px 18px 8px 8px;
-  background: linear-gradient(180deg, #23272f, #111318);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    0 0 0 1px #05060a;
+  padding: 2.4% 2.4% 4%;
+  border-radius: 4.2% / 6.4%;
+  /* Black glass around the screen, with a thin edge of aluminium. */
+  background: #050506;
+  box-shadow: 0 0 0 2px #8f939a;
 }
 .laptop-lid::before {
   /* Camera. */
   content: "";
   position: absolute;
-  top: 1.35%;
+  top: 1.8%;
   left: 50%;
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
-  background: #2c313b;
-  box-shadow: inset 0 0 0 1.5px #0b0d11;
-  transform: translate(-50%, -25%);
+  background: #1d2633;
+  transform: translate(-50%, -50%);
 }
 .laptop-screen {
   position: relative;
@@ -432,42 +274,57 @@
 .has-laptop .laptop-slide:hover img {
   transform: scale(1.03);
 }
+/* The keyboard half and the objects on it are pictures of the WebGL model
+   (laptop-model.js and laptop-props.js), all from the same point of view. */
 .laptop-deck {
-  /* Keyboard half, hinged under the screen and tilted towards the reader. */
   position: absolute;
   top: 100%;
-  left: -5.5%;
-  /* Width and height are written out: given both sides and an aspect-ratio, Safari
-     leaves the padding out and the keyboard comes out narrower than the screen. */
-  width: 111%;
-  height: 105%;
-  padding: 4% 6% 0;
-  border-radius: 6px 6px 18px 18px;
-  background: linear-gradient(180deg, #2e323b, #1a1d23 70%, #121419);
-  box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 0.12),
-    inset 0 -6px 0 #0c0d11;
-  transform-origin: 50% 0;
-  transform: rotateX(81deg);
+  left: -9.8%;
+  width: 119.7%;
+  aspect-ratio: 1350 / 290;
+  margin-top: -0.98%;
+  background: url("../assets/notebook/deck.webp") center / 100% 100%;
   backface-visibility: hidden;
 }
-.laptop-keys {
-  display: block;
-  height: 46%;
-  border-radius: 6px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 1.2%, #0b0c10 1.2% 1.8%),
-    repeating-linear-gradient(180deg, #24272e 0 14%, #0b0c10 14% 16.6%);
-  box-shadow: 0 0 0 4px #0f1115;
+.laptop-prop {
+  position: absolute;
+  top: -66.6%;
+  left: 46.5%;
+  width: 53.9%;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 86%;
+  animation: laptop-prop 0.85s 0.3s both paused;
 }
-.laptop-pad {
-  display: block;
-  width: 36%;
-  height: 30%;
-  margin: 5% auto 0;
-  border-radius: 8px;
-  background: #24272e;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+.laptop-prop:not([src]) {
+  visibility: hidden;
+}
+.is-seen .laptop-prop {
+  animation-play-state: running;
+}
+/* Out of the screen, over in an arc, and a soft landing. */
+@keyframes laptop-prop {
+  0% {
+    transform: translate(-44%, -96%) scale(0.1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-20%, -58%) scale(0.8);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  72% {
+    transform: none;
+  }
+  84% {
+    transform: scale(1.04, 0.92);
+  }
+  100% {
+    transform: none;
+  }
 }
 .laptop-shadow {
   /* Soft floor light under the notebook. */
@@ -476,7 +333,7 @@
   right: 8%;
   top: 100%;
   height: 42px;
-  margin-top: 8px;
+  margin-top: -16px;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
   pointer-events: none;
@@ -484,6 +341,38 @@
 }
 :root[data-theme="light"] .laptop-shadow {
   background: radial-gradient(closest-side, rgb(16 24 40 / 0.28), transparent);
+}
+/* The arrows live on the notebook, one on each side of the screen. */
+.project-stage .icon-button {
+  position: absolute;
+  z-index: 3;
+  top: 36%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 22px;
+  transition: opacity 0.3s;
+}
+.project-stage .icon-button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+/* They wait for the notebook to arrive. */
+.project-laptop:not(.is-seen) .icon-button {
+  opacity: 0;
+}
+.project-prev {
+  left: calc(8.25% - 36px);
+}
+.project-next {
+  right: calc(8.25% - 36px);
+}
+/* Without scripts there is nothing for them to move. */
+.projects-section:not(.has-laptop) .project-navigation {
+  display: none;
 }
 .has-laptop .project-grid {
   display: grid;
@@ -525,9 +414,6 @@
   transform: none;
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
-.has-laptop .project-index {
-  opacity: 1;
-}
 /* WebGL notebook: the canvas is larger than the notebook box so the turn has
    room; the CSS notebook keeps the layout and stays for the screen readers. */
 .laptop-canvas {
@@ -550,9 +436,6 @@
 .projects-section.has-laptop {
   overflow-x: clip;
   overflow-y: visible;
-}
-.has-3d .laptop-body {
-  margin-bottom: 15%;
 }
 /* The project stage handles horizontal swipes itself; vertical scroll stays. */
 .has-laptop .project-stage,
@@ -579,9 +462,6 @@
 }
 .has-laptop .project-card::before,
 .has-laptop .project-card::after,
-.has-laptop .project-index {
-  display: none;
-}
 .has-laptop .project-category {
   order: -1;
   margin: 0 0 12px;
@@ -595,10 +475,6 @@
 .has-laptop .project-detail > p:not(.project-category) {
   font-size: clamp(17px, 1.35vw, 21px);
   line-height: 1.5;
-}
-.has-laptop .tags {
-  margin: 0;
-  padding-top: 16px;
 }
 @media (min-width: 1000px) {
   .projects-section {
@@ -629,30 +505,9 @@
     font-size: 14px;
     line-height: 1.5;
   }
-  .tags {
-    padding-top: 12px;
-  }
-  .tags span {
-    font-size: 13px;
-  }
   .project-category {
     margin: 4px 0 8px;
     font-size: 13px;
-  }
-  .project-index {
-    margin-bottom: 8px;
-  }
-  .project-metrics {
-    margin-top: 20px;
-    padding-top: 12px;
-  }
-  .project-metrics dt {
-    font-size: 19px;
-  }
-}
-@media (min-width: 1000px) and (max-height: 850px) {
-  .project-navigation {
-    padding-top: 10px;
   }
 }
 @media (max-width: 999px), (pointer: coarse), (max-height: 699px) {
@@ -664,6 +519,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .laptop-prop {
+    animation: none;
+  }
   .laptop-track,
   .has-laptop .project-card,
   .has-laptop .project-card.is-active,
@@ -679,9 +537,6 @@
   .project-card {
     width: min(550px, 65vw);
   }
-  .project-metrics dt {
-    font-size: 19px;
-  }
   .project-stage {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -689,27 +544,19 @@
   .project-laptop {
     width: 100%;
     max-width: 640px;
-    padding-inline: 6.5%;
     /* Grows with the notebook, so the keyboard keeps its shape and stays inside the
        page at every width. */
     perspective: max(2000px, 520vw);
   }
-  /* The keyboard leans towards the reader, below the screen: this is its room, so it
-     never covers the project's name. */
-  .laptop-body {
-    margin-bottom: 19%;
+  .project-stage .icon-button {
+    width: 46px;
+    height: 46px;
   }
-  .laptop-lid {
-    border-radius: 12px 12px 6px 6px;
+  .project-prev {
+    left: calc(8.25% - 32px);
   }
-  .laptop-lid::before {
-    width: 4px;
-    height: 4px;
-  }
-  .laptop-deck {
-    left: -4.5%;
-    width: 109%;
-    height: 103%;
+  .project-next {
+    right: calc(8.25% - 32px);
   }
   /* Right under the keyboard, clear of the project's name. */
   .laptop-shadow {
@@ -742,21 +589,11 @@
   .has-laptop .project-detail > p:not(.project-category) {
     font-size: 16px;
   }
-  .has-laptop .tags {
-    margin-top: 0;
-  }
-  .has-laptop .project-metrics {
-    margin-top: 12px;
-    padding-top: 10px;
-  }
 }
 @media (max-width: 760px) {
   .projects-section .section-heading {
     display: block;
     margin-bottom: 22px;
-  }
-  .project-case div {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -786,26 +623,5 @@
   }
   .project-detail > p:not(.project-category) {
     line-height: 1.55;
-  }
-  .tags {
-    gap: 12px 15px;
-  }
-  .tags span {
-    font-size: 13px;
-  }
-  .project-navigation {
-    gap: 18px;
-  }
-}
-/* The narrowest phones, and pages zoomed to 400%: the three facts in two columns. */
-@media (max-width: 370px) {
-  .has-laptop .project-metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 12px;
-  }
-  .project-metrics div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
   }
 }

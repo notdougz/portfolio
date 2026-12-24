@@ -5,7 +5,6 @@ const viewport = document.querySelector(".project-viewport");
 const grid = viewport.querySelector(".project-grid");
 const previous = document.querySelector(".project-prev");
 const next = document.querySelector(".project-next");
-const progress = document.querySelector(".project-progress > span");
 const current = document.querySelector("#project-current");
 const total = document.querySelector("#project-total");
 const listeners = new AbortController();
@@ -18,7 +17,7 @@ stage.className = "project-stage";
 const laptop = document.createElement("div");
 laptop.className = "project-laptop";
 laptop.innerHTML =
-  '<div class="laptop-body"><div class="laptop-lid"><div class="laptop-screen"><div class="laptop-track"></div></div></div><div class="laptop-deck" aria-hidden="true"><span class="laptop-keys"></span><span class="laptop-pad"></span></div></div><span class="laptop-shadow" aria-hidden="true"></span>';
+  '<div class="laptop-body"><div class="laptop-lid"><div class="laptop-screen"><div class="laptop-track"></div></div></div><div class="laptop-deck" aria-hidden="true"><img class="laptop-prop" width="480" height="480" alt=""></div></div><span class="laptop-shadow" aria-hidden="true"></span>';
 const screen = laptop.querySelector(".laptop-screen");
 const track = laptop.querySelector(".laptop-track");
 const slides = cards.map((card) => {
@@ -29,9 +28,34 @@ const slides = cards.map((card) => {
 });
 viewport.insertBefore(stage, grid);
 stage.append(laptop, grid);
+// The arrows live on the notebook, one on each side of the screen.
+laptop.append(previous, next);
 section.classList.add("has-laptop");
 
 const english = document.documentElement.lang === "en";
+// The small object of each project. In the WebGL notebook it is a real one; the CSS
+// notebook shows a picture of it, which makes the same jump.
+const pictures = import.meta.glob("../assets/notebook/*.webp", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const props = cards.map((card) => card.dataset.prop);
+const propImages = props.map(
+  (name) =>
+    (english && pictures[`../assets/notebook/${name}-en.webp`]) ||
+    pictures[`../assets/notebook/${name}.webp`],
+);
+const prop = laptop.querySelector(".laptop-prop");
+function showProp() {
+  if (laptop.classList.contains("has-3d")) return;
+  prop.src = propImages[index];
+  // The same animation again, from the start.
+  for (const animation of prop.getAnimations()) {
+    animation.cancel();
+    animation.play();
+  }
+}
 const picker = document.createElement("div");
 picker.className = "project-picker";
 picker.setAttribute("role", "group");
@@ -69,14 +93,13 @@ function setProjectIndex(value) {
   });
   current.textContent = String(index + 1).padStart(2, "0");
   total.textContent = String(cards.length).padStart(2, "0");
-  progress.style.transform = `scaleX(${(index + 1) / cards.length})`;
   previous.disabled = index === 0;
   next.disabled = index === cards.length - 1;
   return changed;
 }
 
 function goTo(value) {
-  setProjectIndex(value);
+  if (setProjectIndex(value)) showProp();
 }
 
 previous.addEventListener("click", () => goTo(index - 1), { signal });
@@ -174,7 +197,9 @@ setProjectIndex(0);
 // with the scroll. Phones and upright tablets keep the CSS notebook, which has
 // the same entrance and spares them 560 KB of code; so do pages without WebGL or
 // with reduced motion.
-const wide = matchMedia("(min-width: 1000px)");
+const wide = matchMedia(
+  "(min-width: 1000px), (min-width: 700px) and (pointer: fine)",
+);
 let mounting = false;
 async function mountNotebook() {
   if (mounting || !wide.matches) return;
@@ -182,10 +207,15 @@ async function mountNotebook() {
   loadSlides();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
-    const { mountLaptop3D } = await import("./laptop3d.js");
+    const [{ mountLaptop3D }, { createProps, loadFonts }] = await Promise.all([
+      import("./laptop3d.js"),
+      import("./laptop-props.js"),
+    ]);
+    await loadFonts();
     laptop3d = mountLaptop3D({
       container: laptop,
       images: slides.map((slide) => slide.querySelector("img")),
+      props: createProps(props),
       index,
       onScreenClick: () => slides[index].click(),
     });
@@ -199,16 +229,31 @@ function loadSlides() {
   for (const slide of slides)
     slide.querySelector("img")?.setAttribute("loading", "eager");
 }
+function loadProps() {
+  showProp();
+  if (!wide.matches) for (const src of propImages) new Image().src = src;
+}
 const nearby = new IntersectionObserver(
-  ([entry]) => {
-    if (!entry.isIntersecting) return;
+  (entries) => {
+    if (!entries.at(-1).isIntersecting) return;
     nearby.disconnect();
     loadSlides();
+    loadProps();
     mountNotebook();
   },
   { rootMargin: "1400px 0px" },
 );
 nearby.observe(laptop);
+// The object waits for the reader to jump out of the screen.
+const seen = new IntersectionObserver(
+  (entries) => {
+    if (!entries.at(-1).isIntersecting) return;
+    seen.disconnect();
+    laptop.classList.add("is-seen");
+  },
+  { threshold: 0.55 },
+);
+seen.observe(laptop);
 const whenIdle = (callback) =>
   window.requestIdleCallback
     ? requestIdleCallback(callback, { timeout: 3000 })
@@ -221,5 +266,6 @@ if (import.meta.hot)
   import.meta.hot.dispose(() => {
     listeners.abort();
     nearby.disconnect();
+    seen.disconnect();
     laptop3d?.destroy();
   });
