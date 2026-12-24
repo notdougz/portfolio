@@ -36,7 +36,7 @@ O DOCX fornecido controla a apresentação do currículo: Cambria, títulos em n
 
 `sites.html` usa as frases da marca techdoug que Douglas já aprovou para os posts e vídeos. Os negócios que aparecem nela (Barbearia da Vila, Padaria da Bia, Oficina do Beto, Pet da Praça) e a conversa são exemplos inventados, e a página diz isso. Nenhum cliente, resultado ou depoimento foi citado.
 
-A loja, a rua e as imagens de prévia do link (`assets/og-sites.jpg` e `assets/og-sites-en.jpg`) são desenhadas por `scripts/shop.js`. A letra dos títulos é a Bricolage Grotesque, a mesma dos posts, com a licença em `styles/fonts/`.
+A loja, a rua, o balcão do Doug e as imagens de prévia do link (`assets/og-sites.jpg` e `assets/og-sites-en.jpg`) são desenhados por `scripts/shop.js`. Quem atende no balcão é o mesmo avatar da página inicial. A letra dos títulos é a Bricolage Grotesque, a mesma dos posts, com a licença em `styles/fonts/`.
 
 ## Imagens e design
 
@@ -45,7 +45,7 @@ A loja, a rua e as imagens de prévia do link (`assets/og-sites.jpg` e `assets/o
 - Prompt final: transformar o retrato em avatar cartoon 3D, mantendo cabelo curto cacheado, sobrancelhas, formato do rosto e barba; camiseta preta, iluminação azul sutil, expressão amigável, enquadramento até a cintura e fundo transparente. A segunda geração foi usada como final.
 - Foto da seção Além do código (aberta pela nota “Me conheça fora do código” no Sobre mim, como uma cortina que entra da esquerda): `assets/Pindorama.jpg`, fornecida por Douglas. O relato sobre Ultimate Frisbee foi recuperado do portfólio anterior e ampliado com o título de campeão brasileiro confirmado diretamente por Douglas, sem acrescentar ano ou contagem de títulos.
 - A mesma foto, recortada, aparece em "Sobre mim" (`assets/pindorama-240.webp` e `assets/pindorama-720.webp`): na rolagem, o avatar dá lugar a ela.
-- Telas da barbearia, inclusive as da página para donos de negócio (`calendario-*.webp` e `agenda-celular.webp`): capturadas em dezembro de 2026 no próprio sistema, rodando localmente com dados fictícios. Nenhum cliente real aparece.
+- Telas da barbearia, inclusive as da página para donos de negócio (`barbearia-*.webp`): capturadas em dezembro de 2026 no próprio sistema, rodando localmente com dados fictícios. Nenhum cliente real aparece.
 - Telas dos jogos: capturadas nos endereços publicados. As da API de tarefas são as do repositório original.
 
 ## Validação

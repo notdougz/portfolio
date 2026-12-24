@@ -466,6 +466,27 @@
       </section>
 
       <section class="who" aria-labelledby="who-title">
+        <div class="counter">
+          <div class="booth">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="booth-person">
+              <img
+                src="/assets/avatar-douglas-512.webp"
+                srcset="
+                  /assets/avatar-douglas-512.webp 512w,
+                  /assets/avatar-douglas-800.webp 800w
+                "
+                sizes="(max-width: 760px) 62vw, 380px"
+                width="800"
+                height="1200"
+                alt="[[Avatar ilustrado do Doug, com cabelo cacheado, barba e camiseta preta||Illustrated avatar of Doug with curly hair, a beard and a black T-shirt]]"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <canvas class="scene" aria-hidden="true"></canvas>
+          </div>
+        </div>
         <div class="who-copy">
           <h2 id="who-title">
             [[Prazer, <span>eu sou o Doug</span>||Nice to meet you,
@@ -477,51 +498,162 @@
             first hi until the website is live.]]
           </p>
         </div>
-        <figure class="who-photo">
-          <img
-            src="/assets/pindorama-720.webp"
-            width="720"
-            height="900"
-            alt="[[Foto do Doug sorrindo||Photo of Doug smiling]]"
-            loading="lazy"
-            decoding="async"
-          />
+        <div class="system-copy">
+          <h3>
+            [[Também faço sistemas||I also build tools to run a business]]
+          </h3>
+          <p class="lead">
+            [[Este é o de uma barbearia, com tudo no mesmo lugar.
+            <span class="press">Aperta as teclas e olha por dentro.</span>||This
+            is a barbershop's, with everything in one place.
+            <span class="press">Press the keys and look inside.</span>]]
+          </p>
+          <fieldset class="trades">
+            <legend class="sr-only">
+              [[Partes do sistema||Parts of the system]]
+            </legend>
+            <label class="trade"
+              ><input
+                type="radio"
+                name="part"
+                value="semana"
+                aria-describedby="about-semana"
+                checked
+              /><span>[[Agenda||Bookings]]</span></label
+            >
+            <label class="trade"
+              ><input
+                type="radio"
+                name="part"
+                value="clientes"
+                aria-describedby="about-clientes"
+              /><span>[[Clientes||Customers]]</span></label
+            >
+            <label class="trade"
+              ><input
+                type="radio"
+                name="part"
+                value="servicos"
+                aria-describedby="about-servicos"
+              /><span>[[Serviços||Services]]</span></label
+            >
+            <label class="trade"
+              ><input
+                type="radio"
+                name="part"
+                value="caixa"
+                aria-describedby="about-caixa"
+              /><span>[[Caixa||Money]]</span></label
+            >
+          </fieldset>
+          <div class="system-about">
+            <p id="about-semana" data-part="semana" class="is-on">
+              [[Quem vem, em que dia e a que horas. ||Who is coming, on which
+              day and at what time.]]
+            </p>
+            <p id="about-clientes" data-part="clientes">
+              [[O telefone e o endereço de cada cliente. ||Each customer's phone
+              and address.]]
+            </p>
+            <p id="about-servicos" data-part="servicos">
+              [[O preço e a duração de cada serviço. ||The price and length of
+              each service.]]
+            </p>
+            <p id="about-caixa" data-part="caixa">
+              [[O que entrou no dia e o que falta receber. ||What came in that
+              day and what is still owed.]]
+            </p>
+          </div>
+        </div>
+        <figure class="system">
+          <div class="monitor">
+            <picture data-part="semana" class="is-on">
+              <source
+                media="(max-width: 760px)"
+                srcset="/assets/barbearia-semana-celular.webp"
+                width="702"
+                height="910"
+              />
+              <img
+                src="/assets/barbearia-semana-720.webp"
+                srcset="
+                  /assets/barbearia-semana-720.webp   720w,
+                  /assets/barbearia-semana-1440.webp 1440w
+                "
+                sizes="(min-width: 1700px) 700px, (min-width: 1000px) 42vw, 88vw"
+                width="1440"
+                height="900"
+                alt="[[A semana da barbearia, com o horário e o nome de quem marcou em cada dia||The barbershop's week, with the time and name of each booking]]"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture data-part="clientes">
+              <source
+                media="(max-width: 760px)"
+                srcset="/assets/barbearia-clientes-celular.webp"
+                width="728"
+                height="944"
+              />
+              <img
+                src="/assets/barbearia-clientes-720.webp"
+                srcset="
+                  /assets/barbearia-clientes-720.webp   720w,
+                  /assets/barbearia-clientes-1440.webp 1440w
+                "
+                sizes="(min-width: 1700px) 700px, (min-width: 1000px) 42vw, 88vw"
+                width="1440"
+                height="900"
+                alt="[[Lista de clientes, com telefone e endereço||List of customers, with phone and address]]"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture data-part="servicos">
+              <source
+                media="(max-width: 760px)"
+                srcset="/assets/barbearia-servicos-celular.webp"
+                width="728"
+                height="944"
+              />
+              <img
+                src="/assets/barbearia-servicos-720.webp"
+                srcset="
+                  /assets/barbearia-servicos-720.webp   720w,
+                  /assets/barbearia-servicos-1440.webp 1440w
+                "
+                sizes="(min-width: 1700px) 700px, (min-width: 1000px) 42vw, 88vw"
+                width="1440"
+                height="900"
+                alt="[[Tabela de serviços, com duração e preço||Table of services, with length and price]]"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture data-part="caixa">
+              <source
+                media="(max-width: 760px)"
+                srcset="/assets/barbearia-caixa-celular.webp"
+                width="728"
+                height="944"
+              />
+              <img
+                src="/assets/barbearia-caixa-720.webp"
+                srcset="
+                  /assets/barbearia-caixa-720.webp   720w,
+                  /assets/barbearia-caixa-1440.webp 1440w
+                "
+                sizes="(min-width: 1700px) 700px, (min-width: 1000px) 42vw, 88vw"
+                width="1440"
+                height="900"
+                alt="[[Financeiro do dia: total, recebido e pendente||The day's money: total, received and pending]]"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
           <figcaption>
-            [[Fora do computador, eu jogo Ultimate Frisbee. ||Away from the
-            computer, I play Ultimate Frisbee.]]
-          </figcaption>
-        </figure>
-        <p class="who-more">
-          [[Também faço sistema. Este é o de uma barbearia: a agenda, os
-          clientes, os serviços e o que entrou no caixa, tudo no mesmo lugar.
-          ||I also build tools to run a business. This is a barbershop's:
-          bookings, customers, services and the money that came in, all in one
-          place.]]
-        </p>
-        <figure class="who-system">
-          <picture>
-            <source
-              media="(max-width: 760px)"
-              srcset="/assets/agenda-celular.webp"
-              width="728"
-              height="880"
-            />
-            <img
-              src="/assets/calendario-960.webp"
-              srcset="
-                /assets/calendario-960.webp   960w,
-                /assets/calendario-1600.webp 1600w
-              "
-              sizes="(max-width: 999px) 100vw, 56vw"
-              width="1600"
-              height="1135"
-              alt="[[Horários marcados no sistema da barbearia||Bookings in the barbershop system]]"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <figcaption>
-            [[Tela do próprio sistema, com dados fictícios. ||Screen from the
+            [[Telas do próprio sistema, com dados fictícios. ||Screens from the
             actual system, in Portuguese and with made-up data.]]
           </figcaption>
         </figure>

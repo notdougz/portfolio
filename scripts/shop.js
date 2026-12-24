@@ -448,6 +448,22 @@ function owner(ctx, x, ground, { pose, step = 0, night, trade }) {
   }
 }
 
+/** Awning in stripes of 8, the color of the shop and cream, `away` from the light. */
+function stripes(ctx, x, y, count, { awning, shade }, away) {
+  for (let i = 0; i < count; i++) {
+    const colors = i % 2 ? [CREAM, "#e2cdb0"] : [awning, shade];
+    const [face, fold] = colors.map((color) => mix(color, "#0b1220", away));
+    const left = x + i * 8;
+    ctx.fillStyle = face;
+    ctx.fillRect(left, y, 8, 14);
+    ctx.fillRect(left + 1, y + 14, 6, 1);
+    ctx.fillRect(left + 2, y + 15, 4, 1);
+    ctx.fillStyle = fold;
+    ctx.fillRect(left, y, 8, 2);
+    ctx.fillRect(left, y + 13, 8, 1);
+  }
+}
+
 /** The whole shop, 120 wide with its awning and 106 tall. `x` is its left edge. */
 export function shop(ctx, x, ground, state) {
   const {
@@ -463,7 +479,6 @@ export function shop(ctx, x, ground, state) {
     time = 0,
     person,
   } = state;
-  const { awning, shade } = TRADES[trade];
   const at = (color, dx, dy, w, h) => {
     ctx.fillStyle = color;
     ctx.fillRect(x + dx, ground + dy, w, h);
@@ -602,15 +617,7 @@ export function shop(ctx, x, ground, state) {
   at("#0a111b", 4, -50, 112, 4);
   ctx.globalAlpha = 1;
   const away = clamp((night - 0.35) / 0.65) * (1 - glow) * 0.62;
-  for (let i = 0; i < 15; i++) {
-    const [face, fold] = i % 2 ? [CREAM, "#e2cdb0"] : [awning, shade];
-    const color = mix(face, "#0b1220", away);
-    at(color, i * 8, -66, 8, 14);
-    at(mix(fold, "#0b1220", away), i * 8, -66, 8, 2);
-    at(color, i * 8 + 1, -52, 6, 1);
-    at(color, i * 8 + 2, -51, 4, 1);
-    at(mix(fold, "#0b1220", away), i * 8, -53, 8, 1);
-  }
+  stripes(ctx, x, ground - 66, 15, TRADES[trade], away);
 }
 
 /** Dotted light around a point, fading out in a 4 by 4 pattern. It has thousands of
@@ -735,6 +742,77 @@ export function skyline(ctx, width, ground, on, text) {
       }
     x += w + (random() > 0.6 ? 3 : 0);
   }
+}
+
+/** Doug's own counter, 120 by 134 with its piece of sidewalk. The person stands between
+    the two drawings: what is on the wall, and what is in front. */
+export function booth(back, front, { night, time }) {
+  const tone = (day, dark) => mix(day, dark, night);
+  let ctx = back;
+  const at = (color, x, y, w, h) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  };
+  const ink = tone("#142237", "#0a111b");
+  const trim = tone("#93a8c1", "#2b3b51");
+
+  // A warm room, like in the other shops, with websites on the wall.
+  at("#ffd08a", 12, 36, 96, 72);
+  at("#ffdfa9", 12, 36, 96, 13);
+  light(ctx, 60, 66, 48, 40, "#fff3d9", 0.95);
+  const { barbearia, padaria, oficina, pet } = TRADES;
+  for (const [x, y, { awning, shade }] of [
+    [18, 48, barbearia],
+    [18, 71, oficina],
+    [81, 48, padaria],
+    [81, 71, pet],
+  ]) {
+    at("#142237", x, y, 21, 19);
+    at("#f7fafd", x + 1, y + 1, 19, 17);
+    at("#c9d6e5", x + 1, y + 1, 19, 3);
+    at("#53657a", x + 2, y + 2, 1, 1);
+    at("#53657a", x + 4, y + 2, 1, 1);
+    at(awning, x + 1, y + 4, 19, 6);
+    at(shade, x + 1, y + 9, 19, 1);
+    at("#93a8c1", x + 3, y + 12, 8, 1);
+    at("#93a8c1", x + 3, y + 14, 6, 1);
+    at(awning, x + 13, y + 12, 5, 3);
+  }
+
+  ctx = front;
+  ctx.clearRect(0, 0, 120, 134);
+  // Sidewalk, with the light of the window at night.
+  at(tone("#dfe7f0", "#26344a"), 0, 127, 120, 1);
+  at(tone("#cdd9e6", "#1a2535"), 0, 128, 120, 4);
+  for (let x = 11; x < 120; x += 20)
+    at(tone("#b4c3d5", "#131c29"), x, 128, 1, 4);
+  at(trim, 0, 132, 120, 2);
+  light(ctx, 60, 129, 58, 8, "#ffb95e", night * 0.45);
+  // Roof edge, sign and the frame of the window.
+  at(ink, 8, 0, 104, 6);
+  at(trim, 9, 1, 102, 3);
+  at(tone("#dbe5f0", "#3a4c66"), 9, 1, 102, 1);
+  at(ink, 11, 6, 98, 32);
+  at(ink, 11, 38, 2, 70);
+  at(ink, 107, 38, 2, 70);
+  at(tone("#142237", "#0d1624"), 12, 7, 96, 18);
+  at(tone("#29405f", "#18253a"), 12, 7, 96, 1);
+  ctx.fillStyle = tone("#f1f4f8", "#ffe9c2");
+  writeLine(ctx, letters("techdoug"), 13, 9, DOUBLE);
+  ctx.globalAlpha = 0.3;
+  at("#0a111b", 13, 39, 94, 5);
+  ctx.globalAlpha = 1;
+  stripes(ctx, 8, 26, 13, { awning: "#086bbb", shade: "#074b82" }, 0);
+
+  // Counter, with company.
+  at(ink, 11, 112, 98, 15);
+  at(tone("#c9d6e5", "#1d2a3c"), 12, 113, 96, 14);
+  for (const x of [16, 46, 76]) at(tone("#b3c3d6", "#182332"), x, 117, 28, 7);
+  at(ink, 8, 107, 104, 6);
+  at(tone("#a86c3b", "#6b4420"), 9, 108, 102, 4);
+  at(tone("#c98a4b", "#8b5a32"), 9, 108, 102, 1);
+  sprite(ctx, PLANT, 15, 97, { g: "#3f8f5f", p: "#b5643c" });
+  cat(ctx, 93, 107, 0, time);
 }
 
 export { owner };
