@@ -1,5 +1,6 @@
 import "./visits.js";
 import "./hover.js";
+import "./showcase.js";
 import {
   booth,
   cat,
@@ -309,6 +310,7 @@ const story = $(".story");
 const stage = $(".stage");
 const stepsBox = $(".steps");
 const steps = all(".step");
+const showcase = $(".showcase");
 const closing = $(".closing");
 const signInput = $(".sign input");
 const scenes = {
@@ -559,10 +561,14 @@ function chrome() {
   const edge = header.offsetHeight / 2;
   const storyEnd = story.getBoundingClientRect().bottom;
   const inStory = storyEnd > edge;
+  // Right after the story, the window of the demos is still in the same night.
+  const nightEnd = showcase.getBoundingClientRect().bottom;
   const end = closing.getBoundingClientRect().top;
   header.classList.toggle(
     "night",
-    inStory ? stage.classList.contains("night") : end <= edge,
+    inStory
+      ? stage.classList.contains("night")
+      : nightEnd > edge || end <= edge,
   );
   header.classList.toggle("is-solid", storyEnd < stage.offsetHeight - 8);
   // The button never shows up twice on the same screen.
@@ -578,7 +584,7 @@ function chrome() {
   const lift = up ? Math.max(0, scenes.story.height - floor) : 0;
   stage.style.setProperty("--floor", `${floor}px`);
   stage.style.setProperty("--lift", `${-lift}px`);
-  bar.classList.toggle("night", storyEnd > innerHeight - bar.offsetHeight / 2);
+  bar.classList.toggle("night", nightEnd > innerHeight - bar.offsetHeight);
 }
 
 let last = 0;
