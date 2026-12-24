@@ -1,0 +1,347 @@
+/* Applied AI: concrete work, with the detail kept close to each capability. */
+.ai-section {
+  display: grid;
+  grid-template-columns: 42% 50%;
+  justify-content: space-between;
+  background: var(--surface);
+}
+.ai-capabilities article {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 24px;
+  padding: 26px 0;
+}
+.capability-icon {
+  color: var(--blue);
+}
+.capability-icon svg {
+  width: 32px;
+  height: 32px;
+}
+.ai-capabilities h3 {
+  font-size: 24px;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+.ai-capabilities p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.ai-workflow {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  background: transparent;
+  border: 0;
+  padding: 12px 0 0;
+}
+.ai-workflow h3 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+.ai-workflow p {
+  max-width: 52ch;
+  color: var(--muted);
+}
+.ai-workflow > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--blue);
+}
+.ai-knowledge {
+  font-family: var(--font);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 25px;
+  list-style: none;
+  padding: 23px 0 0;
+  margin: 22px 0 0;
+  border-top: 1px solid var(--line);
+}
+.ai-knowledge li {
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+}
+.ai-case {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 7%;
+  background: var(--bg);
+  border: 0;
+  padding: 34px;
+}
+.ai-case h3 {
+  font-size: clamp(24px, 2.5vw, 38px);
+}
+.ai-case p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 52ch;
+}
+.ai-section,
+.ai-capabilities article {
+  border-top: 0;
+  border-bottom: 0;
+}
+.ai-heading .section-intro {
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.5;
+}
+.ai-example {
+  margin: 0;
+  min-width: 0;
+}
+.demo-chat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -28px #264a8038;
+  line-height: 1.5;
+  font-size: 18px;
+}
+.demo-chat p {
+  background: color-mix(in srgb, var(--blue) 14%, var(--panel));
+  padding: 14px 21px;
+  width: fit-content;
+  margin-left: auto;
+}
+.demo-chat ol {
+  font-family: var(--font);
+  margin: 34px 0 30px 9px;
+  padding: 0;
+  list-style: none;
+}
+.demo-chat li {
+  padding: 0 0 25px 28px;
+  border-left: 2px solid var(--line);
+  position: relative;
+}
+.demo-chat li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.demo-chat li:before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  box-shadow: 0 0 0 5px var(--panel);
+}
+.demo-chat span {
+  display: block;
+  color: var(--muted);
+  font-size: 16px;
+}
+.demo-result {
+  padding: 15px 20px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.demo-result svg {
+  width: 30px;
+  height: 30px;
+  color: var(--blue);
+}
+.demo-result span {
+  margin-left: auto;
+}
+.ai-example figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 15px;
+}
+.ai-more {
+  grid-column: 1/-1;
+  border-block: 1px solid var(--line);
+}
+.ai-more summary {
+  display: flex;
+  cursor: pointer;
+  font-weight: 650;
+  padding: 18px 0;
+  list-style: none;
+}
+.ai-more-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.ai-more summary::-webkit-details-marker {
+  display: none;
+}
+.ai-more summary svg {
+  width: 17px;
+  height: 17px;
+  color: var(--blue);
+  transition: transform var(--duration-ui) var(--ease-ui);
+}
+.ai-more[open] summary svg {
+  transform: rotate(180deg);
+}
+.ai-more .ai-capabilities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-block: 4px 26px;
+}
+.ai-more .ai-capabilities article {
+  margin-top: 0;
+}
+.ai-more .ai-workflow {
+  margin-top: 28px;
+}
+.chooser {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+  gap: 24px;
+}
+.chooser button {
+  padding: 0 0 12px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 640;
+  border-bottom: 3px solid transparent;
+}
+.chooser button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: currentColor;
+}
+.chooser .replay {
+  min-width: 44px;
+  margin-left: auto;
+  font-size: 24px;
+  line-height: 1;
+}
+.simulation {
+  font-size: 17px;
+}
+.simulation li b {
+  font: 500 13px/1.8 var(--mono);
+  color: var(--blue);
+}
+.simulation li:before {
+  background: var(--blue);
+}
+.simulation .demo-result svg {
+  width: 21px;
+}
+.ai-example .demo-chat {
+  padding: clamp(20px, 2.5vw, 38px);
+}
+@media (max-width: 999px) {
+  .ai-section {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .ai-capabilities article {
+    padding-top: 0;
+  }
+  .ai-capabilities h3 {
+    font-size: 22px;
+  }
+  .ai-heading {
+    max-width: 650px;
+  }
+  .ai-knowledge {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ai-case {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ai-heading .section-intro {
+    margin: 14px 0;
+  }
+  .demo-chat {
+    font-size: 15px;
+  }
+  .demo-chat ol {
+    margin: 24px 0 20px 6px;
+  }
+  .demo-chat li {
+    padding: 0 0 16px 18px;
+  }
+}
+
+.simulation li {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 32px;
+}
+@media (max-width: 999px) {
+  .demo-result svg {
+    width: 22px;
+  }
+  .ai-more .ai-capabilities {
+    grid-template-columns: 1fr;
+  }
+  .demo-chat span,
+  .ai-example figcaption {
+    font-size: 13px;
+  }
+  .demo-chat p,
+  .demo-result {
+    padding: 11px 13px;
+    gap: 8px;
+  }
+  .chooser {
+    gap: 14px;
+  }
+  .chooser button {
+    font-size: 14px;
+  }
+  .simulation {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .ai-section {
+    gap: 33px;
+  }
+}
+
+.ai-section {
+  align-items: center;
+  row-gap: 30px;
+}
+@media (max-width: 760px) {
+  .ai-capabilities article {
+    padding: 24px 0;
+    gap: 18px;
+    grid-template-columns: 32px 1fr;
+  }
+  .ai-capabilities h3 {
+    font-size: 23px;
+  }
+  .ai-capabilities p {
+    font-size: 16px;
+  }
+  .ai-workflow {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  .ai-workflow h3 {
+    font-size: 23px;
+  }
+  .ai-workflow p {
+    font-size: 16px;
+  }
+  .ai-knowledge {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ai-case {
+    padding: 26px 20px;
+  }
+}

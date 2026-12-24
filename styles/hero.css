@@ -1,0 +1,438 @@
+.social-rail {
+  position: fixed;
+  left: 2.4%;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.social-rail a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.social-rail a:hover {
+  color: var(--blue);
+}
+.rail-line {
+  width: 1px;
+  height: 95px;
+  margin-top: 12px;
+  background: var(--line);
+}
+/* One portrait moves between the hero and the introduction. */
+.intro-journey {
+  position: relative;
+  isolation: isolate;
+}
+.avatar-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+:root[data-motion="reduced"] .avatar-track {
+  bottom: auto;
+  height: 100svh;
+}
+.avatar-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 720px;
+  overflow: hidden;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+:root[data-motion="reduced"] .avatar-stage {
+  position: relative;
+}
+.hero-portrait {
+  position: absolute;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  max-width: none;
+  top: auto;
+  bottom: 0;
+  transform: translateX(-50%);
+  overflow: visible;
+  left: 72%;
+  width: min(39vw, 53svh, 520px);
+  --x: 0;
+  --y: 0;
+}
+.avatar-float {
+  height: 100%;
+  position: relative;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: center bottom;
+}
+.hero {
+  min-height: 720px;
+  height: 100svh;
+  position: relative;
+  padding: 80px var(--gutter) 40px;
+}
+.hero-grid {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hero-intro {
+  position: relative;
+  z-index: 3;
+  width: 48%;
+  max-width: 630px;
+}
+.hero-summary {
+  color: var(--muted);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.5;
+  max-width: 41ch;
+  margin: 18px 0 30px;
+}
+.hero-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.hero-portrait img {
+  margin-inline: auto;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  mask-image: linear-gradient(#000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(#000 84%, transparent 100%);
+  box-shadow: none;
+}
+.hero-greeting {
+  letter-spacing: 0;
+  font:
+    650 34px/1.1 Caveat,
+    cursive;
+  color: var(--blue);
+  rotate: -4deg;
+  transform-origin: left;
+  margin-bottom: 16px;
+}
+.hero-intro h1 {
+  font: 780 min(8.55vw, 14svh, 136px)/0.91 var(--display);
+  letter-spacing: -0.072em;
+}
+:root .hero-intro h1 {
+  font-family: var(--mono);
+  font-size: min(8vw, 12svh);
+}
+.hero-position {
+  font: 700 clamp(23px, 2.2vw, 35px)/1.12 var(--display);
+  letter-spacing: -0.04em;
+  margin-top: 26px;
+}
+.hero-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-weight: 650;
+}
+.hero-links a + a {
+  border-bottom: 1px solid var(--subtle);
+  padding: 4px 0;
+}
+.hero-links a + a:hover {
+  color: var(--blue);
+}
+.pixel-arch,
+.hero-portrait .portrait-halo {
+  position: absolute;
+  inset: 10% -14% 0;
+}
+.pixel-arch {
+  mask: url("../assets/pixel-arch.svg") center/100% 100% no-repeat;
+}
+:root .pixel-arch {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, #086bbb22 3px 5px),
+    linear-gradient(var(--blue), transparent);
+}
+.hero-portrait .portrait-halo {
+  background: none;
+  opacity: 1;
+  z-index: 0;
+}
+.portrait-halo i {
+  position: absolute;
+  width: 8%;
+  aspect-ratio: 1;
+  background: var(--blue);
+  mask: url("../assets/pixel-star.svg") center/contain no-repeat;
+  top: 23%;
+  left: 9%;
+}
+.portrait-halo i + i {
+  top: 13%;
+  left: 84%;
+  width: 5%;
+}
+.bits,
+.buddy,
+.greeting-pop {
+  position: absolute;
+}
+.bits {
+  inset: 0;
+  pointer-events: none;
+}
+.bits i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  color: var(--blue);
+  opacity: 0.6;
+}
+.bits i:empty {
+  background: currentColor;
+}
+.bits svg,
+.spark svg,
+.buddy svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.buddy {
+  pointer-events: auto;
+  top: 44%;
+  right: -5%;
+  width: 14%;
+  color: var(--blue);
+  rotate: 9deg;
+  padding: 0;
+}
+.greeting-pop {
+  opacity: 0;
+  right: -4%;
+  top: 36%;
+  font: 700 clamp(21px, 2vw, 32px) Caveat;
+  color: var(--blue);
+  rotate: -7deg;
+  transition: opacity 0.25s;
+}
+.hello .greeting-pop {
+  opacity: 1;
+}
+.spark {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+  z-index: 9100;
+  pointer-events: none;
+}
+@media (min-width: 1000px) {
+  .avatar-stage {
+    min-height: 640px;
+  }
+  .hero {
+    min-height: 640px;
+  }
+  .hero-intro {
+    margin-left: clamp(0px, 6vw - 65px, 30px);
+  }
+}
+@media (min-width: 1000px) and (max-height: 680px) {
+  .hero-summary {
+    margin: 12px 0 18px;
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-float {
+    rotate: y calc(var(--x) * 13deg);
+    animation: breathe 5s ease-in-out infinite;
+    transition:
+      rotate 0.45s,
+      filter 0.6s;
+    filter: drop-shadow(calc(var(--x) * 8px) 8px 18px #267eeb17);
+  }
+  .bits i {
+    animation: hover-bit 5s ease-in-out var(--d) infinite alternate;
+    translate: calc(var(--x) * 30px) calc(var(--y) * 35px);
+    transition: translate 0.65s;
+  }
+  .bits i:nth-child(odd) {
+    translate: calc(var(--x) * -45px) calc(var(--y) * -40px);
+  }
+  .hello .avatar-float {
+    animation: nod 0.6s ease;
+  }
+  .buddy .eyes {
+    transform-origin: center;
+    animation: blink 4.2s infinite;
+    translate: calc(var(--x) * 4px) calc(var(--y) * 3px);
+  }
+  .buddy .wave {
+    transform-origin: 26px 20px;
+    animation: wave 0.4s 2.3s 4 alternate;
+  }
+  .hello .wave {
+    animation: wave 0.3s infinite alternate;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1300px) {
+  .hero-intro .hero-summary {
+    max-width: min(41ch, 91%);
+  }
+}
+@media (max-width: 999px) {
+  .social-rail {
+    display: none;
+  }
+  /* Below the desktop layout, content stays in normal flow so text size and viewport
+   height cannot make the portrait cover the name. */
+  .intro-journey {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .avatar-stage {
+    position: relative;
+  }
+  .hero-portrait {
+    height: auto;
+    max-height: none;
+  }
+  .hero-grid {
+    height: auto;
+    align-items: flex-start;
+    padding: 0;
+  }
+}
+
+.hero-grid {
+  gap: 0;
+  padding-bottom: 36px;
+}
+@media (max-width: 999px) {
+  .hero-grid {
+    padding-bottom: 0;
+  }
+  .hero-intro {
+    width: 100%;
+  }
+  .hero-summary {
+    font-size: 17px;
+    margin: 12px 0 20px;
+  }
+  .intro-journey > .hero {
+    grid-row: 1;
+    min-height: 0;
+    height: auto;
+    padding-bottom: 20px;
+    padding-top: 96px;
+  }
+  .intro-journey > .avatar-track {
+    grid-row: 2;
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+  .hero-greeting {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  .avatar-stage .hero-portrait {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin-inline: auto;
+    transform: none;
+    width: min(67vw, 31svh, 330px);
+  }
+  /* Hyphenated words ("full-stack", "back-end") never split across lines. */
+  /* Phones and tablets: the portrait area hugs the image (no empty band above the
+   head) and the about section hands over to the career section sooner. */
+  .avatar-track .avatar-stage {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  :root .hero-intro h1 {
+    font-size: min(14vw, 17svh);
+  }
+  .hero-position {
+    margin-top: 16px;
+    font-size: clamp(21px, 5.8vw, 28px);
+  }
+  .hero-links {
+    gap: 20px;
+    font-size: 15px;
+  }
+  .greeting-pop {
+    top: 28%;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 110px var(--gutter) 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-grid {
+    display: block;
+  }
+  :root[data-motion="reduced"] .intro-journey > .avatar-track {
+    height: auto;
+  }
+  .avatar-stage .hero-portrait {
+    height: auto;
+  }
+  .greeting-pop {
+    right: -8%;
+    top: 34%;
+    font-size: 18px;
+    padding: 4px 10px;
+    background: var(--bg);
+  }
+}
+
+@keyframes hover-bit {
+  to {
+    transform: translateY(-32px) rotate(90deg);
+    opacity: 0.18;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    scale: 1.009 1.015;
+  }
+}
+
+@keyframes nod {
+  40% {
+    transform: translateY(10px) rotate(-3deg);
+  }
+}
+
+@keyframes wave {
+  to {
+    transform: rotate(42deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    scale: 1;
+  }
+  96% {
+    scale: 1 0.1;
+  }
+}

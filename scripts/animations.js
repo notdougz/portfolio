@@ -15,6 +15,27 @@ const refresh = () => {
   if (!disposed) ScrollTrigger.refresh();
 };
 
+// The arrow from the handwritten note to the real portrait draws itself once.
+function drawArrow(scrollTrigger) {
+  for (const path of document.querySelectorAll(".life-teaser-arrow path")) {
+    const head = path.classList.contains("arrow-head");
+    const length = path.getTotalLength();
+    gsap.fromTo(
+      path,
+      { strokeDasharray: length, strokeDashoffset: length, opacity: 0 },
+      {
+        strokeDashoffset: 0,
+        opacity: 1,
+        duration: head ? 0.35 : 0.9,
+        delay: head ? 0.85 : 0.1,
+        ease: "power2.inOut",
+        scrollTrigger: { ...scrollTrigger, once: true },
+        clearProps: "strokeDasharray,strokeDashoffset,opacity",
+      },
+    );
+  }
+}
+
 function initializeMotion() {
   media?.revert();
   media = gsap.matchMedia();
@@ -203,8 +224,14 @@ function initializeMotion() {
           "<0.08",
         );
     }
+    // On wide screens the text of "about" waits for the portrait to cross its column.
+    const about = document.querySelector(".about-section");
+    const enterAt = (element, start) =>
+      about?.contains(element) && innerWidth >= 1000
+        ? about.offsetTop * 0.52
+        : start;
     for (const title of document.querySelectorAll(
-      ".experience-section h2, .projects-section h2, .tech-section h2, .education-section h2",
+      ".about-section h2, .experience-section h2, .projects-section h2, .tech-section h2, .education-section h2",
     )) {
       SplitText.create(title, {
         type: "lines",
@@ -219,7 +246,7 @@ function initializeMotion() {
             ease: "expo.out",
             scrollTrigger: {
               trigger: title,
-              start: "top 88%",
+              start: () => enterAt(title, "top 88%"),
               toggleActions: replay,
             },
           }),
@@ -291,7 +318,6 @@ function initializeMotion() {
     // Magnetic controls (x/y driven by the pointer) are revealed through their parents.
     const blockSelector = [
       ".about-copy > :not(h2)",
-      ".section-heading > .section-kicker",
       ".ai-heading > :not(h2):not(.text-link)",
       ".tech-group > h3",
       ".education-heading > :not(h2)",
@@ -311,7 +337,7 @@ function initializeMotion() {
     document.addEventListener("focusin", revealFocused);
     cleanups.push(() => document.removeEventListener("focusin", revealFocused));
     ScrollTrigger.batch(blocks, {
-      start: "top 92%",
+      start: (self) => enterAt(self.trigger, "top 92%"),
       onEnter: (batch) => {
         // A jump (menu link, "back to top") fires every block it skipped at once:
         // those already off screen appear immediately so the stagger only
@@ -373,45 +399,6 @@ function initializeMotion() {
       });
     }
 
-    // The arrow to the "beyond the code" drawer draws itself once.
-    const arrow = document.querySelector(".life-teaser-arrow");
-    if (arrow) {
-      const paths = arrow.querySelectorAll("path");
-      for (const path of paths) {
-        const length = path.getTotalLength();
-        gsap.fromTo(
-          path,
-          { strokeDasharray: length, strokeDashoffset: length },
-          {
-            strokeDashoffset: 0,
-            duration: path.classList.contains("arrow-head") ? 0.35 : 0.9,
-            delay: path.classList.contains("arrow-head") ? 0.85 : 0.1,
-            ease: "power2.inOut",
-            scrollTrigger: {
-              trigger: ".life-teaser",
-              start: "top 92%",
-              once: true,
-            },
-            clearProps: "strokeDasharray,strokeDashoffset",
-          },
-        );
-      }
-      gsap.from(".life-teaser-photo", {
-        rotate: 14,
-        scale: 0.7,
-        opacity: 0,
-        duration: 0.9,
-        delay: 0.7,
-        ease: "back.out(1.6)",
-        scrollTrigger: {
-          trigger: ".life-teaser",
-          start: "top 92%",
-          once: true,
-        },
-        clearProps: "all",
-      });
-    }
-
     gsap.to(".scroll-progress span", {
       scaleX: 1,
       ease: "none",
@@ -468,29 +455,6 @@ function initializeMotion() {
         target.addEventListener(type, handler);
         listeners.push(() => target.removeEventListener(type, handler));
       };
-
-      // Controls lean toward the pointer and settle back when it leaves.
-      for (const element of document.querySelectorAll(
-        ".resume-link, .project-prev, .project-next, .contact-section h2 a, .contact-social a, .text-link, .copy-email",
-      )) {
-        const strength = element.closest("h2") ? 0.18 : 0.32;
-        const x = gsap.quickTo(element, "x", { duration: 0.5, ease: "power3" });
-        const y = gsap.quickTo(element, "y", { duration: 0.5, ease: "power3" });
-        on(element, "pointermove", (event) => {
-          const box = element.getBoundingClientRect();
-          x((event.clientX - box.left - box.width / 2) * strength);
-          y((event.clientY - box.top - box.height / 2) * strength);
-        });
-        on(element, "pointerleave", () => {
-          gsap.to(element, {
-            x: 0,
-            y: 0,
-            duration: 0.9,
-            ease: "elastic.out(1, 0.45)",
-            overwrite: true,
-          });
-        });
-      }
 
       // Project cards: a light follows the pointer and the card tilts slightly.
       for (const card of document.querySelectorAll(".project-card")) {
@@ -656,13 +620,21 @@ function initializeMotion() {
     () => {
       if (!document.querySelector(".hero-portrait")) return;
       gsap.set(".hero-portrait", { xPercent: -50, yPercent: 0, x: 0, y: 0 });
-      // A single portrait follows the introduction into the about section.
+      // The portrait follows the introduction into the about section, where the
+      // illustration gives way to the real photo.
+      const journey = document.querySelector(".intro-journey");
+      const about = document.querySelector(".about-section");
+      const photo = about.querySelector(".life-teaser-photo");
+      const photoCenter = () =>
+        photo.offsetParent.offsetLeft +
+        photo.offsetLeft +
+        photo.offsetWidth / 2;
       gsap
         .timeline({
           scrollTrigger: {
-            trigger: ".intro-journey",
+            trigger: journey,
             start: "top top",
-            endTrigger: ".about-section",
+            endTrigger: about,
             end: "top top",
             scrub: 0.3,
             invalidateOnRefresh: true,
@@ -671,12 +643,13 @@ function initializeMotion() {
         .to(
           ".hero-portrait",
           {
-            x: () => -innerWidth * 0.44,
+            // It starts centred at 72% of the width (see .hero-portrait).
+            x: () => photoCenter() - innerWidth * 0.72,
             y: () => -innerHeight * 0.04,
-            scale: 0.9,
+            scale: 0.66,
             rotation: 0,
             ease: "power1.inOut",
-            duration: 1,
+            duration: 0.8,
           },
           0,
         )
@@ -685,22 +658,57 @@ function initializeMotion() {
           { x: -80, opacity: 0, ease: "power1.in", duration: 0.45 },
           0,
         )
-        .to(".pixel-arch, .portrait-halo", { opacity: 0, duration: 0.38 }, 0);
-
-      gsap.fromTo(
-        ".avatar-track",
-        { opacity: 1 },
-        {
-          opacity: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".about-section",
-            start: "bottom 110%",
-            end: "bottom 60%",
-            scrub: 0.2,
+        .to(".pixel-arch, .portrait-halo", { opacity: 0, duration: 0.38 }, 0)
+        // The photo holds still on screen while its section finishes arriving.
+        .fromTo(
+          ".life-teaser",
+          { y: () => -0.42 * about.offsetTop },
+          { y: 0, ease: "none", duration: 0.42 },
+          0.58,
+        );
+      // The swap runs on its own clock: tied to the scroll, a reader who stopped
+      // halfway would see both faces at once. Whoever is out of the scene is hidden
+      // for the pointer too: the photo waits right over the buttons of the hero.
+      const swap = gsap
+        .timeline({ paused: true })
+        .to(".hero-portrait", { autoAlpha: 0, duration: 0.2, ease: "none" }, 0)
+        .fromTo(
+          ".life-teaser",
+          { autoAlpha: 0, scale: 0.84, rotation: 8 },
+          {
+            autoAlpha: 1,
+            scale: 1,
+            rotation: 0,
+            ease: "back.out(1.6)",
+            duration: 0.5,
           },
-        },
-      );
+          0.12,
+        );
+      ScrollTrigger.create({
+        start: () => about.offsetTop * 0.68,
+        end: "max",
+        onEnter: () => swap.play(),
+        onLeaveBack: () => swap.reverse(),
+      });
+      drawArrow({ trigger: about, start: "top 12%" });
+    },
+  );
+
+  media.add(
+    "(max-width: 999px) and (prefers-reduced-motion: no-preference)",
+    () => {
+      const scrollTrigger = { trigger: ".life-teaser", start: "top 92%" };
+      drawArrow(scrollTrigger);
+      gsap.from(".life-teaser-photo", {
+        rotate: 14,
+        scale: 0.7,
+        opacity: 0,
+        duration: 0.9,
+        delay: 0.7,
+        ease: "back.out(1.6)",
+        scrollTrigger: { ...scrollTrigger, once: true },
+        clearProps: "all",
+      });
     },
   );
 
@@ -716,7 +724,9 @@ function initializeMotion() {
       scrollTrigger: {
         trigger: laptop,
         start: "top bottom",
-        end: () => settleAt(laptop, 0.55),
+        // Straight as soon as all of it is in view, so it never rests half turned.
+        end: () =>
+          settleAt(laptop, 0.9 - laptop.offsetHeight / 2 / innerHeight),
         scrub: 0.6,
       },
     });

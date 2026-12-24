@@ -1,4 +1,3 @@
-import "../styles/interactions.css";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)],
   root = document.documentElement,
@@ -126,10 +125,7 @@ const nav = $(".navigation"),
 function locate() {
   const a = nav.querySelector(".active");
   marker.style.opacity = a ? 1 : 0;
-  if (a) {
-    marker.style.width = a.offsetWidth + "px";
-    marker.style.translate = a.offsetLeft + "px 0";
-  }
+  if (a) marker.style.translate = a.offsetLeft + a.offsetWidth / 2 + "px 0";
 }
 new MutationObserver(locate).observe(nav, {
   subtree: true,
@@ -138,12 +134,6 @@ new MutationObserver(locate).observe(nav, {
 });
 window.addEventListener("resize", locate);
 document.fonts.ready.then(locate);
-for (let a of all(".navigation > a")) {
-  const node = add(a, "span", "roll", a.textContent);
-  a.setAttribute("aria-label", node.textContent);
-  node.dataset.label = node.textContent;
-  a.firstChild.remove();
-}
 const rail = $(".timeline-rail");
 const mote = add(rail, "i", "mote", star);
 // The scenarios are illustrative. All content stays in the browser.
@@ -316,8 +306,8 @@ const keys = all(".tech-item").map((li) => {
         "button",
         "",
         work >= 0
-          ? t("Ver projeto ↗", "View project ↗")
-          : t("Ver experiência ↗", "Experience ↗"),
+          ? t("Ver projeto ↑", "View project ↑")
+          : t("Ver experiência ↑", "Experience ↑"),
       ).onclick = () => {
         if (work >= 0) all(".project-picker button")[work].click();
         go(work >= 0 ? "projetos" : "experiencia");
@@ -327,14 +317,19 @@ const keys = all(".tech-item").map((li) => {
   return button;
 });
 keys[0].click();
-// Shared command, resume and error dialog.
+// Shortcuts dialog.
 const layer = add(document.body, "dialog", "palette");
 layer.dataset.lenisPrevent = "";
+const mac = /mac/i.test(
+  navigator.userAgentData?.platform ?? navigator.platform,
+);
 const launch = add(
   $(".header-actions"),
   "button",
   "launcher",
-  "<span>⌘</span><kbd>Ctrl K</kbd>",
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" data-move="look"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0m-1.9 4.6L20 20"/></svg><kbd>' +
+    (mac ? "⌘" : "Ctrl") +
+    " K</kbd>",
 );
 $(".header-actions").prepend(launch);
 launch.ariaLabel = t("Abrir atalhos", "Open shortcuts");
@@ -344,70 +339,16 @@ function close() {
 layer.addEventListener("close", () => {
   if (!layer.open) layer.replaceChildren();
 });
-function open(html, style = "") {
-  layer.className = "palette " + style;
-  layer.innerHTML =
-    html + '<button class="dismiss" aria-label="Esc">×</button>';
-  layer.querySelector(".dismiss").onclick = close;
-  if (!layer.open) layer.showModal();
-  layer.setAttribute(
-    "aria-label",
-    style === "cv"
-      ? t("Currículo", "Resume")
-      : style === "notfound"
-        ? "404"
-        : launch.ariaLabel,
-  );
-}
+layer.setAttribute("aria-label", launch.ariaLabel);
 layer.onclick = (e) => {
   if (e.target === layer) close();
 };
-const cv = (eng = en) => {
-  let path = "/assets/Douglas_Oliveira" + (eng ? "_EN" : "") + ".pdf";
-  open(
-    '<div class="cvbar"><strong>' +
-      t("Currículo", "Resume") +
-      '</strong><button>PT / EN</button><a href="' +
-      path +
-      '" download>' +
-      t("Baixar PDF ↓", "Save PDF ↓") +
-      '</a></div><div class="docpage"><img src="/assets/resume' +
-      (eng ? "_EN" : "") +
-      '.png" alt="' +
-      t("Currículo de Douglas Oliveira", "Douglas Oliveira’s resume") +
-      '"></div>',
-    "cv",
-  );
-  layer.querySelector(".cvbar button").onclick = () => cv(!eng);
-};
-for (const a of all(".resume-link,.contact-social a[download]"))
-  a.addEventListener("click", (e) => {
-    if (!e.metaKey && !e.ctrlKey) {
-      e.preventDefault();
-      cv();
-    }
-  });
-const lost = () =>
-  open(
-    '<div class="lost"><b>404</b><img src="/assets/avatar-douglas.webp" alt="Doug"><div class="beam"></div><strong>' +
-      t("Essa página sumiu.", "This page got lost.") +
-      "</strong><button>" +
-      t("Voltar ao início", "Back home") +
-      "</button></div>",
-    "notfound",
-  );
-layer.addEventListener("click", (e) => {
-  if (e.target.closest(".lost button")) {
-    close();
-    go("inicio");
-  }
-});
 const commands = [
   [t("Ver projetos", "View projects"), () => go("projetos"), "01"],
   [t("Experimentar IA", "Try AI"), () => go("ia"), "02"],
   [t("Explorar tecnologias", "Explore stack"), () => go("tecnologias"), "03"],
   ["Ultimate Frisbee", () => $(".life-teaser").click(), "04"],
-  [t("Prévia do currículo", "Preview resume"), () => cv(), "PDF"],
+  [t("Currículo", "Resume"), () => $(".resume-link").click(), "PDF"],
   [
     t("Alternar tema", "Change theme"),
     () => $(".header-actions .theme-toggle").click(),
@@ -419,21 +360,21 @@ const commands = [
     () => window.open("https://github.com/notdougz", "_blank", "noopener"),
     "↗",
   ],
-  [t("Testar página 404", "Preview 404"), lost, "?"],
   [t("Voltar ao início", "Back to top"), () => go("inicio"), "↑"],
 ];
 function search() {
-  open(
+  layer.innerHTML =
     '<input type="search" autofocus placeholder="' +
-      t("O que você procura?", "What are you looking for?") +
-      '"><div class="choices"></div><footer>↑ ↓　' +
-      t("Navegar", "Navigate") +
-      "　　 ↵　" +
-      t("Abrir", "Open") +
-      "　　 Esc　" +
-      t("Fechar", "Close") +
-      "</footer>",
-  );
+    t("O que você procura?", "What are you looking for?") +
+    '"><div class="choices"></div><footer>↑ ↓　' +
+    t("Navegar", "Navigate") +
+    "　　 ↵　" +
+    t("Abrir", "Open") +
+    "　　 Esc　" +
+    t("Fechar", "Close") +
+    '</footer><button class="dismiss" aria-label="Esc">×</button>';
+  layer.querySelector(".dismiss").onclick = close;
+  layer.showModal();
   let input = layer.querySelector("input"),
     list = layer.querySelector(".choices"),
     idx,
@@ -500,7 +441,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 console.info(
-  "%c✦ techdoug.  Ctrl + K  ·  digite doug",
+  t(
+    "%c✦ techdoug.  Ctrl + K  ·  digite doug",
+    "%c✦ techdoug.  Ctrl + K  ·  type doug",
+  ),
   "color:#086bbb;font-size:18px",
 );
 const favicon = $('link[rel="icon"]'),
@@ -511,6 +455,3 @@ launch.addEventListener("click", () => {
     setTimeout(() => (favicon.href = old), 1000);
   }
 });
-if (location.hash === "#404") lost();
-for (const link of all(".header-actions .resume-link"))
-  link.ariaLabel = t("Prévia do currículo", "Preview resume");

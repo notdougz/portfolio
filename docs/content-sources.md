@@ -1,6 +1,6 @@
 # Fontes do conteúdo
 
-Revisão: 28 de setembro de 2026.
+Revisão: 23 de dezembro de 2026.
 
 ## Experiências
 
@@ -24,6 +24,10 @@ Não foram reproduzidos código privado, identificadores internos, clientes ou d
 
 Projetos confirmados no LinkedIn: barbearia, First API, Número Secreto, Amigo Secreto e Portfólio. Detalhes funcionais foram resumidos a partir das descrições. A publicação sobre CI/CD da barbearia informa 250 testes e GitHub Actions. Não foram acrescentadas métricas de impacto sem fonte.
 
+No site, o repositório `first-api` aparece como "API de tarefas", e Número Secreto e Amigo Secreto ficam juntos em "Outros projetos". O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Falta Douglas confirmar o atendimento em domicílio e, com autorização do cliente, acrescentar números de uso.
+
+O texto de "Sobre mim" resume o que está em Experiências acima: a barbearia em 2025, a automação de faturamento na Appen Seguros e os cinco anos em hospitais (2020 a 2025).
+
 Os links dos repositórios foram preservados do portfólio anterior. As demonstrações de back-end antigas em Railway não foram apresentadas como ambientes ativos; os projetos têm código e galerias de telas reais. Os jogos continuam com os links de demonstração existentes.
 
 O DOCX fornecido controla a apresentação do currículo: Cambria, títulos em negrito, links azuis, página Letter e margens de 0,5 polegada. A versão atual tem uma página (10 pt), com LinkedIn e portfólio escritos por extenso; `tmp/resume/one_page.py` gera a versão condensada e os DOCX ficam fora do repositório. Inglês B1 e participação no ONE foram mantidos do currículo. Os pacotes de estilos e demais partes do DOCX foram preservados; somente conteúdo e a relação do link do portfólio foram atualizados. Os arquivos originais fornecidos permanecem intactos.
@@ -34,7 +38,9 @@ O DOCX fornecido controla a apresentação do currículo: Cambria, títulos em n
 - Avatar: ferramenta nativa ImageGen, com as três fotos fornecidas como referências de identidade. Versão de entrega otimizada em `assets/avatar-douglas.webp`; prévia de links em `assets/og-image.jpg` e `assets/og-image-en.jpg`.
 - Prompt final: transformar o retrato em avatar cartoon 3D, mantendo cabelo curto cacheado, sobrancelhas, formato do rosto e barba; camiseta preta, iluminação azul sutil, expressão amigável, enquadramento até a cintura e fundo transparente. A segunda geração foi usada como final.
 - Foto da seção Além do código (aberta pela nota “Me conheça fora do código” no Sobre mim, como uma cortina que entra da esquerda): `assets/Pindorama.jpg`, fornecida por Douglas. O relato sobre Ultimate Frisbee foi recuperado do portfólio anterior e ampliado com o título de campeão brasileiro confirmado diretamente por Douglas, sem acrescentar ano ou contagem de títulos.
-- Screenshots dos projetos: arquivos do repositório original.
+- A mesma foto, recortada, aparece em "Sobre mim" (`assets/pindorama-240.webp` e `assets/pindorama-720.webp`): na rolagem, o avatar dá lugar a ela.
+- Telas da barbearia: capturadas em dezembro de 2026 no próprio sistema, rodando localmente com dados fictícios. Nenhum cliente real aparece.
+- Telas dos jogos: capturadas nos endereços publicados. As da API de tarefas são as do repositório original.
 
 ## Validação
 
@@ -42,4 +48,4 @@ Build de produção e sintaxe JavaScript; validação de links locais, âncoras,
 
 ## Versão em inglês
 
-`en.html` contém a tradução integral do site; `scripts/i18n.js` traduz os controles e a galeria. O currículo inglês segue a mesma página única e a formatação do português. Os dois DOCX foram exportados pelo Word e todas as páginas dos PDFs foram inspecionadas. O idioma da página determina qual currículo é baixado.
+A tradução integral do site fica em `index.html`, ao lado do português; `scripts/i18n.js` traduz os controles e a galeria. O currículo inglês segue a mesma página única e a formatação do português. Os dois DOCX foram exportados pelo Word e todas as páginas dos PDFs foram inspecionadas. O idioma da página determina qual currículo se abre.

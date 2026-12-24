@@ -16,8 +16,7 @@ const BASE_H = 0.07;
 const LID_T = 0.045;
 const LID_H = 2.1;
 const SCREEN_W = W - 0.2;
-const SCREEN_H = SCREEN_W / 1.6;
-const IMAGE_ASPECT = 16 / 9;
+const SCREEN_H = SCREEN_W / 1.6; // 16:10, like the slides
 const OPEN = -0.24; // lid leans back a little past upright
 const CLOSED = Math.PI / 2;
 
@@ -35,21 +34,20 @@ const screenShader = {
     uniform float uMix;
     uniform float uDir;
     uniform float uBright;
-    uniform float uCover;
     varying vec2 vUv;
 
-    vec3 cover(sampler2D map, vec2 uv) {
-      // object-fit: cover, anchored to the top like the 2D version.
-      vec2 p = vec2((uv.x - 0.5) * uCover + 0.5, uv.y);
-      return texture2D(map, p).rgb;
+    // The slides have the proportion of the screen (16:10). The negative bias picks
+    // a sharper mipmap, so small interface text stays crisp.
+    vec3 page(sampler2D map, vec2 uv) {
+      return texture2D(map, uv, -0.7).rgb;
     }
 
     void main() {
       // Slide: the current page moves out while the next one comes in after it.
       float x = vUv.x + uMix * uDir;
       vec3 color;
-      if (x >= 0.0 && x <= 1.0) color = cover(tFrom, vec2(x, vUv.y));
-      else color = cover(tTo, vec2(x - uDir, vUv.y));
+      if (x >= 0.0 && x <= 1.0) color = page(tFrom, vec2(x, vUv.y));
+      else color = page(tTo, vec2(x - uDir, vUv.y));
       // A thin dark seam between the two pages, like slides in a deck.
       float seam = uMix > 0.0 && uMix < 1.0
         ? smoothstep(0.0, 0.006, abs(fract(x) - (uDir > 0.0 ? 0.0 : 1.0)))
@@ -238,7 +236,6 @@ export function mountLaptop3D({ container, images, index, onScreenClick }) {
       uMix: { value: 0 },
       uDir: { value: 1 },
       uBright: { value: 0 },
-      uCover: { value: 1.6 / IMAGE_ASPECT },
     },
     toneMapped: false,
   });

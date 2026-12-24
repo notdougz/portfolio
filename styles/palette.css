@@ -1,0 +1,110 @@
+/* Small interaction details share the site's palette and motion rhythm. */
+.copy-toast {
+  position: fixed;
+  z-index: 1100;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  border: 1px solid var(--blue);
+  background: var(--surface);
+  box-shadow: 0 12px 40px #0004;
+  color: var(--text);
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity var(--duration-ui),
+    transform var(--duration-ui) var(--ease-ui),
+    visibility var(--duration-ui);
+}
+.copy-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.palette {
+  width: min(570px, 93vw);
+  padding: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 110px #050d2340;
+}
+.palette::backdrop {
+  background: #08162969;
+  backdrop-filter: blur(8px);
+}
+.palette .dismiss {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: 1px solid var(--line);
+  width: 38px;
+  height: 38px;
+  font-size: 21px;
+  color: var(--muted);
+}
+.palette input {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  width: 100%;
+  font: 600 21px var(--display);
+  color: var(--text);
+  padding: 20px 65px 20px 24px;
+}
+.choices {
+  padding: 12px;
+  /* All the shortcuts fit from 768px of height up. */
+  max-height: min(62svh, 460px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.choices button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 11px 15px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.choices i {
+  font: 500 13px var(--mono);
+  color: var(--blue);
+  width: 28px;
+}
+.choices .chosen,
+.choices button:hover {
+  background: var(--surface);
+  color: var(--blue);
+}
+.choices .chosen:after {
+  content: "↵";
+  margin-left: auto;
+}
+.palette footer {
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+html:has(.palette[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .palette[open],
+  .copy-toast.is-visible {
+    animation: pop 0.36s var(--ease-ui);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}

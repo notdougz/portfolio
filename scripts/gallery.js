@@ -3,13 +3,15 @@ import "photoswipe/style.css";
 import { t } from "./i18n.js";
 
 export function openGallery(gallery, opener) {
-  const dataSource = gallery.images.map(([file, description]) => {
-    const [width, height] =
-      file === "mobile.png"
-        ? [383, 836]
-        : [file === "previsao-chegada.png" ? 1918 : 1920, 1080];
-    return { src: `assets/${file}`, width, height, alt: t(description) };
-  });
+  const dataSource = gallery.images.map(
+    ([file, description, width, height, code = gallery.code]) => ({
+      src: `assets/${file}`,
+      width,
+      height,
+      alt: t(description),
+      code,
+    }),
+  );
   const viewer = new PhotoSwipe({
     dataSource,
     bgOpacity: 0.98,
@@ -76,13 +78,14 @@ export function openGallery(gallery, opener) {
         caption.setAttribute("aria-live", "polite");
         caption.setAttribute("aria-atomic", "true");
         const code = document.createElement("a");
-        code.href = gallery.code;
         code.target = "_blank";
         code.rel = "noopener noreferrer";
         code.textContent = t("Ver código no GitHub ↗︎");
         element.append(title, caption, code);
         viewer.on("change", () => {
-          caption.textContent = `${viewer.currIndex + 1} / ${dataSource.length} — ${viewer.currSlide.data.alt}`;
+          const slide = viewer.currSlide.data;
+          caption.textContent = `${viewer.currIndex + 1} / ${dataSource.length} — ${slide.alt}`;
+          code.href = slide.code;
         });
       },
     });

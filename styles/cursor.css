@@ -1,0 +1,58 @@
+/* Pointer follower (fine pointers only; the native cursor stays). */
+.cursor {
+  display: none;
+}
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid color-mix(in srgb, var(--blue) 70%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    width 0.35s var(--ease-ui),
+    height 0.35s var(--ease-ui),
+    margin 0.35s var(--ease-ui),
+    background-color 0.3s var(--ease-ui),
+    border-color 0.3s var(--ease-ui),
+    opacity 0.3s var(--ease-ui);
+}
+.cursor.is-visible .cursor-ring {
+  opacity: 1;
+}
+.cursor.is-link .cursor-ring {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+.cursor.is-view .cursor-ring {
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-color: transparent;
+  background: var(--blue);
+}
+.cursor-label {
+  font: 600 12px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #06101c;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-ui);
+}
+.cursor.is-view .cursor-label {
+  opacity: 1;
+}
+html.has-cursor .cursor {
+  display: block;
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 8000;
+  pointer-events: none;
+}

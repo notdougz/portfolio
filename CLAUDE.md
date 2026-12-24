@@ -7,7 +7,7 @@ O Doug define objetivo, limites e aceite. O caminho é de quem implementa.
 ## Aceite
 
 - `npm run check` e `npm run build` passam, uma vez no fim.
-- Mudança de conteúdo vale em `index.html` e `en.html`.
+- Mudança de conteúdo vale nos dois idiomas. Eles ficam lado a lado em `index.html`, como `[[português||English]]`; o `en.html` é montado no build.
 - Mudança visual conferida em 1366 e 390 de largura, nos temas claro e escuro.
 - Animação fluida, sem atrapalhar a leitura e respeitando `prefers-reduced-motion`.
 
