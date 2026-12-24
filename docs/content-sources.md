@@ -26,10 +26,9 @@ Não foram reproduzidos código privado, identificadores internos, clientes ou d
 
 ## Projetos e currículo
 
-Em 24 de dezembro de 2026, a pedido de Douglas, os projetos de estudo (First API, Número Secreto e Amigo Secreto) saíram do site e deram lugar a nove projetos novos. Os repositórios antigos continuam no GitHub.
+Em 24 de dezembro de 2026, a pedido de Douglas, os projetos de estudo (First API, Número Secreto e Amigo Secreto) saíram do site e deram lugar a projetos novos, de código aberto. Os repositórios antigos continuam no GitHub. No mesmo dia, também a pedido dele, o Crash Test saiu da vitrine: ficaram oito projetos novos e a barbearia. A ordem segue a régua de Douglas, "vou usar isso" ou "encaixa na minha empresa", e cada cartão leva ao site e ao código.
 
-- Os textos dos nove cartões resumem o que cada site faz: Meu plano cobre?, Crash Test, Flick, Já tava assim, O que o robô leu, Boleto Confere?, Duas Folgas, Quem Pagou? e Tarja.
-- "Paga três vezes. Com proteção, paga uma só" é a cena de abertura do Crash Test, uma simulação que se repete igual a cada visita (`agent-crash-test`).
+- Os textos dos oito cartões resumem o que cada site faz: Meu plano cobre?, Duas Folgas, Quem Pagou?, Tarja, Flick, Já tava assim, O que o robô leu e Boleto Confere?.
 - "6 mil tentativas" é o ponto do treino em que a abertura do Flick termina: 30 levas de 200 lançamentos (`flick`, `testes/historia.test.ts`).
 - A lista do Meu plano cobre? é a publicada pela ANS. O site é independente.
 

@@ -442,7 +442,7 @@
 .has-laptop .laptop-canvas {
   touch-action: pan-y;
 }
-/* Two rows of five beside the title, so ten projects add no height. */
+/* Rows of five beside the title: up to ten projects add no height. */
 .project-picker {
   display: grid;
   grid-template-columns: repeat(5, auto);
@@ -626,6 +626,13 @@
   }
 }
 @media (max-width: 760px) {
+  /* The button and the source link share one line on phones. */
+  .project-links {
+    column-gap: 14px;
+  }
+  .project-links .button {
+    padding-inline: 16px;
+  }
   .project-grid {
     gap: 14px;
   }

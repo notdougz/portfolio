@@ -271,8 +271,7 @@ const drawer = $(".life-drawer"),
 disc.setAttribute("aria-hidden", "true");
 // Where each technology shows up: a project, found by its title, or a job.
 const projects = [
-  [/^Meu plano cobre/, /^(MCP|Evals)$/],
-  [/^Crash Test/, /^(Agentes de IA|AI agents|Tool calling)$/],
+  [/^Meu plano cobre/, /^(MCP|Evals|Tool calling)$/],
   [
     /barbearia|barbershop/i,
     /^(Python|Django|PostgreSQL|GitHub Actions|Railway)$/,
@@ -281,7 +280,7 @@ const projects = [
 const jobs = [
   [
     "Humana AI",
-    /^(LLMs|Roteamento de modelos|Model routing|TypeScript|React|Next\.js|Node\.js|Vitest|Playwright)$/,
+    /^(LLMs|Agentes de IA|AI agents|Roteamento de modelos|Model routing|TypeScript|React|Next\.js|Node\.js|Vitest|Playwright)$/,
   ],
   ["Appen Seguros", /^AdonisJS$/],
   ["techdoug", /^(Claude Code|OpenBot)$/],
