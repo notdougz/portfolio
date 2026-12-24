@@ -110,64 +110,6 @@ addEventListener(
 updateScroll();
 // Each image: file, caption, width, height and, when it isn't the gallery's, its code.
 const galleries = {
-  cobre: {
-    title: "Meu plano cobre?",
-    code: "https://github.com/notdougz/meu-plano-cobre",
-    images: [
-      [
-        "cobre-lista.webp",
-        "Pergunta do dia a dia, resposta da lista oficial",
-        1920,
-        1200,
-      ],
-      [
-        "cobre-regra.webp",
-        "Quando depende de regra, o carimbo diz qual",
-        1920,
-        1200,
-      ],
-      [
-        "cobre-riscada.webp",
-        "A regra riscada no PDF e o que cada degrau da busca ganhou",
-        1920,
-        1200,
-      ],
-      [
-        "cobre-prova.webp",
-        "As 251 perguntas das provas, com os erros à mostra",
-        1920,
-        1200,
-      ],
-    ],
-  },
-  crash: {
-    title: "Crash Test",
-    code: "https://github.com/notdougz/agent-crash-test",
-    images: [
-      ["crash-test-pista.webp", "Os dois agentes na mesma batida", 1920, 1200],
-      [
-        "crash-test-parede.webp",
-        "Um ponto para cada uma das 10 mil batidas",
-        1920,
-        1200,
-      ],
-      ["crash-test-pecas.webp", "As proteções, tiradas uma a uma", 1920, 1200],
-    ],
-  },
-  flick: {
-    title: "Flick",
-    code: "https://github.com/notdougz/flick",
-    images: [
-      [
-        "flick-treino.webp",
-        "Os discos aprendendo a chegar no alvo",
-        1920,
-        1200,
-      ],
-      ["flick-jogo.webp", "A sua vez de lançar", 1920, 1200],
-      ["flick-numeros.webp", "O que a rede acerta a cada rodada", 1920, 1200],
-    ],
-  },
   barbearia: {
     title: "Gestão de barbearia",
     code: "https://github.com/notdougz/projeto-barbearia",
@@ -179,6 +121,33 @@ const galleries = {
       ["servicos.webp", "Gestão de serviços", 1920, 1080],
       ["financeiro.webp", "Painel financeiro", 1920, 1080],
       ["mobile.webp", "Interface no celular", 780, 1688],
+    ],
+  },
+  tarefas: {
+    title: "API de tarefas",
+    code: "https://github.com/notdougz/first-api",
+    images: [
+      ["tarefas.jpeg", "Lista de tarefas do usuário", 1920, 1080],
+      ["login-tarefas.jpeg", "Login e cadastro", 1920, 1080],
+    ],
+  },
+  outros: {
+    title: "Outros projetos",
+    images: [
+      [
+        "numero-secreto.webp",
+        "Jogo do Número Secreto",
+        1920,
+        1200,
+        "https://github.com/notdougz/jogo-do-numero-secreto",
+      ],
+      [
+        "amigo-secreto.webp",
+        "Amigo Secreto",
+        1920,
+        1200,
+        "https://github.com/notdougz/amigo-secreto",
+      ],
     ],
   },
 };

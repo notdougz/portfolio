@@ -5,6 +5,7 @@ const viewport = document.querySelector(".project-viewport");
 const grid = viewport.querySelector(".project-grid");
 const previous = document.querySelector(".project-prev");
 const next = document.querySelector(".project-next");
+const progress = document.querySelector(".project-progress > span");
 const current = document.querySelector("#project-current");
 const total = document.querySelector("#project-total");
 const listeners = new AbortController();
@@ -28,8 +29,6 @@ const slides = cards.map((card) => {
 });
 viewport.insertBefore(stage, grid);
 stage.append(laptop, grid);
-// One arrow at each side of the screen, after the picture in the reading order.
-laptop.append(section.querySelector(".project-navigation"));
 section.classList.add("has-laptop");
 
 const english = document.documentElement.lang === "en";
@@ -70,9 +69,9 @@ function setProjectIndex(value) {
   });
   current.textContent = String(index + 1).padStart(2, "0");
   total.textContent = String(cards.length).padStart(2, "0");
-  // Not `disabled`: at the end the arrow would drop the focus of who uses the keyboard.
-  previous.setAttribute("aria-disabled", String(index === 0));
-  next.setAttribute("aria-disabled", String(index === cards.length - 1));
+  progress.style.transform = `scaleX(${(index + 1) / cards.length})`;
+  previous.disabled = index === 0;
+  next.disabled = index === cards.length - 1;
   return changed;
 }
 

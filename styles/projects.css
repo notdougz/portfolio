@@ -157,9 +157,38 @@
   margin: 0;
   color: var(--muted);
 }
-/* One row only: the hard part of the project, under its description. */
-.project-hard {
-  margin-top: 14px;
+.project-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.project-list li {
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.project-list h4 {
+  margin: 0;
+  font: 700 20px/1.25 var(--display);
+  letter-spacing: -0.02em;
+}
+.project-list p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.project-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.project-list a:first-of-type,
+.project-list a:hover {
+  color: var(--blue);
 }
 .tags {
   display: flex;
@@ -190,7 +219,7 @@
   gap: 10px 22px;
   margin-top: 22px;
 }
-.project-links a:not(.button) {
+.project-links a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -199,43 +228,38 @@
   font-size: 15px;
   font-weight: 600;
 }
-.project-links a:not(.button):hover {
+.project-links a:hover {
   color: var(--blue);
 }
-/* The arrows live at the sides of the screen, level with its middle. Without
-   scripts there is nothing to turn, and the cards are a plain list. */
 .project-navigation {
-  display: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 18px;
 }
-.has-laptop .project-navigation {
-  display: contents;
+.project-progress {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+.project-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transform-origin: left;
 }
 .project-navigation button {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
   width: 44px;
   height: 44px;
-  /* Up half of the room under the screen (.laptop-body), which is not screen. */
-  margin-top: calc(var(--arrow-lift) - 22px);
-  background: var(--bg);
-  border: 1px solid var(--subtle);
+  border: 1px solid var(--line);
   font-size: 22px;
 }
-.project-prev {
-  left: var(--arrow-side);
-}
-.project-next {
-  right: var(--arrow-side);
-}
-.project-navigation button:hover:not([aria-disabled="true"]) {
+.project-navigation button:hover:not(:disabled) {
   color: var(--blue);
   border-color: var(--blue);
 }
-/* First and last project: nothing more on that side. */
-.project-navigation button[aria-disabled="true"] {
-  border-color: var(--line);
-  color: color-mix(in srgb, var(--subtle) 45%, transparent);
+.project-navigation button:disabled {
+  opacity: 0.35;
   cursor: default;
 }
 .project-image img.image-loading {
@@ -318,9 +342,6 @@
   gap: clamp(28px, 4vw, 64px);
 }
 .project-laptop {
-  --under-screen: 11%;
-  --arrow-lift: -5%;
-  --arrow-side: 0px;
   position: relative;
   width: min(100%, calc((100svh - 300px) * 1.5));
   margin-inline: auto;
@@ -331,7 +352,7 @@
 .laptop-body {
   position: relative;
   transform-style: preserve-3d;
-  margin-bottom: var(--under-screen);
+  margin-bottom: 11%;
   transform-origin: 50% 85%;
   will-change: transform;
 }
@@ -530,9 +551,8 @@
   overflow-x: clip;
   overflow-y: visible;
 }
-.project-laptop.has-3d {
-  --under-screen: 15%;
-  --arrow-lift: -3.5%;
+.has-3d .laptop-body {
+  margin-bottom: 15%;
 }
 /* The project stage handles horizontal swipes itself; vertical scroll stays. */
 .has-laptop .project-stage,
@@ -630,6 +650,11 @@
     font-size: 19px;
   }
 }
+@media (min-width: 1000px) and (max-height: 850px) {
+  .project-navigation {
+    padding-top: 10px;
+  }
+}
 @media (max-width: 999px), (pointer: coarse), (max-height: 699px) {
   .project-viewport {
     scroll-snap-type: x proximity;
@@ -664,32 +689,15 @@
   .project-laptop {
     width: 100%;
     max-width: 640px;
-    padding-inline: max(7.5%, 30px);
+    padding-inline: 6.5%;
     /* Grows with the notebook, so the keyboard keeps its shape and stays inside the
        page at every width. */
     perspective: max(2000px, 520vw);
   }
   /* The keyboard leans towards the reader, below the screen: this is its room, so it
      never covers the project's name. */
-  .project-laptop {
-    --under-screen: 19%;
-    --arrow-lift: -8.5%;
-    /* Out into the page margin: the frame stays 8px away from the edge and from the lid. */
-    --arrow-side: calc(-1 * min(18px, var(--gutter) - 4px));
-  }
-  .project-navigation button,
-  .project-navigation button[aria-disabled="true"] {
-    background: none;
-    border-color: transparent;
-  }
-  .project-navigation button::before {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    border: 1px solid var(--subtle);
-  }
-  .project-navigation button[aria-disabled="true"]::before {
-    border-color: var(--line);
+  .laptop-body {
+    margin-bottom: 19%;
   }
   .laptop-lid {
     border-radius: 12px 12px 6px 6px;
@@ -714,13 +722,12 @@
     width: 116%;
     height: 140%;
   }
-  /* The four names fit in one row from 360px on. */
   .project-picker {
     width: 100%;
-    gap: 2px clamp(9px, 4.4vw, 24px);
+    gap: 2px 24px;
   }
   .project-picker button {
-    font-size: clamp(12.5px, 3.4vw, 14px);
+    font-size: 14px;
     line-height: 1.15;
     min-height: 44px;
   }
@@ -785,6 +792,9 @@
   }
   .tags span {
     font-size: 13px;
+  }
+  .project-navigation {
+    gap: 18px;
   }
 }
 /* The narrowest phones, and pages zoomed to 400%: the three facts in two columns. */
