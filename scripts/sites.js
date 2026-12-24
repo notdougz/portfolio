@@ -1,4 +1,5 @@
 import "./visits.js";
+import "./hover.js";
 import {
   cat,
   clock,
