@@ -26,22 +26,13 @@ Não foram reproduzidos código privado, identificadores internos, clientes ou d
 
 ## Projetos e currículo
 
-Em 24 de dezembro de 2026, a pedido de Douglas, os projetos de estudo (First API, Número Secreto e Amigo Secreto) saíram do site e deram lugar a três projetos de IA. Os repositórios antigos continuam no GitHub.
+Projetos confirmados no LinkedIn: barbearia, First API, Número Secreto, Amigo Secreto e Portfólio. Detalhes funcionais foram resumidos a partir das descrições. A publicação sobre CI/CD da barbearia informa 250 testes e GitHub Actions. Não foram acrescentadas métricas de impacto sem fonte.
 
-| No site | De onde vem |
-| :-- | :-- |
-| Meu plano cobre? 81,5% em 119 perguntas de prova | `avaliacao/LEIAME.md` do `meu-plano-cobre`: folha lacrada, aberta uma vez no commit `3ee2fad`. É a resposta certa em primeiro lugar |
-| 5.995 códigos na lista | `dados/rol.json` do mesmo repositório, da correlação TUSS x Rol publicada pela ANS em dezembro de 2026. Parte deles está ali como "sem cobertura" |
-| 300 perguntas juntas em 934 ms | medido no servidor local, com todas as respostas conferidas (`testes/ataques.test.ts`) |
-| Crash Test: 10 mil batidas, 6.122 quebras do agente comum, 0 do blindado | README e `dados/` do `agent-crash-test`. O modelo é um dublê, para cada batida se repetir |
-| Flick: 99% chegam a 1,5 m do alvo, contra 1% na primeira rodada | `dados/numeros.json` do `flick`, treino livre: 98,9% na rodada 300 e 0,8% na rodada 0, em 1.000 alvos que o treino não viu |
-| Barbearia: 250 testes e GitHub Actions | publicação de Douglas no LinkedIn sobre o CI/CD do projeto |
-
-Não foram acrescentadas métricas de impacto sem fonte.
-
-O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Em 24 de dezembro de 2026, Douglas informou que o projeto foi encerrado e que o sistema não é mais usado: por isso o texto fica no passado, sem números de uso e sem link para o endereço antigo. O atendimento em domicílio está no currículo que Douglas escreveu em outubro de 2025.
+No site, o repositório `first-api` aparece como "API de tarefas", e Número Secreto e Amigo Secreto ficam juntos em "Outros projetos". O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Em 24 de dezembro de 2026, Douglas informou que o projeto foi encerrado e que o sistema não é mais usado: por isso o texto fica no passado, sem números de uso e sem link para o endereço antigo. O atendimento em domicílio está no currículo que Douglas escreveu em outubro de 2025.
 
 O texto de "Sobre mim" resume o que está em Experiências acima: a barbearia em 2025, a automação da entrada e da saída de pessoas nos planos, na Appen Seguros, e os cinco anos em hospitais (2020 a 2025).
+
+Os links dos repositórios foram preservados do portfólio anterior. As demonstrações de back-end antigas em Railway não foram apresentadas como ambientes ativos; os projetos têm código e galerias de telas reais. Os jogos continuam com os links de demonstração existentes.
 
 Em 24 de dezembro de 2026 o currículo foi refeito a pedido de Douglas: título de desenvolvedor especializado em IA, experiência antes das habilidades e a techdoug, fundada por ele, de maio de 2025 até hoje. Ele também pediu duas versões, com o mesmo texto e as mesmas datas. O site abre a versão para pessoas, com as letras e as cores do portfólio, em uma página: A4 em português e Letter em inglês. A versão para sistemas de recrutamento (ATS), em Word e PDF simples, fica fora do repositório, junto com o gerador das duas (`gerar_curriculo.py`, com Chromium, python-docx e LibreOffice). Inglês B1 e participação no ONE foram mantidos do currículo anterior.
 
@@ -65,15 +56,7 @@ A vitrine passa seis filmes de sites de demonstração criados por Douglas: Pizz
 - Foto da seção Além do código (aberta pela nota “Me conheça fora do código” no Sobre mim, como uma cortina que entra da esquerda): `assets/Pindorama.jpg`, fornecida por Douglas. O relato sobre Ultimate Frisbee foi recuperado do portfólio anterior e ampliado com o título de campeão brasileiro confirmado diretamente por Douglas, sem acrescentar ano ou contagem de títulos.
 - A mesma foto, recortada, aparece em "Sobre mim" (`assets/pindorama-240.webp` e `assets/pindorama-720.webp`): na rolagem, o avatar dá lugar a ela.
 - Telas da barbearia, inclusive as da página para donos de negócio (`barbearia-*.webp`): capturadas em dezembro de 2026 no próprio sistema, rodando localmente com dados fictícios. Nenhum cliente real aparece.
-- Telas do Meu plano cobre? (`cobre-*.webp`): capturadas em 24 de dezembro de 2026 no próprio site.
-- Telas do Crash Test e do Flick: **provisórias**, trocar pelas páginas prontas antes de publicar. Os arquivos são estes, todos em 16:10:
-
-  | Arquivo em `assets/` | Tamanho | Onde aparece |
-  | :-- | :-- | :-- |
-  | `crash-test-960.webp`, `flick-960.webp` | 960 x 600 | notebook no celular |
-  | `crash-test-1600.webp`, `flick-1600.webp` | 1600 x 1000 | notebook no computador (mesma imagem da anterior) |
-  | `crash-test-pista.webp`, `crash-test-parede.webp`, `crash-test-pecas.webp` | 1920 x 1200 | galeria |
-  | `flick-treino.webp`, `flick-jogo.webp`, `flick-numeros.webp` | 1920 x 1200 | galeria |
+- Telas dos jogos: capturadas nos endereços publicados. As da API de tarefas são as do repositório original.
 
 ## Validação
 
