@@ -380,25 +380,6 @@ function initializeMotion() {
       clearProps: "opacity,transform",
     });
 
-    // Metrics count up once; the markup always holds the real value.
-    for (const counter of document.querySelectorAll("[data-count]")) {
-      const target = Number(counter.dataset.count);
-      if (!Number.isFinite(target)) continue;
-      const state = { value: 0 };
-      gsap.to(state, {
-        value: target,
-        duration: 1.6,
-        ease: "power2.out",
-        scrollTrigger: { trigger: counter, start: "top 92%", once: true },
-        onUpdate: () => {
-          counter.textContent = Math.round(state.value);
-        },
-      });
-      cleanups.push(() => {
-        counter.textContent = counter.dataset.count;
-      });
-    }
-
     gsap.to(".scroll-progress span", {
       scaleX: 1,
       ease: "none",

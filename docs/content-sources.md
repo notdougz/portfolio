@@ -26,13 +26,18 @@ Não foram reproduzidos código privado, identificadores internos, clientes ou d
 
 ## Projetos e currículo
 
-Projetos confirmados no LinkedIn: barbearia, First API, Número Secreto, Amigo Secreto e Portfólio. Detalhes funcionais foram resumidos a partir das descrições. A publicação sobre CI/CD da barbearia informa 250 testes e GitHub Actions. Não foram acrescentadas métricas de impacto sem fonte.
+Em 24 de dezembro de 2026, a pedido de Douglas, os projetos de estudo (First API, Número Secreto e Amigo Secreto) saíram do site e deram lugar a nove projetos novos. Os repositórios antigos continuam no GitHub.
 
-No site, o repositório `first-api` aparece como "API de tarefas", e Número Secreto e Amigo Secreto ficam juntos em "Outros projetos". O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Em 24 de dezembro de 2026, Douglas informou que o projeto foi encerrado e que o sistema não é mais usado: por isso o texto fica no passado, sem números de uso e sem link para o endereço antigo. O atendimento em domicílio está no currículo que Douglas escreveu em outubro de 2025.
+- Os textos dos nove cartões resumem o que cada site faz: Meu plano cobre?, Crash Test, Flick, Já tava assim, O que o robô leu, Boleto Confere?, Duas Folgas, Quem Pagou? e Tarja.
+- "Paga três vezes. Com proteção, paga uma só" é a cena de abertura do Crash Test, uma simulação que se repete igual a cada visita (`agent-crash-test`).
+- "6 mil tentativas" é o ponto do treino em que a abertura do Flick termina: 30 levas de 200 lançamentos (`flick`, `testes/historia.test.ts`).
+- A lista do Meu plano cobre? é a publicada pela ANS. O site é independente.
+
+O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. A publicação de Douglas sobre CI/CD da barbearia informa 250 testes e GitHub Actions. Em 24 de dezembro de 2026, Douglas informou que o projeto foi encerrado e que o sistema não é mais usado: por isso o texto fica no passado, sem números de uso e sem link para o endereço antigo. O atendimento em domicílio está no currículo que Douglas escreveu em outubro de 2025.
+
+Não foram acrescentadas métricas de impacto sem fonte.
 
 O texto de "Sobre mim" resume o que está em Experiências acima: a barbearia em 2025, a automação da entrada e da saída de pessoas nos planos, na Appen Seguros, e os cinco anos em hospitais (2020 a 2025).
-
-Os links dos repositórios foram preservados do portfólio anterior. As demonstrações de back-end antigas em Railway não foram apresentadas como ambientes ativos; os projetos têm código e galerias de telas reais. Os jogos continuam com os links de demonstração existentes.
 
 Em 24 de dezembro de 2026 o currículo foi refeito a pedido de Douglas: título de desenvolvedor especializado em IA, experiência antes das habilidades e a techdoug, fundada por ele, de maio de 2025 até hoje. Ele também pediu duas versões, com o mesmo texto e as mesmas datas. O site abre a versão para pessoas, com as letras e as cores do portfólio, em uma página: A4 em português e Letter em inglês. A versão para sistemas de recrutamento (ATS), em Word e PDF simples, fica fora do repositório, junto com o gerador das duas (`gerar_curriculo.py`, com Chromium, python-docx e LibreOffice). Inglês B1 e participação no ONE foram mantidos do currículo anterior.
 
@@ -56,7 +61,7 @@ A vitrine passa seis filmes de sites de demonstração criados por Douglas: Pizz
 - Foto da seção Além do código (aberta pela nota “Me conheça fora do código” no Sobre mim, como uma cortina que entra da esquerda): `assets/Pindorama.jpg`, fornecida por Douglas. O relato sobre Ultimate Frisbee foi recuperado do portfólio anterior e ampliado com o título de campeão brasileiro confirmado diretamente por Douglas, sem acrescentar ano ou contagem de títulos.
 - A mesma foto, recortada, aparece em "Sobre mim" (`assets/pindorama-240.webp` e `assets/pindorama-720.webp`): na rolagem, o avatar dá lugar a ela.
 - Telas da barbearia, inclusive as da página para donos de negócio (`barbearia-*.webp`): capturadas em dezembro de 2026 no próprio sistema, rodando localmente com dados fictícios. Nenhum cliente real aparece.
-- Telas dos jogos: capturadas nos endereços publicados. As da API de tarefas são as do repositório original.
+- Telas dos nove projetos novos no notebook (`-960.webp` e `-1440.webp`): capturadas nos próprios sites em 24 de dezembro de 2026, com exemplos inventados.
 
 ## Validação
 

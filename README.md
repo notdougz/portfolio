@@ -25,7 +25,7 @@ O build fica em `dist/`. A Vercel publica a `main` e gera uma prévia para cada 
 
 - **Base:** Vite, com HTML, CSS e JavaScript puros, sem framework.
 - **Dois idiomas, um arquivo:** o texto em português e em inglês fica lado a lado em `index.html` e em `sites.html`, como `[[português||English]]`. O build monta as páginas dos dois idiomas e para se faltar fechar uma marcação.
-- **Projetos:** as telas passam dentro de um notebook, que abre conforme a página rola. No computador ele é um modelo 3D (three.js), carregado depois da página. No celular é desenhado em CSS, para pesar menos. PhotoSwipe amplia as telas.
+- **Projetos:** as telas passam dentro de um notebook, que abre conforme a página rola, e um objeto de cada projeto sai da tela e pousa no teclado. No computador é tudo um modelo 3D (three.js), carregado depois da página. No celular são imagens tiradas do mesmo modelo, para pesar menos. PhotoSwipe amplia as telas.
 - **Movimento:** GSAP e ScrollTrigger ligam a linha do tempo, o retrato e a flor do fim à rolagem, e Lenis suaviza a rolagem com mouse. Quem pede menos movimento no sistema vê a página parada.
 - **Demonstração de IA:** as conversas são roteiros de exemplo que rodam no navegador, com dados fictícios.
 - **Página de sites:** a loja em pixel é desenhada num canvas pequeno, sem imagens, e mostra o nome que a pessoa escreve na placa. A rolagem leva das 18h às 23h: a loja fecha e o site continua aceso.
@@ -40,7 +40,7 @@ O build fica em `dist/`. A Vercel publica a `main` e gera uma prévia para cada 
 | `styles/`                                                          | Um arquivo por parte da página (`header.css`, `projects.css`…), reunidos em `style.css`, e as fontes em `fonts/` |
 | `scripts/main.js`                                                  | Tema, menu, galerias e cópia do e-mail                                          |
 | `scripts/animations.js`, `scripts/scroll.js`                       | Entradas, linha do tempo e rolagem                                              |
-| `scripts/projects.js`, `scripts/laptop3d.js`, `scripts/gallery.js` | Notebook dos projetos e telas ampliadas                                         |
+| `scripts/projects.js`, `scripts/laptop*.js`, `scripts/gallery.js`  | Notebook dos projetos, seus objetos e telas ampliadas                           |
 | `scripts/interactions.js`                                          | Atalhos (Ctrl K), demonstração de IA e teclas das tecnologias                   |
 | `scripts/petals.js`                                                | Pétalas e flor do fim da página                                                 |
 | `sites.html`, `styles/sites.css`, `scripts/sites.js`               | Página para donos de negócio (`en/sites.html` é só o ponto de partida)          |

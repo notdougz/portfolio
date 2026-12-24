@@ -108,7 +108,7 @@ addEventListener(
   { passive: true },
 );
 updateScroll();
-// Each image: file, caption, width, height and, when it isn't the gallery's, its code.
+// Each image: file, caption, width and height.
 const galleries = {
   barbearia: {
     title: "Gestão de barbearia",
@@ -123,33 +123,6 @@ const galleries = {
       ["mobile.webp", "Interface no celular", 780, 1688],
     ],
   },
-  tarefas: {
-    title: "API de tarefas",
-    code: "https://github.com/notdougz/first-api",
-    images: [
-      ["tarefas.jpeg", "Lista de tarefas do usuário", 1920, 1080],
-      ["login-tarefas.jpeg", "Login e cadastro", 1920, 1080],
-    ],
-  },
-  outros: {
-    title: "Outros projetos",
-    images: [
-      [
-        "numero-secreto.webp",
-        "Jogo do Número Secreto",
-        1920,
-        1200,
-        "https://github.com/notdougz/jogo-do-numero-secreto",
-      ],
-      [
-        "amigo-secreto.webp",
-        "Amigo Secreto",
-        1920,
-        1200,
-        "https://github.com/notdougz/amigo-secreto",
-      ],
-    ],
-  },
 };
 const dialog = document.querySelector("#project-dialog");
 let currentGallery = null;
@@ -158,14 +131,13 @@ let galleryOpener = null;
 function showImage(index) {
   imageIndex =
     (index + currentGallery.images.length) % currentGallery.images.length;
-  const [file, description, , , code = currentGallery.code] =
-    currentGallery.images[imageIndex];
+  const [file, description] = currentGallery.images[imageIndex];
   const image = document.querySelector("#gallery-image");
   image.src = "assets/" + file;
   image.alt = t(description);
   document.querySelector("#gallery-caption").textContent =
     `${imageIndex + 1} / ${currentGallery.images.length} — ${t(description)}`;
-  document.querySelector("#gallery-code").href = code;
+  document.querySelector("#gallery-code").href = currentGallery.code;
 }
 let galleryLoading = false;
 document.querySelectorAll("[data-gallery]").forEach((button) =>
