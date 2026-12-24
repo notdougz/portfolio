@@ -24,13 +24,13 @@ Não foram reproduzidos código privado, identificadores internos, clientes ou d
 
 Projetos confirmados no LinkedIn: barbearia, First API, Número Secreto, Amigo Secreto e Portfólio. Detalhes funcionais foram resumidos a partir das descrições. A publicação sobre CI/CD da barbearia informa 250 testes e GitHub Actions. Não foram acrescentadas métricas de impacto sem fonte.
 
-No site, o repositório `first-api` aparece como "API de tarefas", e Número Secreto e Amigo Secreto ficam juntos em "Outros projetos". O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Em 24 de dezembro de 2026, Douglas informou que o projeto foi encerrado e que o sistema não é mais usado: por isso o texto fica no passado, sem números de uso e sem link para o endereço antigo. Falta Douglas confirmar o atendimento em domicílio.
+No site, o repositório `first-api` aparece como "API de tarefas", e Número Secreto e Amigo Secreto ficam juntos em "Outros projetos". O estudo de caso da barbearia (problema, decisões e resultado) foi escrito a partir do código e do README do `projeto-barbearia`: painel que abre no dia, endereço que leva ao mapa, SMS com a previsão de chegada e módulo financeiro. Em 24 de dezembro de 2026, Douglas informou que o projeto foi encerrado e que o sistema não é mais usado: por isso o texto fica no passado, sem números de uso e sem link para o endereço antigo. O atendimento em domicílio está no currículo que Douglas escreveu em outubro de 2025.
 
 O texto de "Sobre mim" resume o que está em Experiências acima: a barbearia em 2025, a automação de faturamento na Appen Seguros e os cinco anos em hospitais (2020 a 2025).
 
 Os links dos repositórios foram preservados do portfólio anterior. As demonstrações de back-end antigas em Railway não foram apresentadas como ambientes ativos; os projetos têm código e galerias de telas reais. Os jogos continuam com os links de demonstração existentes.
 
-O DOCX fornecido controla a apresentação do currículo: Cambria, títulos em negrito, links azuis, página Letter e margens de 0,5 polegada. A versão atual tem uma página (10 pt), com LinkedIn e portfólio escritos por extenso; `tmp/resume/one_page.py` gera a versão condensada e os DOCX ficam fora do repositório. Inglês B1 e participação no ONE foram mantidos do currículo. Os pacotes de estilos e demais partes do DOCX foram preservados; somente conteúdo e a relação do link do portfólio foram atualizados. Os arquivos originais fornecidos permanecem intactos.
+A apresentação do currículo segue o DOCX fornecido por Douglas: Cambria, títulos em negrito, links azuis, página Letter e margens de 0,5 polegada. Em 24 de dezembro de 2026 o texto foi refeito a pedido dele: título de desenvolvedor especializado em IA, experiência antes das tecnologias e a techdoug, fundada por ele, de maio de 2025 até hoje. Cada idioma ocupa uma página (10,5 pt), com LinkedIn e portfólio escritos por extenso. O gerador (`gerar_curriculo.py`, com python-docx e LibreOffice) e os DOCX ficam fora do repositório. O PDF sai com a letra Caladea, que tem as mesmas medidas da Cambria. Inglês B1 e participação no ONE foram mantidos do currículo anterior.
 
 ## Página para donos de negócio
 
@@ -54,8 +54,8 @@ A loja, a rua, o balcão do Doug e as imagens de prévia do link (`assets/og-sit
 
 ## Validação
 
-Build de produção e sintaxe JavaScript; validação de links locais, âncoras, IDs, textos alternativos e conteúdo do PDF; revisão visual de todas as páginas do currículo; verificações de navegação, filtro, galeria e tema pelo navegador. O renderizador padrão de DOCX não encontrou LibreOffice no runtime Windows, por isso o PDF foi exportado pelo Microsoft Word e renderizado com Poppler para inspeção.
+Build de produção e sintaxe JavaScript; validação de links locais, âncoras, IDs, textos alternativos e conteúdo do PDF; revisão visual de todas as páginas do currículo; verificações de navegação, filtro, galeria e tema pelo navegador. O PDF do currículo é exportado pelo LibreOffice e renderizado com Poppler para inspeção.
 
 ## Versão em inglês
 
-A tradução integral do site fica em `index.html`, ao lado do português; `scripts/i18n.js` traduz os controles e a galeria. O currículo inglês segue a mesma página única e a formatação do português. Os dois DOCX foram exportados pelo Word e todas as páginas dos PDFs foram inspecionadas. O idioma da página determina qual currículo se abre.
+A tradução integral do site fica em `index.html`, ao lado do português; `scripts/i18n.js` traduz os controles e a galeria. O currículo inglês segue a mesma página única e a formatação do português. Os dois PDFs saem do mesmo gerador e foram inspecionados. O idioma da página determina qual currículo se abre.
