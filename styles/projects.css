@@ -664,7 +664,7 @@
   .project-laptop {
     width: 100%;
     max-width: 640px;
-    padding-inline: max(6.5%, 24px);
+    padding-inline: max(7.5%, 30px);
     /* Grows with the notebook, so the keyboard keeps its shape and stays inside the
        page at every width. */
     perspective: max(2000px, 520vw);
@@ -674,8 +674,8 @@
   .project-laptop {
     --under-screen: 19%;
     --arrow-lift: -8.5%;
-    /* Out into the page margin, so the finger has room and the screen stays whole. */
-    --arrow-side: calc(-1 * min(22px, var(--gutter)));
+    /* Out into the page margin: the frame stays 8px away from the edge and from the lid. */
+    --arrow-side: calc(-1 * min(18px, var(--gutter) - 4px));
   }
   .project-navigation button,
   .project-navigation button[aria-disabled="true"] {
