@@ -117,21 +117,10 @@ dialog.life-drawer.is-closing .life-drawer-panel {
   background: var(--surface);
   font-size: 15px;
   font-weight: 600;
-  transition:
-    border-color 0.25s var(--ease-ui),
-    color 0.25s var(--ease-ui);
-}
-.life-drawer-close:hover {
-  border-color: var(--blue);
-  color: var(--blue);
 }
 .life-drawer-close svg {
   width: 20px;
   height: 20px;
-  transition: transform 0.3s var(--ease-ui);
-}
-.life-drawer-close:hover svg {
-  transform: translateX(-4px);
 }
 .life-drawer .life-photo {
   margin: 0;

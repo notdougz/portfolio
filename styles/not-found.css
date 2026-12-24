@@ -1,5 +1,6 @@
 /* The 404 page: the site's fonts, colours and buttons, and nothing else. */
 @import "./base.css";
+@import "./hover.css";
 
 .not-found {
   display: grid;

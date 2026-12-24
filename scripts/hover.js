@@ -3,7 +3,7 @@
 // On a button it spreads in squares, like the pixels of the logo, and the label
 // changes color exactly where the paint is.
 const WORDS =
-  ".navigation > a, .launcher, .header-actions > .language-switch, .header-actions > .theme-toggle, .social-rail a, .hero-links a + a, .text-link, .project-picker button, .project-links a, .project-list a, .chooser button, .previous-toggle, .ai-more > summary, .contact-section h2 a, .copy-email, .contact-social a, .back-to-top";
+  ".navigation > a, .launcher, .header-actions > .language-switch, .header-actions > .theme-toggle, .social-rail a, .hero-links a + a, .text-link, .project-picker button, .project-links a, .project-list a, .chooser button, .previous-toggle, .ai-more-label, .contact-section h2 a, .copy-email, .contact-social a, .back-to-top";
 const BUTTONS =
   ".button, .resume-link, .project-navigation button, .life-drawer-close";
 const SQUARE = 6;
@@ -13,18 +13,20 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 // Pointer in and out, and the same for who arrives with the keyboard. One listener
 // for the page, because the title of the contact is rebuilt when the fonts arrive.
 function answer(selector, name, start, stop) {
-  for (const element of document.querySelectorAll(selector))
-    element.classList.add(name);
   const listen = (type, on, isMine) =>
     document.addEventListener(type, (event) => {
-      const element = event.target.closest?.(`.${name}`);
+      const element = event.target.closest?.(selector);
       if (
         !element ||
         element.contains(event.relatedTarget) ||
         on === element.classList.contains("is-touched") ||
-        (on && (element.disabled || !isMine(event)))
+        (on && element.disabled) ||
+        !isMine(event, element)
       )
         return;
+      // The name comes first, and reading the box makes the page draw with it: the
+      // line has to exist, still closed, before it opens.
+      element.classList.add(name);
       const box = element.getBoundingClientRect();
       element.classList.toggle("is-touched", on);
       (on ? start : stop)(
@@ -35,9 +37,14 @@ function answer(selector, name, start, stop) {
       );
     });
   listen("pointerover", true, (event) => event.pointerType !== "touch");
-  listen("pointerout", false);
+  // A click moves the focus away, and the pointer may still be there.
+  listen(
+    "pointerout",
+    false,
+    (event, element) => !element.matches(":focus-visible"),
+  );
   listen("focusin", true, (event) => event.target.matches(":focus-visible"));
-  listen("focusout", false);
+  listen("focusout", false, (event, element) => !element.matches(":hover"));
 }
 
 /* Words */
@@ -98,36 +105,46 @@ const HOP = [
   { translate: "0 max(-0.08em, -4px)", offset: 0.86 },
   { translate: "0 0" },
 ];
-const hopping = new WeakSet();
+const hops = new WeakMap();
 
 async function hop(word, x) {
-  if (still.matches || hopping.has(word)) return;
-  hopping.add(word);
+  if (still.matches || hops.has(word)) return;
   const { letters, join } = split(word);
   const boxes = letters.map((letter) => letter.getBoundingClientRect());
   const farthest = Math.max(...boxes.map((box) => Math.abs(box.x - x)), 1);
   // The wave takes the same time in a short word and in a long one.
   const pace = Math.min(1.6, 200 / farthest);
-  await Promise.allSettled(
-    letters.map(
-      (letter, index) =>
-        letter.animate(HOP, {
-          duration: 440,
-          delay: boxes[index].width
-            ? Math.abs(boxes[index].x + boxes[index].width / 2 - x) * pace
-            : 0,
-        }).finished,
-    ),
-  );
+  const jumps = letters.map((letter, index) => {
+    const { x: left, width } = boxes[index];
+    return letter.animate(HOP, {
+      duration: 440,
+      delay: width ? Math.abs(left + width / 2 - x) * pace : 0,
+    });
+  });
+  hops.set(word, jumps);
+  await Promise.allSettled(jumps.map((jump) => jump.finished));
   join();
-  hopping.delete(word);
+  hops.delete(word);
 }
 
-const lineFrom = (word, box, x) =>
-  word.style.setProperty(
-    "--from",
-    `${Math.min(Math.max(x - box.x, 0), box.width)}px`,
-  );
+// The pointer is gone: letters still on the ground stay there.
+function settle(word) {
+  for (const jump of hops.get(word) ?? [])
+    if (jump.currentTime < jump.effect.getTiming().delay) jump.cancel();
+}
+
+// The point where the line is born and where it goes back to. Halfway through, the
+// line turns back to where it came from: another point would make it jump.
+function lineFrom(word, box, x) {
+  const moving = word
+    .getAnimations({ subtree: true })
+    .some(({ effect }) => effect.pseudoElement === "::after");
+  if (!moving)
+    word.style.setProperty(
+      "--from",
+      `${Math.min(Math.max(x - box.x, 0), box.width)}px`,
+    );
+}
 
 // In the menu, an arrow says which way the page is about to go.
 for (const link of document.querySelectorAll(".navigation > a")) {
@@ -161,7 +178,10 @@ answer(
     pointTheWay(word);
     hop(word, x);
   },
-  lineFrom,
+  (word, box, x) => {
+    lineFrom(word, box, x);
+    settle(word);
+  },
 );
 
 /* Buttons */
@@ -178,8 +198,8 @@ function spill(width, height, x, y) {
       (_, column) =>
         (Math.hypot((column + 0.5) * SQUARE - x, (row + 0.5) * SQUARE - y) /
           far) *
-          0.76 +
-        Math.random() * 0.24,
+          0.62 +
+        Math.random() * 0.2,
     ),
   );
   return Array.from({ length: STEPS + 1 }, (_, step) => {
@@ -221,7 +241,10 @@ function paint(button, x, y, painted) {
     spill(box.width, box.height, x - box.x, y - box.y),
     {
       duration: still.matches ? 0 : painted ? 520 : 400,
-      easing: "cubic-bezier(0.25, 0.55, 0.4, 1)",
+      // Backwards, the curve has to be drawn backwards too: leaving starts fast.
+      easing: painted
+        ? "cubic-bezier(0.25, 0.5, 0.45, 1)"
+        : "cubic-bezier(0.6, 0, 0.75, 0.45)",
       direction: painted ? "normal" : "reverse",
       fill: "both",
     },
