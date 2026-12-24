@@ -17,6 +17,11 @@
   size-adjust: 96%;
 }
 
+/* The height of the header goes in the margin of each target: as padding of the page, it
+   makes some reloads come back to another place. */
+html {
+  scroll-padding-top: 0;
+}
 :root {
   --display: "Bricolage Grotesque", "Bricolage Fallback", sans-serif;
   --lamp: #ffc56e;
@@ -217,6 +222,10 @@ p {
 :root[data-theme="dark"] .theme-toggle .theme-sun {
   display: block;
 }
+/* The same word, shorter where there is less room. */
+.topbar-demos .narrow {
+  display: none;
+}
 .topbar-key {
   margin-left: 10px;
   visibility: hidden;
@@ -375,7 +384,12 @@ html:not(.js)
     [data-brief],
     .press,
     .system-copy .trades,
-    .system-about
+    .system-about,
+    .demo-keys,
+    .demo-about,
+    .demo-play,
+    .door,
+    .awning
   ) {
   display: none;
 }
@@ -728,6 +742,239 @@ html:not(.js) .sign {
   transform: none;
 }
 
+/* Demo websites on film, in a shop window at night. The sizes that depend on the big
+   pixels of the drawing come from scripts/showcase.js. */
+.showcase {
+  --px: 3px;
+  position: relative;
+  display: grid;
+  grid-template:
+    "copy window" 1fr
+    "keys window" auto
+    "about window" 1fr / minmax(0, 1fr) auto;
+  column-gap: clamp(20px, 2.4vw, 60px);
+  min-height: 100svh;
+  padding: var(--bar) calc(var(--gutter) * 0.32) 0 var(--gutter);
+  background: var(--bg);
+  overflow: hidden;
+  /* Its night goes on behind the header. */
+  scroll-margin-top: calc(-1 * var(--skip, 0px));
+  /* A reload in the middle of it comes back to the same place. */
+  overflow-anchor: none;
+}
+/* The height of the screen with the browser bars open, for the script to read. */
+.showcase::before {
+  content: "";
+  position: absolute;
+  height: 100svh;
+  visibility: hidden;
+}
+.showcase > :not(.scene) {
+  position: relative;
+}
+.showcase-copy {
+  grid-area: copy;
+  align-self: end;
+  max-width: 460px;
+}
+.showcase h2 {
+  font-size: clamp(36px, min(4vw, 7.4svh), 72px);
+}
+.showcase .lead {
+  margin-top: 18px;
+  font-size: clamp(18px, 1.3vw, 22px);
+}
+.trades.demo-keys {
+  grid-area: keys;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 420px;
+  margin-top: 28px;
+}
+.demo-keys .trade span {
+  position: relative;
+  justify-content: center;
+  padding-inline: 8px;
+  overflow: hidden;
+}
+/* The key fills up as the film goes by. */
+.demo-keys .trade :checked + span {
+  --face: #4c95d3;
+}
+.demo-keys :checked + span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue);
+  transform: scaleX(var(--done, 0));
+  transform-origin: 0 50%;
+}
+.demo-about {
+  grid-area: about;
+  max-width: 420px;
+  margin-top: 26px;
+  padding-bottom: var(--ground, 0);
+}
+.demo-about,
+.demo-about > div {
+  display: grid;
+  align-content: start;
+}
+/* One website and one line at a time, always in the same place. */
+.demo-about > div {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.demo-about h3 {
+  color: var(--lamp);
+}
+.demo-about p {
+  grid-area: 2 / 1;
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: clamp(20px, 1.5vw, 25px);
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.12s;
+}
+.demo-about > .is-on {
+  visibility: visible;
+}
+.demo-about p.is-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.1s,
+    transform 0.5s 0.1s var(--ease-ui);
+}
+.window {
+  grid-area: window;
+  align-self: end;
+}
+.glass figure {
+  margin: 0;
+}
+.glass :is(img, video) {
+  width: 100%;
+  height: auto;
+}
+.js .window {
+  /* Close to the final size even before the script measures it, so that the page does
+     not jump. */
+  width: var(--glass-w, min(58vw, (100svh - 220px) * 16 / 9));
+  height: var(--glass-h, auto);
+  aspect-ratio: 16 / 9;
+  margin: calc(19 * var(--px)) calc(11 * var(--px)) var(--ground, 110px);
+  /* When a key brings it to the screen, the awning comes too. */
+  scroll-margin-top: calc(var(--bar) + 19 * var(--px) + 4px);
+}
+/* The door rolls up out of the glass, behind the awning. */
+.js .glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #111a27;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.js .glass figure {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.js .glass figure.is-on {
+  visibility: visible;
+}
+.js .glass :is(img, video) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+.js .glass figcaption {
+  display: none;
+}
+.door,
+.awning {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.awning {
+  left: calc(-11 * var(--px));
+  top: calc(-19 * var(--px));
+  width: calc(100% + 22 * var(--px));
+  height: calc(26 * var(--px));
+  pointer-events: none;
+}
+.demo-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  translate: -50% -50%;
+  background: var(--lamp);
+  color: #142237;
+  box-shadow: 0 8px 0 #a9742a;
+  cursor: pointer;
+}
+.demo-play svg {
+  width: 44px;
+  height: 44px;
+}
+.icon-pause,
+.is-playing .icon-play {
+  display: none;
+}
+.is-playing .icon-pause {
+  display: block;
+}
+/* Once the film starts, the button leaves the middle of it. */
+.is-started .demo-play {
+  left: auto;
+  top: auto;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  translate: none;
+  background: rgba(8, 11, 16, 0.72);
+  color: #fff;
+  box-shadow: none;
+}
+.is-started .demo-play svg {
+  width: 22px;
+  height: 22px;
+}
+/* Without the script, all the pictures at once. */
+html:not(.js) .showcase {
+  display: block;
+  min-height: 0;
+  padding: 90px var(--gutter);
+}
+html:not(.js) .glass {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 28px;
+  margin-top: 40px;
+}
+html:not(.js) .glass figcaption {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
 /* A website that looks like the business */
 .look,
 .how,
@@ -816,7 +1063,8 @@ html:not(.js) .sign {
     transform 0.14s var(--ease-ui),
     box-shadow 0.14s var(--ease-ui);
 }
-:root[data-theme="dark"] .trade span {
+:root[data-theme="dark"] .trade span,
+.night .trade span {
   --face: #273345;
   --side: #131b27;
 }
@@ -1220,8 +1468,70 @@ figcaption {
 }
 
 @media (max-width: 999px) {
-  .topbar-link {
+  .topbar-link:not(.topbar-demos),
+  .topbar-demos .wide {
     display: none;
+  }
+  .topbar-demos .narrow {
+    display: inline;
+  }
+  .showcase {
+    display: grid;
+    grid-template: none / minmax(0, 1fr);
+    min-height: 0;
+    padding: calc(var(--bar) + 26px) var(--gutter) 0;
+  }
+  .showcase > * {
+    grid-area: auto;
+  }
+  .showcase-copy,
+  .demo-about {
+    max-width: 620px;
+  }
+  /* The keys slide in one row, and the line is right above the awning: both fit on the
+     screen together with the film. */
+  .trades.demo-keys {
+    grid-area: auto;
+    display: flex;
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: none;
+    margin: 20px calc(-1 * var(--gutter)) 0;
+    padding: 4px var(--gutter) 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .demo-keys .trade {
+    flex: none;
+  }
+  .demo-keys .trade span {
+    padding-inline: 16px;
+  }
+  .demo-about {
+    margin-top: 6px;
+    padding: 0;
+  }
+  .demo-about h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .demo-about p {
+    display: grid;
+    align-content: end;
+    grid-area: 1 / 1;
+    min-height: 2.7em;
+    margin: 0;
+    font-size: clamp(17px, 2.4vw, 21px);
+  }
+  .js .window {
+    justify-self: center;
+    width: var(--glass-w, min(100vw - 22px, (100svh - 320px) * 16 / 9));
+    margin: calc(19 * var(--px) + 12px) 0 var(--ground, 72px);
+    scroll-margin: calc(var(--bar) + var(--words, 0px) + 6px) 0 92px;
   }
   .look,
   .how,
@@ -1260,6 +1570,16 @@ figcaption {
 }
 
 /* The words on top and the shop below. The same rule as in scripts/sites.js. */
+/* The films of the phones are taller. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .showcase {
+    --px: 2px;
+  }
+  .js .window {
+    width: var(--glass-w, min(100vw - 22px, (100svh - 318px) * 4 / 5));
+    aspect-ratio: 4 / 5;
+  }
+}
 @media (max-width: 599px), (max-width: 999px) and (orientation: portrait) {
   /* The button leaves the top and goes to a bar at the bottom. */
   .topbar {
@@ -1368,7 +1688,18 @@ figcaption {
     font-size: 21px;
   }
 }
+@media (max-width: 389px) {
+  .topbar {
+    gap: 8px;
+  }
+  .topbar-demos {
+    padding-inline: 6px;
+  }
+}
 @media (max-width: 359px) {
+  .topbar-demos {
+    display: none;
+  }
   .message {
     gap: 9px;
     padding: 10px 12px;

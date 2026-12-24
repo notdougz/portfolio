@@ -29,6 +29,7 @@ O build fica em `dist/`. A Vercel publica a `main` e gera uma prévia para cada 
 - **Movimento:** GSAP e ScrollTrigger ligam a linha do tempo, o retrato e a flor do fim à rolagem, e Lenis suaviza a rolagem com mouse. Quem pede menos movimento no sistema vê a página parada.
 - **Demonstração de IA:** as conversas são roteiros de exemplo que rodam no navegador, com dados fictícios.
 - **Página de sites:** a loja em pixel é desenhada num canvas pequeno, sem imagens, e mostra o nome que a pessoa escreve na placa. A rolagem leva das 18h às 23h: a loja fecha e o site continua aceso.
+- **Vitrine de sites:** em `/sites`, seis sites de demonstração passam em vídeo numa vitrine acesa à noite. Foram filmados funcionando, quadro a quadro, com nomes e fotos inventados. O vídeo só é baixado quando a vitrine chega na tela, e a porta de enrolar cobre a troca de um para o outro.
 - **Visitas:** contadas pela Vercel, sem cookies.
 
 ## Onde está cada parte
@@ -44,6 +45,7 @@ O build fica em `dist/`. A Vercel publica a `main` e gera uma prévia para cada 
 | `scripts/petals.js`                                                | Pétalas e flor do fim da página                                                 |
 | `sites.html`, `styles/sites.css`, `scripts/sites.js`               | Página para donos de negócio (`en/sites.html` é só o ponto de partida)          |
 | `scripts/shop.js`                                                  | Desenho da loja, da rua e do relógio dessa página                               |
+| `scripts/showcase.js`, `assets/demos/`                             | Vitrine dos sites de demonstração e os vídeos que passam nela                   |
 | `scripts/curtain.js`, `scripts/i18n.js`                            | Abertura, troca de idioma e textos dos scripts                                  |
 | `scripts/visits.js`                                                | Contagem de visitas e de cliques nos contatos                                   |
 | `assets/`                                                          | Imagens e currículos, no endereço em que são publicados                         |

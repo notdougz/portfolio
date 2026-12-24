@@ -42,6 +42,8 @@ Os botões de WhatsApp desta página usam o número da techdoug, informado por D
 
 A loja, a rua, o balcão do Doug e as imagens de prévia do link (`assets/og-sites.jpg` e `assets/og-sites-en.jpg`) são desenhados por `scripts/shop.js`. Quem atende no balcão é o mesmo avatar da página inicial. A letra dos títulos é a Bricolage Grotesque, a mesma dos posts, com a licença em `styles/fonts/`.
 
+A vitrine passa seis filmes de sites de demonstração criados por Douglas: Pizzaria do Beco, Barbearia da Vila, Pet da Praça, Lia Manicure, Tela Nova (conserto de celular) e Bar do Largo. São exemplos, e a página diz isso. Nomes, marcas, textos de contato e preços são inventados, e as fotos foram feitas com IA. Os filmes não mostram nenhum negócio, cliente, endereço, telefone ou avaliação de verdade. Cada filme é o próprio site funcionando no navegador, fotografado quadro a quadro em 60 quadros por segundo, com uma versão deitada para o computador e outra em pé para o celular (`assets/demos/`). Os originais e o estúdio que filma ficam fora do repositório.
+
 ## Imagens e design
 
 - Referência visual: https://devmachado.com.br/ (composição, hierarquia, avatar e página contínua). Nenhum código ou avatar da referência foi copiado.
