@@ -30,7 +30,7 @@ O texto de "Sobre mim" resume o que está em Experiências acima: a barbearia em
 
 Os links dos repositórios foram preservados do portfólio anterior. As demonstrações de back-end antigas em Railway não foram apresentadas como ambientes ativos; os projetos têm código e galerias de telas reais. Os jogos continuam com os links de demonstração existentes.
 
-A apresentação do currículo segue o DOCX fornecido por Douglas: Cambria, títulos em negrito, links azuis, página Letter e margens de 0,5 polegada. Em 24 de dezembro de 2026 o texto foi refeito a pedido dele: título de desenvolvedor especializado em IA, experiência antes das tecnologias e a techdoug, fundada por ele, de maio de 2025 até hoje. Cada idioma ocupa uma página (10,5 pt), com LinkedIn e portfólio escritos por extenso. As seções têm nomes comuns e a data fica na mesma linha do cargo, para que leitores automáticos de currículo (ATS) entendam o arquivo. O gerador (`gerar_curriculo.py`, com python-docx e LibreOffice) e os DOCX ficam fora do repositório. O PDF sai com a letra Caladea, que tem as mesmas medidas da Cambria. Inglês B1 e participação no ONE foram mantidos do currículo anterior.
+Em 24 de dezembro de 2026 o currículo foi refeito a pedido de Douglas: título de desenvolvedor especializado em IA, experiência antes das habilidades e a techdoug, fundada por ele, de maio de 2025 até hoje. Ele também pediu duas versões, com o mesmo texto e as mesmas datas. O site abre a versão para pessoas, com as letras e as cores do portfólio, em uma página: A4 em português e Letter em inglês. A versão para sistemas de recrutamento (ATS), em Word e PDF simples, fica fora do repositório, junto com o gerador das duas (`gerar_curriculo.py`, com Chromium, python-docx e LibreOffice). Inglês B1 e participação no ONE foram mantidos do currículo anterior.
 
 ## Página para donos de negócio
 
@@ -54,7 +54,7 @@ A loja, a rua, o balcão do Doug e as imagens de prévia do link (`assets/og-sit
 
 ## Validação
 
-Build de produção e sintaxe JavaScript; validação de links locais, âncoras, IDs, textos alternativos e conteúdo do PDF; revisão visual de todas as páginas do currículo; verificações de navegação, filtro, galeria e tema pelo navegador. O PDF do currículo é exportado pelo LibreOffice e renderizado com Poppler para inspeção.
+Build de produção e sintaxe JavaScript; validação de links locais, âncoras, IDs, textos alternativos e conteúdo do PDF; revisão visual de todas as páginas do currículo; verificações de navegação, filtro, galeria e tema pelo navegador. O PDF do currículo é exportado pelo Chromium e renderizado com Poppler para inspeção.
 
 ## Versão em inglês
 
