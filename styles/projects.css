@@ -157,38 +157,9 @@
   margin: 0;
   color: var(--muted);
 }
-.project-list {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.project-list li {
-  padding: 14px 0 4px;
-  border-top: 1px solid var(--line);
-}
-.project-list h4 {
-  margin: 0;
-  font: 700 20px/1.25 var(--display);
-  letter-spacing: -0.02em;
-}
-.project-list p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.project-list a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-right: 24px;
-  font-size: 15px;
-  font-weight: 600;
-}
-.project-list a:first-of-type,
-.project-list a:hover {
-  color: var(--blue);
+/* One row only: the hard part of the project, under its description. */
+.project-hard {
+  margin-top: 14px;
 }
 .tags {
   display: flex;
@@ -219,7 +190,7 @@
   gap: 10px 22px;
   margin-top: 22px;
 }
-.project-links a {
+.project-links a:not(.button) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -228,7 +199,7 @@
   font-size: 15px;
   font-weight: 600;
 }
-.project-links a:hover {
+.project-links a:not(.button):hover {
   color: var(--blue);
 }
 /* The arrows live at the sides of the screen, level with its middle. Without
@@ -706,7 +677,8 @@
     /* Out into the page margin, so the finger has room and the screen stays whole. */
     --arrow-side: calc(-1 * min(22px, var(--gutter)));
   }
-  .project-navigation button {
+  .project-navigation button,
+  .project-navigation button[aria-disabled="true"] {
     background: none;
     border-color: transparent;
   }
@@ -742,12 +714,13 @@
     width: 116%;
     height: 140%;
   }
+  /* The four names fit in one row from 360px on. */
   .project-picker {
     width: 100%;
-    gap: 2px 24px;
+    gap: 2px clamp(9px, 4.4vw, 24px);
   }
   .project-picker button {
-    font-size: 14px;
+    font-size: clamp(12.5px, 3.4vw, 14px);
     line-height: 1.15;
     min-height: 44px;
   }
