@@ -128,7 +128,7 @@ const DOUBLE = { size: 2, step: 12, bold: 1 };
 const BOLD = { size: 1, step: 7, bold: 2 };
 const PLAIN = { size: 1, step: 6, bold: 1 };
 const lineWidth = (line, { step, size }) => line.length * step - size;
-function writeLine(ctx, line, x, y, { size, step, bold }) {
+export function writeLine(ctx, line, x, y, { size, step, bold }) {
   line.forEach(({ char, marks }, i) => {
     for (let copy = 0; copy < bold; copy++) {
       const left = x + i * step + copy;
@@ -449,7 +449,7 @@ function owner(ctx, x, ground, { pose, step = 0, night, trade }) {
 }
 
 /** Awning in stripes of 8, the color of the shop and cream, `away` from the light. */
-function stripes(ctx, x, y, count, { awning, shade }, away) {
+export function stripes(ctx, x, y, count, { awning, shade }, away) {
   for (let i = 0; i < count; i++) {
     const colors = i % 2 ? [CREAM, "#e2cdb0"] : [awning, shade];
     const [face, fold] = colors.map((color) => mix(color, "#0b1220", away));
@@ -622,7 +622,7 @@ export function shop(ctx, x, ground, state) {
 
 /** Dotted light around a point, fading out in a 4 by 4 pattern. It has thousands of
     dots and rarely changes, so each one is drawn once and kept. */
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+export const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const lights = new Map();
 export function light(ctx, cx, cy, rx, ry, color, strength) {
   if (strength <= 0) return;
