@@ -36,7 +36,7 @@ O DOCX fornecido controla a apresentação do currículo: Cambria, títulos em n
 
 `sites.html` usa as frases da marca techdoug que Douglas já aprovou para os posts e vídeos. Os negócios que aparecem nela (Barbearia da Vila, Padaria da Bia, Oficina do Beto, Pet da Praça) e a conversa são exemplos inventados, e a página diz isso. Nenhum cliente, resultado ou depoimento foi citado.
 
-Douglas confirmou em 24/12/2026: o site fica pronto em menos de 72 horas, a prévia é grátis, as alterações depois da entrega são feitas por Douglas, e o endereço na internet e o cadastro no Google Maps entram no serviço. Ainda não há resposta sobre desde quando contam as 72 horas, se as alterações são pagas e por quanto tempo vale o endereço; por isso a página não afirma nada sobre isso.
+Douglas confirmou em 24/12/2026: o site fica pronto em menos de 72 horas, contadas de quando o cliente manda as fotos e as informações; a prévia é grátis; as alterações depois da entrega são feitas por Douglas, e duas por mês são gratuitas; o endereço na internet e o cadastro no Google Maps entram no serviço, e o endereço vale por um ano e depois é renovado. Douglas não falou de mais de duas alterações no mesmo mês nem do custo da renovação; por isso a página não diz nada sobre isso.
 
 Os botões de WhatsApp desta página usam o número da techdoug, informado por Douglas na mesma data. O número pessoal fica no portfólio: no contato da página inicial e no currículo.
 
