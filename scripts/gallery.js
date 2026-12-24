@@ -4,12 +4,11 @@ import { t } from "./i18n.js";
 
 export function openGallery(gallery, opener) {
   const dataSource = gallery.images.map(
-    ([file, description, width, height, code = gallery.code]) => ({
+    ([file, description, width, height]) => ({
       src: `assets/${file}`,
       width,
       height,
       alt: t(description),
-      code,
     }),
   );
   const viewer = new PhotoSwipe({
@@ -81,11 +80,11 @@ export function openGallery(gallery, opener) {
         code.target = "_blank";
         code.rel = "noopener noreferrer";
         code.textContent = t("Ver código no GitHub ↗︎");
+        code.href = gallery.code;
         element.append(title, caption, code);
         viewer.on("change", () => {
           const slide = viewer.currSlide.data;
           caption.textContent = `${viewer.currIndex + 1} / ${dataSource.length} — ${slide.alt}`;
-          code.href = slide.code;
         });
       },
     });
