@@ -149,7 +149,7 @@ p {
   transition: opacity 0.3s;
 }
 .topbar.is-solid::before {
-  opacity: 0.97;
+  opacity: 1;
 }
 .logo {
   display: inline-flex;
@@ -1139,6 +1139,7 @@ figcaption {
   min-height: 68px;
   padding-block: 12px;
   font: 700 21px/1.25 var(--display);
+  text-wrap: balance;
   cursor: pointer;
   list-style: none;
 }
