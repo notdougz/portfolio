@@ -456,29 +456,6 @@ function initializeMotion() {
         listeners.push(() => target.removeEventListener(type, handler));
       };
 
-      // Controls lean toward the pointer and settle back when it leaves.
-      for (const element of document.querySelectorAll(
-        ".resume-link, .project-prev, .project-next, .contact-section h2 a, .contact-social a, .text-link, .copy-email",
-      )) {
-        const strength = element.closest("h2") ? 0.18 : 0.32;
-        const x = gsap.quickTo(element, "x", { duration: 0.5, ease: "power3" });
-        const y = gsap.quickTo(element, "y", { duration: 0.5, ease: "power3" });
-        on(element, "pointermove", (event) => {
-          const box = element.getBoundingClientRect();
-          x((event.clientX - box.left - box.width / 2) * strength);
-          y((event.clientY - box.top - box.height / 2) * strength);
-        });
-        on(element, "pointerleave", () => {
-          gsap.to(element, {
-            x: 0,
-            y: 0,
-            duration: 0.9,
-            ease: "elastic.out(1, 0.45)",
-            overwrite: true,
-          });
-        });
-      }
-
       // Project cards: a light follows the pointer and the card tilts slightly.
       for (const card of document.querySelectorAll(".project-card")) {
         gsap.set(card, { transformPerspective: 1100 });
@@ -690,16 +667,16 @@ function initializeMotion() {
           0.58,
         );
       // The swap runs on its own clock: tied to the scroll, a reader who stopped
-      // halfway would see both faces at once. The portrait ends hidden, so it
-      // never covers the photo's click.
+      // halfway would see both faces at once. Whoever is out of the scene is hidden
+      // for the pointer too: the photo waits right over the buttons of the hero.
       const swap = gsap
         .timeline({ paused: true })
         .to(".hero-portrait", { autoAlpha: 0, duration: 0.2, ease: "none" }, 0)
         .fromTo(
           ".life-teaser",
-          { opacity: 0, scale: 0.84, rotation: 8 },
+          { autoAlpha: 0, scale: 0.84, rotation: 8 },
           {
-            opacity: 1,
+            autoAlpha: 1,
             scale: 1,
             rotation: 0,
             ease: "back.out(1.6)",

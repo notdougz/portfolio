@@ -11,14 +11,10 @@
   color: var(--blue);
   white-space: nowrap;
 }
-.contact-section h2 a span {
+.contact-section h2 a [data-move] {
   display: inline-block;
   font-weight: 400;
   margin-left: 12px;
-  transition: transform 0.45s var(--ease-ui);
-}
-.contact-section h2 a:hover span {
-  transform: translate(6px, -6px) rotate(8deg);
 }
 .contact-intro {
   max-width: 52ch;
@@ -144,7 +140,7 @@
   .contact-section h2 a {
     display: block;
   }
-  .contact-section h2 a span {
+  .contact-section h2 a [data-move] {
     margin-left: 5px;
   }
   .contact-intro {
@@ -199,7 +195,7 @@
     display: none;
   }
   /* Phones: the contact title fits beside the flower, without the arrow. */
-  .contact-section h2 a span[aria-hidden="true"] {
+  .contact-section h2 a [data-move] {
     display: none;
   }
 }

@@ -166,12 +166,15 @@
 }
 .ai-more summary {
   display: flex;
-  align-items: center;
-  gap: 10px;
   cursor: pointer;
   font-weight: 650;
   padding: 18px 0;
   list-style: none;
+}
+.ai-more-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 .ai-more summary::-webkit-details-marker {
   display: none;
