@@ -133,6 +133,7 @@
 .hero-position {
   font: 700 clamp(23px, 2.2vw, 35px)/1.12 var(--display);
   letter-spacing: -0.04em;
+  text-wrap: balance;
   margin-top: 26px;
 }
 .hero-links {

@@ -1,6 +1,6 @@
 # Portfólio · Douglas Oliveira
 
-Meu espaço para mostrar o que construo, por onde passei e o que me move dentro e fora da tecnologia. Sou desenvolvedor full-stack com foco em back-end e IA aplicada a produtos. O site está em **[techdoug.com](https://techdoug.com/)**, também [em inglês](https://techdoug.com/en). Para quem tem um negócio, há uma página só sobre os sites que eu faço: **[techdoug.com/sites](https://techdoug.com/sites)**.
+Meu espaço para mostrar o que construo, por onde passei e o que me move dentro e fora da tecnologia. Sou desenvolvedor especializado em IA: agentes, LLMs e os produtos em volta deles. O site está em **[techdoug.com](https://techdoug.com/)**, também [em inglês](https://techdoug.com/en). Para quem tem um negócio, há uma página só sobre os sites que eu faço: **[techdoug.com/sites](https://techdoug.com/sites)**.
 
 ## Rodando localmente
 
@@ -58,4 +58,4 @@ Ao atualizar experiências, revise também os dois currículos em `assets/`.
 
 O avatar é uma ilustração criada a partir de fotos fornecidas por mim. As telas dos projetos são das aplicações reais. A composição visual teve como referência o [portfólio de Gabriel Machado](https://devmachado.com.br/); código, conteúdo e ilustração são próprios.
 
-Se quiser conversar sobre o projeto ou sobre desenvolvimento full-stack e IA aplicada, me encontre no [LinkedIn](https://www.linkedin.com/in/douglas-oliveira-627088188/) ou por [e-mail](mailto:doug.dev@hotmail.com).
+Se quiser conversar sobre o projeto ou sobre IA aplicada, me encontre no [LinkedIn](https://www.linkedin.com/in/douglas-oliveira-627088188/) ou por [e-mail](mailto:doug.dev@hotmail.com).

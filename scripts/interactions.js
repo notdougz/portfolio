@@ -269,6 +269,23 @@ new IntersectionObserver(
 const drawer = $(".life-drawer"),
   disc = add(drawer, "div", "disc", "<div>" + star + "</div>");
 disc.setAttribute("aria-hidden", "true");
+// Where each technology shows up: a project, found by its title, or a job.
+const projects = [
+  [/^Meu plano cobre/, /^(MCP|Evals)$/],
+  [/^Crash Test/, /^(Agentes de IA|AI agents|Tool calling)$/],
+  [
+    /barbearia|barbershop/i,
+    /^(Python|Django|PostgreSQL|GitHub Actions|Railway)$/,
+  ],
+];
+const jobs = [
+  [
+    "Humana AI",
+    /^(LLMs|Roteamento de modelos|Model routing|TypeScript|React|Next\.js|Node\.js|Vitest|Playwright)$/,
+  ],
+  ["Appen Seguros", /^AdonisJS$/],
+  ["techdoug", /^(Claude Code|OpenBot)$/],
+];
 const stack = $(".tech-groups"),
   info = add(stack, "div", "use-case");
 stack.prepend(info);
@@ -283,35 +300,27 @@ const keys = all(".tech-item").map((li) => {
   key.replaceWith(button);
   button.onclick = (event) => {
     keys.forEach((k) => k.setAttribute("aria-pressed", k === button));
-    const prop = /python|django|postgres|github actions/i.test(name)
-      ? "pole"
-      : /javascript|html|css/i.test(name)
-        ? "disc"
-        : "";
-    const work = all(".project-card").findIndex(
-      (card) => card.dataset.prop === prop,
-    );
-    const role = /adonis/i.test(name)
-      ? "Appen Seguros"
-      : /node|react|type|next|vitest|playwright/i.test(name)
-        ? "Humana AI"
-        : li.closest(".tech-group").querySelector("h3").textContent;
-    const project =
-      work >= 0 ? all(".project-card h3")[work].textContent : role;
+    const title = projects.find(([, names]) => names.test(name))?.[0];
+    const titles = all(".project-card h3").map((h3) => h3.textContent.trim());
+    const project = title ? titles.findIndex((text) => title.test(text)) : -1;
+    const job = jobs.find(([, names]) => names.test(name))?.[0];
     info.replaceChildren();
     add(info, "strong", "").textContent = name;
-    add(info, "span", "").textContent = project;
-    if (work >= 0 || ["Humana AI", "Appen Seguros"].includes(role))
+    add(info, "span", "").textContent =
+      titles[project] ??
+      job ??
+      li.closest(".tech-group").querySelector("h3").textContent;
+    if (project >= 0 || job)
       add(
         info,
         "button",
         "",
-        work >= 0
+        project >= 0
           ? t("Ver projeto ↑", "View project ↑")
           : t("Ver experiência ↑", "Experience ↑"),
       ).onclick = () => {
-        if (work >= 0) all(".project-picker button")[work].click();
-        go(work >= 0 ? "projetos" : "experiencia");
+        if (project >= 0) all(".project-picker button")[project].click();
+        go(project >= 0 ? "projetos" : "experiencia");
       };
     if (event.isTrusted && navigator.vibrate && motion()) navigator.vibrate(9);
   };

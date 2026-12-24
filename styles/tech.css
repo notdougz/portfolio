@@ -11,20 +11,21 @@
 }
 /* Stack icons are the actual technology brands, grouped for fast scanning. */
 .tech-section .section-heading {
-  margin-bottom: 64px;
+  margin-bottom: 40px;
   text-align: left;
 }
 .tech-group {
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 30px;
+  /* Ten keys to a row from 1366px on: only the first group takes two. */
+  grid-template-columns: 150px 1fr;
+  gap: 24px;
   align-items: start;
-  padding: 30px 0;
+  padding: 16px 0;
   border-top: 0;
   border-bottom: 0;
 }
 .tech-group h3 {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.4;
   padding-top: 25px;
   color: var(--muted);
@@ -32,7 +33,7 @@
 .tech-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 26px 18px;
+  gap: 20px 8px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -66,9 +67,6 @@
   line-height: 1.4;
   color: var(--muted);
   font-size: 14px;
-}
-.tech-group + .tech-group {
-  margin-top: 16px;
 }
 .stack-marquee {
   /* Above the social icons, which would sit on its letters. */
@@ -121,9 +119,16 @@
   .tech-item:hover
   .tech-orb
   img:not(
+    [src*="anthropic"],
+    [src*="cursor"],
     [src*="django"],
+    [src*="expo"],
+    [src*="jsonwebtokens"],
+    [src*="modelcontextprotocol"],
     [src*="nextdotjs"],
+    [src*="openai"],
     [src*="playwright"],
+    [src*="railway"],
     [src*="vercel"]
   ) {
   filter: none;
@@ -187,11 +192,7 @@
 }
 @media (max-width: 1199px) {
   .tech-group {
-    grid-template-columns: 150px 1fr;
     gap: 20px;
-  }
-  .tech-list {
-    gap: 25px 12px;
   }
   .tech-item {
     width: 80px;
@@ -234,11 +235,11 @@
   }
   .tech-group {
     display: block;
-    padding: 25px 0;
+    padding: 16px 0;
   }
   .tech-group h3 {
     padding: 0;
-    margin-bottom: 24px;
+    margin-bottom: 18px;
     font-size: 18px;
   }
   .tech-list {
