@@ -1,0 +1,190 @@
+/* Contact and utilities */
+.contact-section {
+  padding: 100px var(--gutter) 50px;
+  background: var(--surface);
+}
+.contact-section h2 {
+  font-size: clamp(60px, 8vw, 124px);
+  letter-spacing: -0.055em;
+}
+.contact-section h2 a {
+  color: var(--blue);
+  white-space: nowrap;
+}
+.contact-section h2 a [data-move] {
+  display: inline-block;
+  font-weight: 400;
+  margin-left: 12px;
+}
+.contact-intro {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 18px;
+  margin-top: 28px;
+}
+.contact-bottom {
+  display: flex;
+  /* The links share the row of the e-mail, below the flower. */
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px 40px;
+  margin-top: 45px;
+}
+.contact-bottom > div:first-child {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.contact-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.contact-email {
+  font-size: clamp(20px, 1.9vw, 28px);
+  letter-spacing: -0.035em;
+}
+.copy-email {
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--muted);
+  padding: 5px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.copy-email:hover {
+  color: var(--blue);
+}
+.contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 36px;
+}
+.contact-social a {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  font-size: 16px;
+  gap: 12px;
+}
+.contact-social a:hover {
+  color: var(--blue);
+}
+.site-footer {
+  margin-inline: var(--gutter);
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.site-footer p,
+.back-to-top {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.back-to-top {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-social svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.copy-email svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 999px) {
+  .contact-section {
+    padding-block: 80px;
+  }
+}
+@media (max-width: 760px) {
+  .contact-section {
+    padding-block: 60px 30px;
+  }
+  .contact-section h2 {
+    font-size: clamp(43px, 12vw, 65px);
+  }
+  .contact-section h2 a {
+    display: block;
+  }
+  .contact-section h2 a [data-move] {
+    margin-left: 5px;
+  }
+  .contact-intro {
+    font-size: 17px;
+  }
+  .contact-bottom {
+    display: block;
+    margin-top: 24px;
+  }
+  .contact-actions .button {
+    flex: 1 1 100%;
+  }
+  .contact-actions {
+    margin-bottom: 18px;
+  }
+  .contact-address {
+    column-gap: 14px;
+  }
+  .contact-email {
+    font-size: 19px;
+  }
+  /* One row each for the links and the footer, so the flower is still whole at
+     the end of the page. */
+  .contact-social {
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 0 14px;
+  }
+  .contact-social a {
+    font-size: 15px;
+    gap: 9px;
+  }
+  .contact-social svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.site-footer {
+  padding-block: 34px;
+}
+@media (max-width: 760px) {
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding-block: 8px;
+    white-space: nowrap;
+  }
+  /* The header, with the same logo, is always on the screen. */
+  .site-footer .logo {
+    display: none;
+  }
+  /* Phones: the contact title fits beside the flower, without the arrow. */
+  .contact-section h2 a [data-move] {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .contact-social {
+    justify-content: start;
+    column-gap: 28px;
+  }
+}

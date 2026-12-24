@@ -1,0 +1,218 @@
+.about-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.about-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 660px;
+  padding-block: 36px;
+}
+.about-lead {
+  font: 600 clamp(28px, 2.6vw, 40px)/1.25 var(--display);
+  letter-spacing: -0.025em;
+  margin-bottom: 26px;
+  text-wrap: pretty;
+}
+.about-description {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.about-description a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 4px;
+}
+.about-facts {
+  display: flex;
+  gap: 10px 28px;
+  flex-wrap: wrap;
+  padding: 24px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.about-copy h2 {
+  margin-bottom: 28px;
+}
+.about-actions {
+  margin-top: 8px;
+}
+/* The real portrait. On wide screens the avatar of the hero turns into it; it
+   opens the "beyond the code" drawer. */
+.life-teaser {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto 78px auto;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  text-align: left;
+  color: var(--blue);
+}
+.life-teaser:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 6px;
+}
+.life-teaser-note {
+  font-size: 27px;
+  line-height: 0.95;
+  transform: rotate(-4deg);
+  transition: transform 0.4s var(--ease-ui);
+}
+.life-teaser-arrow {
+  width: 78px;
+  height: 46px;
+  margin-top: 18px;
+  stroke: var(--blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease-ui);
+}
+.life-teaser .life-teaser-photo {
+  position: relative;
+  display: block;
+  width: 112px;
+  height: auto;
+  flex: none;
+  padding: 6px 6px 25px;
+  background: #f4f1ea;
+  box-shadow:
+    0 14px 30px -12px #000a,
+    0 0 0 1px #0000000f;
+  transform: rotate(6deg);
+  transition:
+    transform 0.45s var(--ease-ui),
+    box-shadow 0.45s var(--ease-ui);
+}
+.life-teaser-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.life-teaser-photo span {
+  position: absolute;
+  inset: auto 0 5px;
+  text-align: center;
+  font:
+    600 15px/1 "Caveat",
+    cursive;
+  color: #1c2b40;
+}
+.life-teaser:hover .life-teaser-note,
+.life-teaser:focus-visible .life-teaser-note {
+  transform: rotate(-2deg) translateY(-2px);
+}
+.life-teaser:hover .life-teaser-arrow,
+.life-teaser:focus-visible .life-teaser-arrow {
+  transform: translateX(5px);
+}
+.life-teaser:hover .life-teaser-photo,
+.life-teaser:focus-visible .life-teaser-photo {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow:
+    0 20px 40px -14px color-mix(in srgb, var(--blue) 60%, #000),
+    0 0 0 1px #0000000f;
+}
+/* From tablets up, the note sits over a large photo beside the text. */
+@media (min-width: 761px) {
+  .life-teaser {
+    grid-template-columns: auto 1fr;
+  }
+  .life-teaser .life-teaser-photo {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 10px 46px;
+    transform: rotate(3deg);
+  }
+  .life-teaser-photo span {
+    bottom: 13px;
+    font-size: 24px;
+  }
+}
+@media (min-width: 1000px) {
+  .about-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(40px, 5vw, 96px);
+    align-content: center;
+    align-items: start;
+    padding-block: 120px;
+  }
+  .about-copy {
+    grid-area: 1 / 2;
+  }
+  .life-teaser {
+    grid-area: 1 / 1;
+    justify-self: center;
+  }
+  .life-teaser-note {
+    font-size: 34px;
+  }
+  .life-teaser-arrow {
+    width: 104px;
+    height: 60px;
+    margin: 30px 0 0 8px;
+  }
+  .life-teaser .life-teaser-photo {
+    width: min(25vw, 46svh, 400px);
+    padding: 14px 14px 62px;
+    transform: rotate(-3deg);
+  }
+  .life-teaser-photo span {
+    bottom: 18px;
+    font-size: 30px;
+  }
+  .life-teaser:is(:hover, :focus-visible) .life-teaser-photo {
+    transform: rotate(0deg) scale(1.03);
+  }
+}
+@media (max-width: 999px) {
+  .about-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27vw;
+    column-gap: 44px;
+    min-height: 0;
+  }
+  .about-lead {
+    font-size: 30px;
+  }
+  .intro-journey > .about-section {
+    grid-row: 3;
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
+  .life-teaser-note {
+    font-size: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .about-section {
+    display: block;
+    padding-top: 62px !important;
+  }
+  .life-teaser {
+    margin-top: 28px;
+  }
+  .about-copy {
+    padding-block: 0;
+  }
+  .about-lead {
+    font-size: 29px;
+  }
+  .about-description {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .about-facts {
+    gap: 6px 18px;
+  }
+}

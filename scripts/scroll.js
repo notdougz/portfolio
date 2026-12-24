@@ -15,8 +15,6 @@ export function scrollToPosition(top, behavior = "smooth") {
   }
 }
 
-// Where a section "sits": its kicker or title just under the header. The pinned
-// projects section sits where its pin starts holding the screen.
 // Layout position, ignoring the offsets entrance animations apply while hidden.
 function documentTop(element) {
   let top = 0;
@@ -25,21 +23,14 @@ function documentTop(element) {
   return top;
 }
 
+// Where a section "sits": its content just under the header.
 export function anchorTop(target) {
   const header = document.querySelector(".site-header")?.offsetHeight || 78;
   const top = documentTop(target);
-  if (target.querySelector(".project-pin")) {
-    const pinned = target.classList.contains("is-pinned");
-    const offset = pinned
-      ? parseFloat(target.style.getPropertyValue("--project-offset"))
-      : header + 20;
-    return Math.max(
-      0,
-      top + parseFloat(getComputedStyle(target).paddingTop) - offset,
-    );
-  }
-  const content = target.querySelector(".section-kicker, h2") || target;
-  return Math.max(0, documentTop(content) - header - 20);
+  // The flower blooms above the contact title: there, the section's edge is the top.
+  if (target.querySelector(".petal-flower")) return Math.max(0, top - header);
+  const padding = parseFloat(getComputedStyle(target).paddingTop);
+  return Math.max(0, top + padding - header - 20);
 }
 
 // Where a scroll-driven entrance must be finished: when the element's center

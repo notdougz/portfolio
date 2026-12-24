@@ -1,0 +1,451 @@
+/* Navigation */
+.site-header {
+  padding: 0 3.4%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: var(--header);
+  backdrop-filter: blur(18px);
+}
+/* Separate chapters with space and tone instead of repeated horizontal rules. */
+.site-header.scrolled {
+  box-shadow:
+    0 1px 0 var(--line),
+    0 14px 26px -20px #0b1c3359;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 29px/1 var(--display);
+  letter-spacing: -2px;
+}
+.logo-mark {
+  display: block;
+  height: 26px;
+  width: auto;
+  color: var(--text);
+}
+.logo-dot {
+  fill: var(--blue);
+}
+.navigation {
+  display: flex;
+  isolation: isolate;
+}
+.navigation a {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.menu-toggle {
+  display: none;
+}
+/* Refined navigation, education and continuous transitions. */
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.language-switch svg,
+.resume-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.site-header .logo {
+  justify-self: start;
+}
+/* One flat bar: no tile behind the menu or the tools. Color marks only the part
+   being read and the résumé. */
+.site-header .navigation {
+  --pad: 15px;
+  justify-self: center;
+  gap: 2px;
+}
+.site-header .navigation a {
+  min-height: 42px;
+  padding-inline: var(--pad);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--duration-ui);
+}
+.site-header .navigation a.active {
+  color: var(--blue);
+}
+.site-header .header-actions {
+  justify-self: end;
+  gap: 2px;
+}
+.site-header .resume-link,
+.site-header .language-switch,
+.site-header .theme-toggle {
+  height: 42px;
+  min-height: 42px;
+}
+.site-header .resume-link {
+  gap: 9px;
+  margin-left: 10px;
+  background: var(--blue);
+  color: var(--action-text);
+}
+.site-header .language-switch {
+  min-width: 60px;
+  color: var(--text);
+  font-size: 13px;
+}
+.site-header .theme-toggle {
+  width: 42px;
+  padding: 0;
+  line-height: 0;
+  color: var(--text);
+}
+.site-header .theme-toggle > span {
+  width: 22px;
+  height: 22px;
+  place-items: center;
+}
+.site-header .theme-toggle svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.site-header .theme-toggle .theme-moon,
+:root[data-theme="light"] .site-header .theme-toggle .theme-sun {
+  display: grid;
+}
+.site-header .theme-toggle .theme-sun,
+:root[data-theme="light"] .site-header .theme-toggle .theme-moon {
+  display: none;
+}
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+}
+:root[data-motion="reduced"] .scroll-progress {
+  display: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), #c4e3ff);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--blue) 70%, transparent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+/* Phones: the bar keeps only the logo and the menu button; résumé, language
+   and theme move into the open menu, as one row under the links. */
+.nav-actions {
+  display: none;
+}
+.header-actions .launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+}
+.launcher svg {
+  width: 18px;
+  height: 18px;
+}
+.launcher kbd {
+  font: 600 13px var(--mono);
+  white-space: nowrap;
+}
+/* Only where there is a pointer: on a touch screen the hover stays after the tap. */
+@media (hover: hover) {
+  .site-header .navigation a:not(.active):hover {
+    color: var(--text);
+  }
+  .site-header :is(.launcher, .language-switch, .theme-toggle):hover {
+    color: var(--blue);
+  }
+}
+/* A dash slides to the part being read; under the pointer it becomes a line. */
+.nav-marker {
+  position: absolute;
+  bottom: 5px;
+  left: -8px;
+  width: 16px;
+  height: 2px;
+  background: var(--blue);
+  transition:
+    translate 0.4s var(--ease-ui),
+    opacity 0.3s;
+}
+@media (min-width: 1000px) {
+  /* Below 1000px the menu is a panel under the header, out of its flow. */
+  .navigation {
+    position: relative;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iris::view-transition-new(root) {
+    animation: iris 0.72s cubic-bezier(0.65, 0, 0.25, 1) both;
+    mix-blend-mode: normal;
+  }
+  .iris::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  .iris .theme-toggle {
+    animation: spin 0.68s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-marker {
+    transition: none;
+  }
+  .iris::view-transition-new(root),
+  .iris::view-transition-old(root) {
+    animation: none;
+  }
+}
+@media (max-width: 1320px) {
+  .launcher kbd {
+    display: none;
+  }
+}
+@media (max-width: 1199px) {
+  .site-header {
+    gap: 16px;
+  }
+}
+
+/* Header controls share one baseline; the navigation reads as one quiet unit. */
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  height: 78px;
+  padding-inline: clamp(24px, 3.2vw, 64px);
+  column-gap: clamp(16px, 2vw, 38px);
+}
+/* Small laptops: the menu stays halfway between the logo and the tools. */
+@media (min-width: 1000px) and (max-width: 1320px) {
+  .site-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .site-header .navigation {
+    --pad: clamp(5px, 2vw - 15px, 13px);
+  }
+}
+@media (max-width: 1199px) and (min-width: 1000px) {
+  .site-header .header-actions {
+    gap: 4px;
+  }
+  .site-header .resume-link {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 999px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: 72px;
+    padding-inline: var(--gutter);
+  }
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 20px 30px #0003;
+  }
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    margin-left: 6px;
+  }
+  .menu-toggle span {
+    width: 21px;
+    height: 1px;
+    background: var(--text);
+    transition: transform 0.2s;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  .navigation.open {
+    display: flex;
+    flex-direction: column;
+  }
+  .site-header .navigation {
+    justify-self: stretch;
+    margin: 0;
+    padding: 18px var(--gutter) 28px;
+    background: var(--bg);
+  }
+  .site-header .navigation a {
+    min-height: 48px;
+    padding-inline: 0;
+    color: var(--text);
+    font-size: 17px;
+  }
+  .site-header .navigation.open {
+    gap: 4px;
+  }
+  .nav-marker {
+    display: none;
+  }
+  .site-header .header-actions .launcher {
+    padding: 0;
+  }
+}
+@media (max-width: 760px) {
+  .site-header {
+    height: 68px;
+  }
+  .logo {
+    font-size: 27px;
+  }
+  .logo-mark {
+    height: 20px;
+  }
+  .navigation {
+    top: 68px;
+  }
+  .resume-link {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .language-switch {
+    gap: 4px;
+  }
+  .language-switch svg {
+    display: none;
+  }
+  .site-header .header-actions {
+    gap: 6px;
+  }
+  .site-header .resume-link {
+    margin-left: 0;
+  }
+  .site-header .language-switch {
+    min-width: 44px;
+  }
+  .site-header .header-actions > .language-switch,
+  .site-header .header-actions > .theme-toggle {
+    display: none;
+  }
+  .site-header .menu-toggle {
+    width: 44px;
+    height: 44px;
+    margin-left: 0;
+  }
+  .site-header .navigation.open .nav-actions {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    grid-template-columns: 1fr 1fr;
+  }
+  .site-header .navigation .nav-actions > a,
+  .site-header .navigation .nav-actions > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-width: 0;
+    min-height: 46px;
+    height: 46px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .site-header .navigation .nav-actions svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .site-header .navigation .nav-actions .theme-toggle > span {
+    width: auto;
+    height: auto;
+  }
+  .site-header .navigation .nav-actions .theme-toggle > .theme-label {
+    display: inline;
+  }
+  .site-header .header-actions > .resume-link {
+    display: inline-flex;
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .site-header .header-actions > .resume-link span {
+    display: inline;
+  }
+  .site-header .logo-mark {
+    width: min(31vw, 135px);
+  }
+}
+@media (max-width: 370px) {
+  .site-header {
+    padding-inline: 12px;
+  }
+  .site-header .header-actions > .resume-link {
+    width: 40px;
+    justify-content: center;
+  }
+  .site-header .header-actions > .resume-link span {
+    display: none;
+  }
+  .site-header .logo-mark {
+    width: 25vw;
+  }
+  .site-header .header-actions > .resume-link svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@keyframes iris {
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(150vmax at var(--origin));
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

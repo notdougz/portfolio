@@ -37,12 +37,13 @@ export default defineConfig({
       name: "public-files",
       closeBundle() {
         cpSync("assets", "dist/assets", { recursive: true });
-        cpSync("404.html", "dist/404.html");
       },
     },
   ],
   build: {
     assetsDir: "bundles",
-    rollupOptions: { input: { main: "index.html", english: "en.html" } },
+    rollupOptions: {
+      input: { main: "index.html", english: "en.html", notFound: "404.html" },
+    },
   },
 });
