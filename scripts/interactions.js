@@ -269,6 +269,18 @@ new IntersectionObserver(
 const drawer = $(".life-drawer"),
   disc = add(drawer, "div", "disc", "<div>" + star + "</div>");
 disc.setAttribute("aria-hidden", "true");
+// Where each technology shows up: in a project (by its position) or in a job.
+const usedIn = [
+  [0, /^(MCP|Evals)$/],
+  [1, /^(Agentes de IA|AI agents|Tool calling)$/],
+  [3, /^(Python|Django|PostgreSQL|GitHub Actions|Railway)$/],
+  [
+    "Humana AI",
+    /^(LLMs|Roteamento de modelos|Model routing|TypeScript|React|Next\.js|Node\.js|Vitest|Playwright)$/,
+  ],
+  ["Appen Seguros", /^AdonisJS$/],
+  ["techdoug", /^(Claude Code|OpenBot)$/],
+];
 const stack = $(".tech-groups"),
   info = add(stack, "div", "use-case");
 stack.prepend(info);
@@ -283,34 +295,24 @@ const keys = all(".tech-item").map((li) => {
   key.replaceWith(button);
   button.onclick = (event) => {
     keys.forEach((k) => k.setAttribute("aria-pressed", k === button));
-    const work = /python|django|postgres|github actions/i.test(name)
-      ? 0
-      : /fastapi|pytest|docker|sqlalchemy/i.test(name)
-        ? 1
-        : /javascript|html|css/i.test(name)
-          ? 2
-          : -1;
-    const role = /adonis/i.test(name)
-      ? "Appen Seguros"
-      : /node|react|type|next|vitest|playwright/i.test(name)
-        ? "Humana AI"
-        : li.closest(".tech-group").querySelector("h3").textContent;
-    const project =
-      work >= 0 ? all(".project-card h3")[work].textContent : role;
+    const place = usedIn.find(([, names]) => names.test(name))?.[0];
+    const project = Number.isInteger(place);
     info.replaceChildren();
     add(info, "strong", "").textContent = name;
-    add(info, "span", "").textContent = project;
-    if (work >= 0 || ["Humana AI", "Appen Seguros"].includes(role))
+    add(info, "span", "").textContent = project
+      ? all(".project-card h3")[place].textContent
+      : (place ?? li.closest(".tech-group").querySelector("h3").textContent);
+    if (place !== undefined)
       add(
         info,
         "button",
         "",
-        work >= 0
+        project
           ? t("Ver projeto ↑", "View project ↑")
           : t("Ver experiência ↑", "Experience ↑"),
       ).onclick = () => {
-        if (work >= 0) all(".project-picker button")[work].click();
-        go(work >= 0 ? "projetos" : "experiencia");
+        if (project) all(".project-picker button")[place].click();
+        go(project ? "projetos" : "experiencia");
       };
     if (event.isTrusted && navigator.vibrate && motion()) navigator.vibrate(9);
   };
