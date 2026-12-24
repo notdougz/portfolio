@@ -283,13 +283,14 @@ const keys = all(".tech-item").map((li) => {
   key.replaceWith(button);
   button.onclick = (event) => {
     keys.forEach((k) => k.setAttribute("aria-pressed", k === button));
-    const work = /python|django|postgres|github actions/i.test(name)
-      ? 0
-      : /fastapi|pytest|docker|sqlalchemy/i.test(name)
-        ? 1
-        : /javascript|html|css/i.test(name)
-          ? 2
-          : -1;
+    const prop = /python|django|postgres|github actions/i.test(name)
+      ? "pole"
+      : /javascript|html|css/i.test(name)
+        ? "disc"
+        : "";
+    const work = all(".project-card").findIndex(
+      (card) => card.dataset.prop === prop,
+    );
     const role = /adonis/i.test(name)
       ? "Appen Seguros"
       : /node|react|type|next|vitest|playwright/i.test(name)

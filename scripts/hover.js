@@ -3,9 +3,9 @@
 // On a button it spreads in squares, like the pixels of the logo, and the label
 // changes color exactly where the paint is.
 const WORDS =
-  ".navigation > a, .launcher, .header-actions > .language-switch, .header-actions > .theme-toggle, .social-rail a, .hero-links a + a, .text-link, .project-picker button, .project-links a, .project-list a, .chooser button, .previous-toggle, .ai-more-label, .contact-section h2 a, .copy-email, .contact-social a, .back-to-top, .topbar-actions > :not([data-oi]), .foot a";
+  ".navigation > a, .launcher, .header-actions > .language-switch, .header-actions > .theme-toggle, .social-rail a, .hero-links a + a, .text-link, .project-picker button, .project-links a, .chooser button, .previous-toggle, .ai-more-label, .contact-section h2 a, .copy-email, .contact-social a, .back-to-top, .topbar-actions > :not([data-oi]), .foot a";
 const BUTTONS =
-  ".button, .resume-link, .project-navigation button, .life-drawer-close, [data-oi]";
+  ".button, .resume-link, .project-stage .icon-button, .life-drawer-close, [data-oi]";
 const SQUARE = 6;
 const STEPS = 22;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
