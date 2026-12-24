@@ -20,7 +20,7 @@ function answer(selector, name, start, stop) {
         !element ||
         element.contains(event.relatedTarget) ||
         on === element.classList.contains("is-touched") ||
-        (on && element.disabled) ||
+        (on && element.matches(":disabled, [aria-disabled=true]")) ||
         !isMine(event, element)
       )
         return;
