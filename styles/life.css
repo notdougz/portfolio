@@ -100,8 +100,12 @@ dialog.life-drawer.is-closing .life-drawer-panel {
   grid-template-columns: minmax(0, 39%) minmax(0, 51%);
   gap: 10%;
   align-items: center;
-  align-content: center;
+  /* Safe: taller than the screen, it starts at the top and not under the button. */
+  align-content: safe center;
   padding: 96px var(--gutter) 56px;
+}
+.life-drawer-panel:focus {
+  outline: none;
 }
 .life-drawer-close {
   position: absolute;
